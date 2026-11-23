@@ -33,5 +33,5 @@ All of it uses the doc-kit thread (dark grade, red plus amber, Plex Sans Arabic,
 
 **Ranked catalog (2026-11-23):**
 - **He asked:** use ALL sources, highest quality first when it fits, duplicates resolved to the best source, and cheap to look up.
-- **Tool:** `style-library/find-style.py "<scene words>" --video <name>`. It searches all 1,148 designs ranked S > A > B > C > D plus documentary fit. STYLE-RANKED.md is the browse list.
+- **Tool:** `style-library/find-style.py "<scene words>" --video <name>`. It searches all 1,148 designs ranked by QUALITY: a 1–10 visual score judged by eye from every Lemo poster and Notion GIF (quality-scores.json); others get defaults. STYLE-RANKED.md is the browse list (238 looks).
 - **No-repeat is PER VIDEO only** (`style-library/used-styles.json`). A new video may use any design again.
