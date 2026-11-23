@@ -39,6 +39,10 @@ metadata:
   - Live: K1–K5 stock windows, P1/P2 /paper-desk and H1/H2 /headline drawn full-frame in the studio (no stock under them); face cards: «أثبتت» behind him (backdrop-word), مؤسسة أبحاث السكر + جامعة هارفارد name cards (X 1830, they clear his cap), 1967 + 2016 behind him; kept 1965 + كريستين كيرنز.
   - Mix 63 % B-roll (50 % live / 50 % animated). 8 blocks p5_b0..b7 (assets a_p5_b*_2), live assets a_live_p5_k1..k5, 14 draws, 38 zoom keys (old p5 keys cleared on 27 clips).
   - Plan + facts: `lemo-full/p5/PLAN-p5.md`; stills `stills/p5/`; archive list `p5/commons_used.json`.
+  - **Fixed 2026-11-23 after his note** (timing "not perfect", papers showed "------"):
+    - every start now sits on a CapCut word: `tools/cuelint.py p5` is clean, Arabic keywords appear word by word (sayW/headW), and 5 face draws were 1 frame late (moved back);
+    - all papers show REAL sourced content: Hickson–Hegsted letters 1965–66 (verbatim), NEJM 1967 citation, Kearns 2016 abstract, Yudkin/Iowa/Hegsted studies, USDA yogurt values, the 1964 SRF memo, real names on the puppets. See `p5/FACTS.md` and [[feedback-timing-real-docs]].
+  - **Finished 2026-11-23:** the last 6 draws (P1 x_z5sx3m, P2 x_hmejaj, H1 x_j6tipz, H2 x_1xa92b now 5.24 s, K4 x_zvzqhg, K5 x_p5wsaz) were redrawn with the codes from p5/live_min (draw with id + full code, bindWords [] because the times are hard-coded). All of p5 now shows the fixed timing and real documents. Kit synced.
   - **Open fact issue:** he says «$6,500 بيعادل 10 آلاف دولار»; the source (Kearns 2016) says ≈ $48,900 in 2016 dollars and the shot shows 48,900. Told him in the report.
   - Gotchas found: `SP` is taken by st_spy.js (puppet uses `PUP`); Commons originals give HTTP 429, fetch 1920/1280 thumbs via `p5/cfetch.py`; stock 31960 has women in the shop (dropped); 165976 cheese counter needs crop [0.04, 0.36, 0.6, 0.6].
 - p6 Popeye 1101.52–1364.76: lead = Satellite Briefing. **REDO (same problem as p5).**
@@ -98,6 +102,8 @@ metadata:
 - `tools/wcheck.py parts/pX.js`: validates every W() cue.
 - `p4/psearch.py` + `shots_q.json`: one stock round.
 - `tools/cutlive.py <part>`: one muted 1080p file per live window; supports clip `crop` and photo moves.
+- `tools/cuelint.py <part>` (2026-11-23): flags any start not on a CapCut word (constant offsets, live windows, clip cuts). Run it before every render.
+- `<part>/draws/_lib.js` is appended to the p4 helpers by `p4/mkdraws.py`; p5's has sayW/headW (word by word), wrapL/drawL (real Latin text).
 - `p4/mkdraws.py <partdir>`: compact live draws, `Q('word', t)` placeholders, `vars` for the `name.js` / `year.js` templates.
 - `render_part.sh`, then `tools/partops.py <part> <summary file>`, which writes ops chunks.
 

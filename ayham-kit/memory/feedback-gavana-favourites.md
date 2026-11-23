@@ -14,7 +14,7 @@ On 2026-11-23 he collected ~75 gavana.ai style prompts. They are in `Desktop/gav
 
 **How to apply:**
 - In every B-roll part, use **/headline** and **/paper-desk** often, as part of the ~50 % doc-kit share, alongside the real stock clips, whenever he mentions a study, report, memo, article or document.
-- Build them in 16:9 and Arabic, with no captions and no SFX. Newspaper names are made up, and no fake quotes are presented as real.
+- Build them in 16:9 and Arabic, with no captions and no SFX. **Since 2026-11-23 they show REAL documents only** (real journal/paper names, titles, authors, dates, verbatim quotes, real data; no bars or dashes), and every mark lands on a CapCut word: see [[feedback-timing-real-docs]].
 - **backdrop-word** (a huge glowing keyword behind him, drawn with behind:true like year-behind.js) is OK on face windows for words he stresses.
 - The rest of the gavana pack is part of the menu like any other source. Skip its girl/woman character scenes; use only the techniques.
 

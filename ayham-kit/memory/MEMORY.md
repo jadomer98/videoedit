@@ -1,3 +1,5 @@
+- [Token efficiency](feedback-token-efficiency.md) — same quality, fewer tokens: research first, lint before render, no big files in chat, small check images, batch calls, short chats
+- [Exact timing + real documents](feedback-timing-real-docs.md) — ALWAYS: every start on a CapCut word (word by word, cuelint), papers show real sourced content only
 - [C0402 edit pipeline](c0402-edit-pipeline.md) — editnow skill (replaced ayham-edit), Editnow Pro bridge, kit location
 - [Editnow Pro](editnow-pro.md) — his own app from B Studio; live branch editnow-1.0.31 (Bassam 1.0.31 merged 2026-11-21), how to merge his minified updates
 - [No sound effects](feedback-no-sfx.md) — no SFX unless he asks for specific ones
@@ -9,7 +11,7 @@
 - [Cartoon style for cat](money-docs-cartoon.md) — his chosen look: money-docs cartoon on his own voice, Arabic fixes, pipeline files
 - [B-roll rules](feedback-broll-rules.md) — real stock videos first, photos moving, NO women, no repeats, fast + many; full rules = skill ~/.claude/skills/real-broll
 - [Documentary kit](doc-kit.md) — non-cartoon Remotion kit (real footage + callouts + documents), cheaper than Lemo; cat 0:57–2:04 test
-- [Lemo whole-cat redo](lemo-full-cat.md) — part plan, styles used per part, engine + tools, status (p4 + p5 DONE+placed; p6 REDO; p7–p9 todo)
+- [Lemo whole-cat redo](lemo-full-cat.md) — part plan, styles used per part, engine + tools, status (p4 + p5 DONE+placed+fixed; p6 REDO; p7–p9 todo)
 - [No stamp badges](feedback-no-stamps.md) — never tilted English stamps/verdicts (PASS, UNVERIFIED…); Arabic flat keywords only
 - [Style variety](feedback-style-variety.md) — APPROVED: 50% live doc-kit + 3–4 rotating serious styles per part + style burst; pick from style-library/CHOOSE-PER-SCENE.md
 - [Live B-roll method](live-broll-method.md) — tested route A: stock clip + doc-kit callouts drawn LIVE in Editnow, no pre-render; snippets + gotchas

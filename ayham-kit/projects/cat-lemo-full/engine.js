@@ -36,7 +36,8 @@ const noise1 = (x, seed = 1) => { const i = Math.floor(x), f = x - i, h = n => {
 // ---------------- CapCut words ----------------
 const WORDS = (() => { const r = new XMLHttpRequest(); r.open('GET', 'words.json', false); r.send(); return JSON.parse(r.responseText); })();
 const norm = s => s.replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[ً-ْـ]/g, '').replace(/[؟?!.,،:"«»]/g, '');
-const snap = s => Math.round(s * FPS) / FPS;
+// snap to the frame the STUDIO shows the word on: an exact half frame rounds DOWN (865.30 → 865.28), like Editnow does
+const snap = s => Math.ceil(s * FPS - 0.5 - 1e-6) / FPS;
 function wordIndex(text, near, win = 2.5) {
   const n = norm(text); let best = -1, bd = 1e9;
   WORDS.forEach((w, i) => { if (norm(w.t) !== n) return; const d = Math.abs(w.s - near); if (d <= win && d < bd) { bd = d; best = i; } });

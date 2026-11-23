@@ -14,15 +14,15 @@
     imSug = IMG('p5/nr_sugarbowl.jpg'), imSacks = IMG('p5/nr_sacks.jpg'), imPile = IMG('p5/nr_sugarpile.jpg');
 
   // ===================== NEWSREEL: America, the 50s and 60s =====================
-  const nrCard = (c, T, s) => NR.frame(c, T, (pc) => NR.deco(pc, T, s.t0, 'الخمسينيات والستينات', 'أمريكا', W('والستينات', 866.2) + 0.2));
+  const nrCard = (c, T, s) => NR.frame(c, T, (pc) => NR.deco(pc, T, s.t0, 'الخمسينيات والستينات', null, [s.t0, W('والستينات', 866.2)]));
   const pulse0 = W('القلب', 867.68);
-  const nrMap = (c, T, s) => NR.frame(c, T, (pc) => NR.map(pc, T, s.t0, s.t1, { p0: pulse0, step: 0.064 }),
-    (c) => NR.place(c, T, s.t0 + 0.15, s.t1, 'أمريكا', 'أمراض القلب'));
+  const nrMap = (c, T, s) => NR.frame(c, T, (pc) => NR.map(pc, T, s.t0, s.t1, { p0: pulse0, step: (W('امريكا', 869.68) - pulse0) / (USA_CITIES.length - 1) }),
+    (c) => NR.place(c, T, s.t0, s.t1, 'أمراض القلب', 'كل أمريكا', { times: [s.t0, pulse0], subTimes: [W('كل', 869.44), W('امريكا', 869.68)] }));
   const tryW = W('يحاولوا', 871.92);
   const nrRes = (c, T, s) => NR.frame(c, T, (pc) => {
     if (T < tryW) NR.photo(pc, imFram, T, s.t0, tryW, { z0: 1.03, z1: 1.09, fx0: 0.5, fx1: 0.56, fy0: 0.48 });
-    else NR.photo(pc, imDaw, T, tryW, s.t1 + 0.6, { z0: 1.12, z1: 1.17, fx0: 0.5, fy0: 0.45 });
-  }, (c) => NR.place(c, T, s.t0 + 0.12, s.t1, 'باحثون من دراسة فرامنغهام للقلب', 'ماساتشوستس'));
+    else NR.photo(pc, imDaw, T, tryW, s.t1 + 0.6 /*end*/, { z0: 1.12, z1: 1.17, fx0: 0.5, fy0: 0.45 });
+  }, (c) => NR.place(c, T, s.t0, s.t1, 'باحثون من دراسة فرامنغهام للقلب', 'ماساتشوستس'));
   // the grid deal: one cell per word, a shutter flash each
   const BUTF = 'grayscale(1) brightness(0.78) contrast(1.55)';
   const CELL = [[972, 24], [244, 24], [972, 552], [244, 552]], CW = 704, CH = 504;
@@ -33,38 +33,38 @@
       pc.fillStyle = '#0c0b0a'; pc.fillRect(0, 0, WID, HEI);
       CELL.forEach(([x, y]) => { pc.strokeStyle = 'rgba(220,214,200,0.18)'; pc.lineWidth = 2; pc.strokeRect(x + 1, y + 1, CW - 2, CH - 2); });
       [[imBut, 0.47, 0.8, 1.9], [imEgg, 0.52, 0.5, 1.06], [imSug, 0.5, 0.55, 1.06]].forEach(([im, fx, fy, z], i) => { if (T < gT[i]) return; const [x, y] = CELL[i];
-        NR.photo(pc, im, T, gT[i], s.t1 + 0.5, { x, y, w: CW, h: CH, z0: z, z1: z * 1.06, fx0: fx, fy0: fy, filter: i === 0 ? BUTF : null }); });
+        NR.photo(pc, im, T, gT[i], s.t1 + 0.5 /*end*/, { x, y, w: CW, h: CH, z0: z, z1: z * 1.06, fx0: fx, fy0: fy, filter: i === 0 ? BUTF : null }); });
       if (T >= gT[3]) { const [x, y] = CELL[3]; pc.fillStyle = '#16140f'; pc.fillRect(x, y, CW, CH); pc.strokeStyle = '#d9d4ca'; pc.lineWidth = 2; pc.strokeRect(x + 24, y + 24, CW - 48, CH - 48);
         arText(pc, T, 'وعوامل تانية', x + CW / 2, y + CH / 2 + 30, { size: 78, fam: FONT.kufi, wt: 700, color: NR.silver(pc, 78), stroke: '#000', sw: 9, align: 'center', times: gT[3], mode: 'pop', dur: 0.25 }); }
       gT.forEach((t, i) => { if (T >= t && T < t + 0.08) { const [x, y] = CELL[i]; pc.fillStyle = 'rgba(255,255,255,0.9)'; pc.fillRect(x, y, CW, CH); } });
     }, (c) => {
-      NR.place(c, T, s.t0 + 0.1, gT[0] + 0.2, 'دور الأكل', null);
-      NR.label(c, T, gT[0] + 0.05, 'الدهون', CELL[0][0] + CW / 2, CELL[0][1] + 22);
-      NR.label(c, T, gT[1] + 0.05, 'الكوليسترول', CELL[1][0] + CW / 2, CELL[1][1] + 22);
-      NR.label(c, T, gT[2] + 0.05, 'السكر', CELL[2][0] + CW / 2, CELL[2][1] + 22);
+      NR.place(c, T, s.t0, gT[0], 'دور الأكل', null, { times: [s.t0, W('الاكل', 873.36)] });
+      NR.label(c, T, gT[0], 'الدهون', CELL[0][0] + CW / 2, CELL[0][1] + 22);
+      NR.label(c, T, gT[1], 'الكوليسترول', CELL[1][0] + CW / 2, CELL[1][1] + 22);
+      NR.label(c, T, gT[2], 'السكر', CELL[2][0] + CW / 2, CELL[2][1] + 22);
     }, { jolt: last });
   };
   // the split-screen duel: two camps, each panel labelled
   const fatW = W('الدهون', 881.72), othW = W('وغير', 882.52);
   const nrDuel = (c, T, s) => NR.frame(c, T, (pc) => {
     pc.fillStyle = '#0c0b0a'; pc.fillRect(0, 0, WID, HEI);
-    const kR = E.out(seg(T, s.t0, s.t0 + 0.35)), kL = E.out(seg(T, s.t0 + 0.25, s.t0 + 0.6));
+    const kR = E.out(seg(T, s.t0, s.t0 + 0.35)), kL = E.out(seg(T, othW, othW + 0.35));
     if (kR > 0) NR.photo(pc, imBut, T, s.t0, s.t1, { x: 972 + (1 - kR) * 760, y: 24, w: 704, h: 1032, z0: 1.9, z1: 2.0, fx0: 0.47, fy0: 0.8, filter: BUTF });
     if (kL > 0) NR.photo(pc, imSug, T, s.t0, s.t1, { x: 244 - (1 - kL) * 760, y: 24, w: 704, h: 1032, z0: 1.1, z1: 1.16, fx0: 0.45, fy0: 0.52 });
-    pc.fillStyle = 'rgba(240,235,225,0.85)'; pc.fillRect(958, 24, 4, 1032 * E.out(seg(T, s.t0 + 0.4, s.t0 + 0.8)));
-  }, (c) => { NR.place(c, T, s.t0 + 0.05, s.t1, 'خلاف علمي', null, { x1: 1676 - 36, y: 900 });
+    pc.fillStyle = 'rgba(240,235,225,0.85)'; pc.fillRect(958, 24, 4, 1032 * E.out(seg(T, othW, othW + 0.4)));
+  }, (c) => { NR.place(c, T, s.t0, s.t1, 'خلاف علمي', null, { x1: 1676 - 36, y: 900 });
     NR.label(c, T, fatW, 'الدهون', 1324, 48, { size: 48 }); NR.label(c, T, othW, 'السكر', 596, 48, { size: 48 }); });
-  const nrSacks = (c, T, s) => NR.frame(c, T, (pc) => NR.photo(pc, imSacks, T, s.t0, s.t1 + 0.4, { z0: 1.04, z1: 1.14, fx0: 0.55, fx1: 0.62, fy0: 0.5 }),
-    (c) => NR.place(c, T, s.t0 + 0.2, s.t1, 'صناعة السكر', null));
-  const nrPile = (c, T, s) => NR.frame(c, T, (pc) => { const m = NR.photo(pc, imPile, T, s.t0, s.t0 + 0.12, { z0: 1.0, z1: 1.04, fx0: 0.5, fy0: 0.52 }); const [x, y] = m(0.42, 0.62); NR.pencil(pc, T, s.t0 + 0.05, x, y, 360, 220, { lw: 8 }); },
-    null, { freeze: s.t0 + 0.12, jolt: s.t0 + 0.12 });
+  const nrSacks = (c, T, s) => NR.frame(c, T, (pc) => NR.photo(pc, imSacks, T, s.t0, s.t1 + 0.4 /*end*/, { z0: 1.04, z1: 1.14, fx0: 0.55, fx1: 0.62, fy0: 0.5 }),
+    (c) => NR.place(c, T, W('لصناعات', 884.76), s.t1, 'صناعة السكر', null, { times: [W('لصناعات', 884.76), W('السكر', 885.48)] }));
+  const nrPile = (c, T, s) => NR.frame(c, T, (pc) => { const m = NR.photo(pc, imPile, T, s.t0, s.t1, { z0: 1.02, z1: 1.02, fx0: 0.5, fy0: 0.52 }); const [x, y] = m(0.42, 0.62); NR.pencil(pc, T, s.t0, x, y, 360, 220, { lw: 8 }); },
+    null, { freeze: s.t0, jolt: s.t0 });
 
   // ===================== SHADOW PUPPETS: the name, and who holds the rods =====================
   const K = {};
   const kit = () => {
     if (K.ok) return K;
     K.srf = PUP.plaque('مؤسسة أبحاث السكر', 92);
-    K.jour = PUP.plaque('مجلة طبية', 84, { dye: '#5a1a0e' });
+    K.jour = PUP.plaque('مجلة نيو إنغلاند الطبية', 72, { dye: '#5a1a0e' }); K.nm = ['ماكغاندي', 'هيغستد', 'ستير'].map(n => PUP.plaque(n, 40));
     K.schA = PUP.scholar(PUP.red); K.schB = PUP.scholar(PUP.ochre, { sleeve: PUP.red }); K.schC = PUP.scholar('#7a3b1c', { sleeve: PUP.ochre });
     K.pillar = PUP.mk(170, 420, 85, 410, (g) => { const P = PUP.P([[-80, 0], [80, 0], [56, -36], [18, -50], [14, -360], [-14, -360], [-18, -50], [-56, -36]]); PUP.fill(g, P, PUP.ochre); PUP.lattice(g, -10, 10, -330, -70, 24); PUP.coins(g, [[-40, -18], [0, -18], [40, -18]], 7); PUP.edge(g, P, 2.4); PUP.rivet(g, 0, -360); });
     K.beam = PUP.mk(600, 70, 300, 35, (g) => { const P = PUP.P([[-280, -10], [-250, -22], [250, -22], [280, -10], [280, 10], [250, 18], [-250, 18], [-280, 10]]); PUP.fill(g, P, PUP.red); PUP.coins(g, [-180, -120, -60, 60, 120, 180].map(x => [x, -2]), 8); PUP.edge(g, P, 2.2); });
@@ -96,114 +96,120 @@
     const tc = PUP.begin(), k = kit();
     const pq = PUP.press(T, tName); if (pq) { const [dx, dy, da] = PUP.tremor(T, 21, 2); PUP.put(tc, k.srf, 960 + dx, 250 + dy, da * 0.4, pq.s, pq); PUP.rod(tc, 960 + dx, 340, 990); }
     const f = PUP.figure(tc, k.schA, T, 500, 1012, { at: tSci, face: 1, arm: -0.75, seed: 4 }); if (f) { PUP.rod(tc, f.neck[0], f.neck[1], 560); PUP.rod(tc, f.hand[0], f.hand[1], 720, { w: 3 }); }
-    const piv = scaleAt(tc, T, 1180, 1012, tNeu, (t) => 0.2 * E.io(seg(t, tLink + 0.1, tLink + 0.9))); if (piv) PUP.rod(tc, piv[0], piv[1], 1200);
+    const piv = scaleAt(tc, T, 1180, 1012, tNeu, (t) => 0.2 * E.io(seg(t, tLink, tLink + 0.8))); if (piv) PUP.rod(tc, piv[0], piv[1], 1200);
     const fa = PUP.press(T, tInd); if (fa) { const [dx, dy] = PUP.tremor(T, 31, 1.5); PUP.put(tc, k.factory, 1640 + dx, 1012 + dy, 0, 0.78 * fa.s, fa);
       const sw = 0.08 * Math.sin(T * 2.4); PUP.put(tc, k.smoke, 1520 + dx, 640, sw, 0.8 * fa.s, fa); }
     const sk = PUP.press(T, tInt); if (sk) { const a = 0.22 * Math.exp(-2.2 * (T - tInt)) * Math.sin((T - tInt) * 6) + 0.03 * Math.sin(T * 1.7); PUP.put(tc, k.sack, 1420 + Math.sin(a) * 170, 520 + 210, a, 0.95 * sk.s, sk); PUP.rod(tc, 1420, 300, 1440, { a: 0.5 }); }
     const sh = PUP.press(T, tDef); if (sh) PUP.put(tc, k.shield, 1660, 820, -0.05, 0.9 * sh.s, sh);
   };
-  const sp1front = (c, T, s) => { sp1Scene(T); const z = lerp(1, 1.04, seg(T, s.t0, s.t1)) + 0.09 * E.out(seg(T, tNeu, tNeu + 0.12)) - 0.05 * E.io(seg(T, tNeu + 0.4, tNeu + 0.9)); PUP.front(c, T, { x: 960, y: 520, z }); };
+  const sp1front = (c, T, s) => { sp1Scene(T); const z = lerp(1, 1.04, seg(T, s.t0, s.t1)) + 0.09 * E.out(seg(T, tNeu, tNeu + 0.12)); PUP.front(c, T, { x: 960, y: 520, z }); };
   const BX = (x) => 1730 - x * 0.80208, BY = (y) => 92 + y * 0.80185;
   const sp1back = (c, T, s) => { sp1Scene(T); const z = lerp(1.0, 1.06, seg(T, s.t0, s.t1));
     PUP.back(c, T, { x: 960, y: 540, z }, (c, T) => {
       PUP.hand(c, T, BX(960) + 40, 900, BX(960), BY(340), { seed: 2 });
       PUP.hand(c, T, BX(500) + 30, 930, BX(506), BY(700), { seed: 5 });
-      const up = E.out(seg(T, tLink - 0.15, tLink + 0.35)); if (up > 0) { const hx = 690, hy = 860 + (1 - up) * 320;   // the sugar hand: one grip, rods to the scale and to the name
+      const up = E.out(seg(T, tLink, tLink + 0.45)); if (up > 0) { const hx = 690, hy = 860 + (1 - up) * 320;   // the sugar hand: one grip, rods to the scale and to the name
         c.save(); c.strokeStyle = '#0c0604'; c.lineWidth = 5; c.beginPath(); c.moveTo(hx, hy); c.lineTo(BX(960) + 4, BY(560)); c.stroke(); if (T >= tInt) { c.beginPath(); c.moveTo(hx + 10, hy); c.lineTo(BX(1420), BY(300)); c.stroke(); } c.restore();
         PUP.hand(c, T, hx, hy, BX(1180), BY(652), { seed: 8, sleeve: '#8a5a1c', cube: true }); }
     });
-    PUP.placard(c, T, tLink, 'مرتبطة بصناعة السكر', { until: tInt });
-    PUP.placard(c, T, tInt, 'مصلحة واضحة', { until: tDef });
-    PUP.placard(c, T, tDef, 'والدفاع عنه');
+    PUP.placard(c, T, tLink, 'مرتبطة بصناعة السكر', { until: tInt, times: [tLink, tInd, W('السكر', 914.2)] });
+    PUP.placard(c, T, tInt, 'مصلحة واضحة', { until: tDef, times: [tInt, W('واضحة', 915.88)] });
+    PUP.placard(c, T, tDef, 'بالدفاع عنه', { times: [tDef, W('عنه', 917.4)] });
   };
   // sp2: the reader sees names and a strong journal; behind the screen, the letters
   const tRead = W('القارئ', 990.4), tNames = W('اسماء', 991.4), tJour = W('ومجلة', 992.4), tLet = W('المراسلات', 994.28), tBack = W('ورا', 996.32);
-  const XS = [620, 960, 1300], EV = [W('المراسلات', 994.28), W('كانت', 995.44), W('صايرة', 995.76) + 0.3];
+  const XS = [620, 960, 1300], EV = [W('المراسلات', 994.28), W('اللي', 995.24), W('صايرة', 995.76)], TS2 = [W('شاف', 991.12), W('اسماء', 991.4), W('باحثين', 991.84)];
   const sp2Scene = (T) => {
     const tc = PUP.begin(), k = kit();
     const jq = PUP.press(T, tJour); if (jq) { const [dx, dy, da] = PUP.tremor(T, 41, 2); PUP.put(tc, k.jour, 960 + dx, 190 + dy, da * 0.4, jq.s, jq); PUP.rod(tc, 960 + dx, 270, 1010); }
-    [k.schA, k.schB, k.schC].forEach((F, i) => { const at = tNames - 0.25 + i * 0.28, f = PUP.figure(tc, F, T, XS[i], 1012, { at, face: i === 2 ? -1 : 1, arm: 0.35 + i * 0.1, seed: 11 + i, s: 0.92 });
-      if (f) { PUP.rod(tc, f.neck[0], f.neck[1], XS[i] + 30); const nq = PUP.press(T, at + 0.1); if (nq) PUP.put(tc, k.names, XS[i], 410, 0, nq.s, nq); } });
-    EV.forEach((t0, i) => { const st = PUP.press(T, t0); if (!st) return; const p = E.io(seg(T, t0 + 0.2, t0 + 0.9)), x = lerp(1820, XS[2 - i] + 60, p), y = lerp(560, 640 + i * 20, p) + 20 * Math.sin(p * Math.PI) * -1;
+    [k.schA, k.schB, k.schC].forEach((F, i) => { const at = TS2[i], f = PUP.figure(tc, F, T, XS[i], 1012, { at, face: i === 2 ? -1 : 1, arm: 0.35 + i * 0.1, seed: 11 + i, s: 0.92 });
+      if (f) { PUP.rod(tc, f.neck[0], f.neck[1], XS[i] + 30); const nq = PUP.press(T, at); if (nq) PUP.put(tc, k.nm[i], XS[i], 410, 0, nq.s, nq); } });
+    EV.forEach((t0, i) => { const st = PUP.press(T, t0); if (!st) return; const p = E.io(seg(T, t0, t0 + 0.7)), x = lerp(1820, XS[2 - i] + 60, p), y = lerp(560, 640 + i * 20, p) + 20 * Math.sin(p * Math.PI) * -1;
       PUP.put(tc, k.env, x, y, 0.15 * Math.sin(T * 3 + i), 1.35 * st.s, st); PUP.rod(tc, x, y + 50, x + 60, { w: 3 }); });
   };
   const sp2front = (c, T, s) => { sp2Scene(T); PUP.front(c, T, { x: 960, y: 540, z: lerp(1, 1.035, seg(T, s.t0, s.t1)) }, { reader: lerp(0.9, 1.05, E.out(seg(T, tRead, tRead + 0.5))) }); };
   const sp2back = (c, T, s) => { sp2Scene(T);
     PUP.back(c, T, { x: 960, y: 540, z: lerp(1.0, 1.07, seg(T, s.t0, s.t1)) }, (c, T) => {
       XS.forEach((x, i) => PUP.hand(c, T, BX(x) + 30, 930 + i * 12, BX(x + (i === 2 ? -6 : 6)), BY(700), { seed: 20 + i }));
-      const cur = EV.filter(t => T >= t).length - 1; if (cur >= 0) { const t0 = EV[cur], p = E.io(seg(T, t0 + 0.2, t0 + 0.9)), ex = lerp(1820, XS[2 - cur] + 60, p);
+      const cur = EV.filter(t => T >= t).length - 1; if (cur >= 0) { const t0 = EV[cur], p = E.io(seg(T, t0, t0 + 0.7)), ex = lerp(1820, XS[2 - cur] + 60, p);
         PUP.hand(c, T, BX(ex + 60) - 10, 880, BX(ex + 60), BY(610), { seed: 30, sleeve: '#8a5a1c', cube: true }); }
     });
-    PUP.placard(c, T, tLet, 'المراسلات', { until: tBack }); PUP.placard(c, T, tBack, 'ورا الكواليس');
+    PUP.placard(c, T, tLet, 'المراسلات', { until: tBack }); PUP.placard(c, T, tBack, 'ورا الكواليس', { times: [tBack, W('الكواليس', 996.64)] });
   };
 
-  // ===================== ARCHIVE LIGHT TABLE: the letters, the draft, the published page =====================
+  // ===================== ARCHIVE LIGHT TABLE: the REAL letters (p5/FACTS.md), the archive card, the published review =====================
+  const SRC = 'Hegsted Papers, Countway Library, Harvard (H MS c54) · quoted in Kearns et al., JAMA Intern Med 2016';
   const OB = () => [
-    { kind: 'letter', seed: 11, x: -640, y: -20, r: -0.035, w: 400, h: 540, tag: 'رسالة · 1965' },
-    { kind: 'letter', seed: 23, x: -170, y: 40, r: 0.025, w: 400, h: 540, tag: 'رسالة · 1965' },
-    { kind: 'draft', seed: 37, x: 300, y: -30, r: -0.02, w: 400, h: 540, tag: 'مسودة قبل النشر' },
-    { kind: 'journal', seed: 51, x: 790, y: 20, r: 0.012, w: 440, h: 600, tag: 'المراجعة المنشورة · 1967' }];
-  const LP = (ob, i) => { const sp = LT.paper(ob.kind, ob.seed, ob.w, ob.h), [lx, ly, ll] = i === 'foot' ? sp.lines.foot : sp.lines[i]; return LT.op(ob, lx + ll * 0.5, ly + 3); };
-  const aOn = W('انكشفت', 945.6), aShow = W('بينت', 946.88), aSet = W('حددت', 948.48), aGive = W('وقدمت', 950.64), aMat = W('مواد', 951.32), aSaw = W('وشافت', 953.04), aDraft = W('مسوداته', 953.6),
-    aFund = W('والتمويل', 955.44), aHid = W('انكشفوا', 958.0);
+    { kind: 'letter', seed: 11, x: -640, y: -20, r: -0.035, w: 400, h: 540, tag: 'رسالة · 30 تموز 1965', doc: { head: ['SUGAR RESEARCH FOUNDATION, INC.'], date: 'July 30, 1965', to: ['Professor Mark Hegsted', 'Harvard School of Public Health'],
+      body: '... Our particular interest had to do with that part of nutrition in which there are claims that carbohydrates in the form of sucrose make an inordinate contribution to the metabolic condition, hitherto ascribed to aberrations called fat metabolism. I will be disappointed if this aspect is drowned out in a cascade of review and general interpretation. ...', sig: ['John L. Hickson'], src: SRC } },
+    { kind: 'card', seed: 23, x: -170, y: 40, r: 0.025, w: 420, h: 340, tag: 'بطاقة أرشيف · 1965–1966', doc: { head: ['HEGSTED PAPERS · H MS c54', 'LETTERS FROM J. L. HICKSON (SRF) TO D. M. HEGSTED'],
+      list: ['July 30, 1965', 'October 18, 1965', 'December 10, 1965', 'March 8, 1966', 'March 22, 1966', 'September 6, 1966', 'September 19, 1966'], body: '"Most of the articles Hickson sent contained findings that could threaten sugar sales" (Kearns et al. 2016)' } },
+    { kind: 'letter', seed: 37, x: 300, y: -30, r: -0.02, w: 400, h: 540, tag: 'رسالة · 6 أيلول 1966', doc: { head: ['SUGAR RESEARCH FOUNDATION, INC.'], date: 'September 6, 1966', to: ['Professor Mark Hegsted', 'Harvard School of Public Health'],
+      body: '... Am I going to get another copy of the draft shortly? ...', sig: ['John L. Hickson'], src: SRC } },
+    { kind: 'journal', seed: 51, x: 790, y: 20, r: 0.012, w: 440, h: 600, tag: 'المراجعة المنشورة · 1967', doc: { date: 'July 27, 1967 · Vol. 277, No. 4 · pp. 186-192', title: 'DIETARY FATS, CARBOHYDRATES AND ATHEROSCLEROTIC VASCULAR DISEASE',
+      authors: 'Robert B. McGandy, D. Mark Hegsted and Fredrick J. Stare', body: 'As summarized by Kearns et al. (2016): the review concluded there was "no doubt" that the only dietary intervention required to prevent CHD was to reduce dietary cholesterol and substitute polyunsaturated fat for saturated fat in the American diet.',
+      foot: '"Industry and nonindustry funding of the review authors\' experimental research was disclosed, but the SRF\'s funding and participation in the review was not." (Kearns et al. 2016)' } }];
+  const LP = (ob, i) => { const sp = LT.paper(ob), b = i === 'foot' ? sp.lines.foot[0] : sp.lines[i]; return LT.op(ob, b[0] + b[2] * 0.5, b[1] + 4); };
+  const aOn = W('انكشفت', 945.6), aShow = W('بينت', 946.88), aOrg = W('المؤسسة', 947.48), aSet = W('حددت', 948.48), aGive = W('وقدمت', 950.64), aMat = W('مواد', 951.32), aSaw = W('وشافت', 953.04), aDraft = W('مسوداته', 953.6),
+    aFund = W('والتمويل', 955.44), aRole = W('ودور', 956.48), aMa = W('ما', 957.76);
   const al1 = (c, T, s) => {
-    const O = OB(); O[0].lit = [3, aSet - 0.1]; O[1].lit = [6, aMat - 0.1]; O[2].lit = [4, aDraft - 0.1]; O[3].lit = ['foot', aFund + 0.2];
-    [0, 1, 2].forEach(i => { O[i].dim = (t) => 0.42 * E.io(seg(t, aFund, aFund + 0.6)); });
-    const f = Math.round(T * FPS), L = T < aOn - 0.5 ? 0 : T < aOn ? (rng(f)() < 0.5 ? 0.15 : 0.7) * seg(T, aOn - 0.5, aOn) : 1;
-    const cam = (() => { const k = kf(T, [[s.t0, [80, 0, 0.78]], [aShow, [40, 0, 0.8]], [aShow + 0.7, [-640, -20, 1.25]], [aGive, [-640, -20, 1.27]], [aGive + 0.5, [-170, 40, 1.25]], [aSaw, [-170, 40, 1.27]], [aSaw + 0.45, [300, -30, 1.25]],
-      [aFund, [300, -30, 1.27]], [aFund + 0.8, [330, 0, 0.74]], [s.t1, [420, 10, 0.8]]]); return { x: k[0], y: k[1], z: k[2] }; })();
+    const O = OB(); O[0].lit = [0, aSet, 5]; O[1].lit = [0, aMat, 3]; O[2].lit = [0, aDraft, 1]; O[3].lit = ['foot', aFund];
+    [0, 1, 2].forEach(i => { O[i].dim = (t) => 0.42 * E.io(seg(t, aFund, aRole)); });
+    const f = Math.round(T * FPS), L = T < aOn ? (rng(f)() < 0.5 ? 0.15 : 0.7) * seg(T, s.t0, aOn) : 1;   // the table flickers on between «الوسائل» and «انكشفت»
+    const cam = (() => { const k = kf(T, [[s.t0, [80, 0, 0.78]], [aShow, [60, 0, 0.8]], [aOrg, [-640, -20, 1.25]], [aGive, [-640, -20, 1.27]], [aMat, [-170, 40, 1.3]], [aSaw, [-170, 40, 1.32]], [aDraft, [300, -30, 1.25]],
+      [aFund, [300, -30, 1.27]], [aRole, [330, 0, 0.74]], [s.t1, [420, 10, 0.8]]]); return { x: k[0], y: k[1], z: k[2] }; })();
     LT.view(c, T, cam, L, O);
-    const dv = [[O[0], 3, aShow + 0.6, aGive - 0.2], [O[1], 6, aGive + 0.35, aSaw - 0.2], [O[2], 4, aSaw + 0.3, aFund - 0.2]];
-    dv.forEach(([ob, li, t0, t1]) => { if (T < t0 || T >= t1 + 0.4) return; const [wx, wy] = LP(ob, li); LT.loupe(c, T, cam, L, O, { wx, wy, t0, t1, R: 250, mag: 2.4 }); });
+    [[O[0], 0, aOrg, aGive], [O[1], 0, aMat, aSaw], [O[2], 0, aDraft, aFund]].forEach(([ob, li, t0, t1]) => { if (T < t0 || T >= t1 + 0.4) return; const [wx, wy] = LP(ob, li); LT.loupe(c, T, cam, L, O, { wx, wy, t0, t1, R: 250, mag: 2.4 }); });
     const rim = (ob, li) => { const [wx, wy] = LP(ob, li), [sx, sy] = LT.w2s(cam, wx, wy); return [sx + 250, sy - 40]; };
-    if (T >= aSet && T < aGive) LT.read(c, T, aSet, rim(O[0], 3), 1820, 300, 'الرسائل بيّنت إنو المؤسسة:', 'حددت أهداف للمراجعة', { until: aGive });
-    if (T >= aMat && T < aSaw) LT.read(c, T, aMat, rim(O[1], 6), 1820, 300, null, 'قدّمت مواد للمراجعة', { until: aSaw });
-    if (T >= aDraft && T < aFund) LT.read(c, T, aDraft, rim(O[2], 4), 1820, 300, null, 'شافت المسودات قبل النشر', { until: aFund });
-    if (T >= aFund + 0.6) { const [wx, wy] = LP(O[3], 'foot'), a = LT.w2s(cam, wx, wy);
-      LT.read(c, T, aFund + 0.6, a, 1830, 260, 'بالمراجعة المنشورة', 'التمويل ودور المؤسسة', { size: 50 });
-      LT.read(c, T, aHid, null, 1830, 470, null, 'ما انكشفوا للقرّاء', { size: 62, color: '#F0B4A8' }); }
+    if (T >= aSet && T < aGive) LT.read(c, T, aSet, rim(O[0], 0), 1820, 300, 'هيكسون لهيغستد · 30 تموز 1965', 'حددت أهداف للمراجعة', { until: aGive, times: [aSet, W('اهداف', 949.08), W('للمراجعة', 949.56)] });
+    if (T >= aGive && T < aSaw) LT.read(c, T, aGive, null, 1820, 300, 'رسائل أرسل فيها مقالات · 1965–1966', 'قدّمت مواد', { until: aSaw, times: [aGive, aMat] });
+    if (T >= aSaw && T < aFund) LT.read(c, T, aSaw, null, 1820, 300, 'هيكسون لهيغستد · 6 أيلول 1966', 'شافت المسودات قبل النشر', { until: aFund, times: [aSaw, aDraft, W('قبل', 954.56), W('النشر', 954.76)] });
+    if (T >= aFund) { const [wx, wy] = LP(O[3], 'foot'), a = LT.w2s(cam, wx, wy);
+      LT.read(c, T, aFund, a, 1830, 260, 'بالمراجعة المنشورة · 1967', 'التمويل ودور المؤسسة', { size: 50, times: [aFund, aRole, W('المؤسسة', 957.0)] });
+      LT.read(c, T, aMa, null, 1830, 470, null, 'ما انكشفوا للقرّاء', { size: 62, color: '#F0B4A8', times: [aMa, W('انكشفوا', 958.0), W('للقراء', 958.72)] }); }
   };
   const ROW = [[-780, 0], [-260, 0], [260, 0], [800, 0]], SCAT = [[-900, -260, -0.32], [-120, 310, 0.41], [520, -280, -0.22], [880, 300, 0.27]];
-  const bOn = W('بس', 1052.72), bSide = W('قراءته', 1052.92), bDrew = W('رسمة', 1054.4), bDiff = W('صورة', 1054.8);
-  const rowObjs = (T, t0) => OB().map((ob, i) => { const p = t0 == null ? 1 : E.io(seg(T, t0, t0 + 1.0)); return { ...ob, x: lerp(SCAT[i][0], ROW[i][0], p), y: lerp(SCAT[i][1], ROW[i][1], p), r: lerp(SCAT[i][2], 0, p) }; });
+  const bOn = W('بس', 1052.72), bSide = W('قراءته', 1052.92), bBaad = W('بعض', 1054.0), bDrew = W('رسمة', 1054.4), bDiff = W('صورة', 1054.8);
+  const rowObjs = (T, t0, t1) => OB().map((ob, i) => { const p = t0 == null ? 1 : E.io(seg(T, t0, t1)); return { ...ob, x: lerp(SCAT[i][0], ROW[i][0], p), y: lerp(SCAT[i][1], ROW[i][1], p), r: lerp(SCAT[i][2], 0, p) }; });
   const al2 = (c, T, s) => {
-    const O = rowObjs(T, bSide), f = Math.round(T * FPS), L = T < bOn ? 0.05 : T < bOn + 0.3 ? (rng(f + 3)() < 0.5 ? 0.25 : 0.8) : 1;
-    const cam = { x: 0, y: 0, z: lerp(0.6, 0.66, seg(T, s.t0, s.t1)) };
-    LT.view(c, T, cam, L, O, { world: (w) => { if (T < bDrew) return; for (let i = 0; i < 3; i++) { const p = E.out(seg(T, bDrew + i * 0.18, bDrew + i * 0.18 + 0.35)); if (p <= 0) continue;
+    const O = rowObjs(T, bSide, bBaad), f = Math.round(T * FPS), L = T < bOn ? 0.05 : T < bSide ? (rng(f + 3)() < 0.5 ? 0.25 : 0.8) : 1;   // dark, then on between «بس» and «قراءتها»
+    const cam = { x: 0, y: 0, z: lerp(0.6, 0.66, seg(T, s.t0, s.t1)) }, dl = (bDiff - bDrew) / 3;
+    LT.view(c, T, cam, L, O, { world: (w) => { if (T < bDrew) return; for (let i = 0; i < 3; i++) { const p = E.out(seg(T, bDrew + i * dl, bDrew + (i + 1) * dl)); if (p <= 0) continue;   // 3 links run from «رسمت» to «صورة»
       const a = [O[i].x + O[i].w / 2 + 6, O[i].y], b = [O[i + 1].x - O[i + 1].w / 2 - 6, O[i + 1].y]; w.strokeStyle = LT.red; w.lineWidth = 6; w.beginPath(); w.moveTo(a[0], a[1]); w.lineTo(lerp(a[0], b[0], p), a[1]); w.stroke();
       w.fillStyle = LT.red; w.beginPath(); w.arc(a[0], a[1], 9, 0, Math.PI * 2); w.fill(); if (p >= 1) { w.beginPath(); w.arc(b[0], b[1], 9, 0, Math.PI * 2); w.fill(); } } } });
-    LT.read(c, T, bDiff, null, 1300, 150, 'قراءتها جنب بعض', 'صورة مختلفة', { size: 62 });
+    LT.read(c, T, bDiff, null, 1300, 150, 'قراءتها جنب بعض', 'صورة مختلفة', { size: 62, times: [bDiff, W('مختلفة', 1055.08)] });
   };
-  const cQ = W('ممكن', 1082.48), cOff = W('تاثر', 1084.12), cName = W('باسم', 1086.76);
+  const cQ = [W('قد', 1081.96), W('ممكن', 1082.48), W('المصالح', 1082.76), W('المالية', 1083.28), W('تاثر', 1084.12)], cOff = cQ[4], cName = W('باسم', 1086.76);
   const al3 = (c, T, s) => {
-    const O = rowObjs(T, null), cam = (() => { const k = kf(T, [[s.t0, [0, 0, 0.66]], [cOff, [200, 0, 0.7]], [cOff + 1.4, [800, 0, 0.98]], [s.t1, [800, 0, 1.02]]]); return { x: k[0], y: k[1], z: k[2] }; })();
+    const O = rowObjs(T, null), cam = (() => { const k = kf(T, [[s.t0, [0, 0, 0.66]], [cOff, [200, 0, 0.7]], [cName, [800, 0, 0.98]], [s.t1, [800, 0, 1.02]]]); return { x: k[0], y: k[1], z: k[2] }; })();
     LT.view(c, T, cam, 1, O);
-    const jx = LT.w2s(cam, 800, 0); LT.spot(c, jx[0], jx[1], 300 * cam.z * 1.05, E.io(seg(T, cOff, cOff + 1.1)));
-    LT.read(c, T, cQ, null, 1830, 170, 'السؤال اللي فتحته الرسائل', 'قدّيش بتأثّر المصالح المالية؟', { size: 54, until: cName - 0.1 });
-    if (T >= cName) { const a = LT.w2s(cam, 800, -230); LT.read(c, T, cName, a, 1830, 260, 'الرسالة اللي بتوصل للناس', 'باسم العلم', { size: 78 }); }
+    const jx = LT.w2s(cam, 800, 0); LT.spot(c, jx[0], jx[1], 300 * cam.z * 1.05, E.io(seg(T, cOff, cName)));   // the table goes dark from «تأثّر» to «باسم»
+    LT.read(c, T, cQ[0], null, 1830, 170, 'السؤال اللي فتحته الرسائل', 'قدّيش ممكن المصالح المالية تأثّر', { size: 50, until: cName, times: cQ });
+    if (T >= cName) { const a = LT.w2s(cam, 800, -240); LT.read(c, T, cName, a, 1830, 260, 'الرسالة اللي بتوصل للناس', 'باسم العلم', { size: 78, times: [cName, W('العلم', 1087.24)] }); }
   };
 
   // ===================== DATA PHYSICAL: $6,500 then, its value in 2016 dollars =====================
   const dPay = W('الدفع', 960.28), dSix = W('6', 961.64), dThen = W('بوقته', 963.36), dEq = W('بيعادل', 964.4), dScale = W('بمقاييس', 966.28), dYear = W('سنة', 967.12);
-  const nA = 13, nB = 98, landA = (i) => seg(0, 0, 1), tA = (i) => i === 0 ? dPay + 0.12 : dSix + (i - 1) * 0.105, tB = (i) => dEq + 0.1 + i * 0.0255;
+  const dKan = W('كان', 960.92), dDol = W('دولار', 963.0), dDol2 = W('دولار', 965.8), nA = 13, nB = 98;
+  const tA = (i) => i === 0 ? dPay : dSix + (i - 1) * (dDol - dSix) / 11, tB = (i) => dEq + i * (dDol2 - dEq) / 97;   // A lands from «6» to «دولار»; B from «بيعادل» to «دولار»
   const dp = (c, T, s) => {
     const topA = Math.min(nA, [...Array(nA).keys()].filter(i => T >= tA(i) + 0.22).length) * 11, topB = [...Array(nB).keys()].filter(i => T >= tB(i) + 0.22).length * 11;
-    const k = kf(T, [[s.t0, [78, 33, 6, 3.3]], [dPay + 0.7, [78, 33, 10, 3.0]], [dSix, [78, 33, 20, 2.6]], [dSix + 1.5, [140, 33, 75, 1.55]], [dEq, [180, 33, 80, 1.45]], [dEq + 2.6, [290, 33, 520, 0.74]], [s.t1, [290, 33, 530, 0.72]]]);
+    const k = kf(T, [[s.t0, [78, 33, 6, 3.3]], [dKan, [78, 33, 10, 3.0]], [dSix, [78, 33, 20, 2.6]], [dDol, [140, 33, 75, 1.55]], [dEq, [180, 33, 80, 1.45]], [dDol2, [290, 33, 520, 0.74]], [s.t1, [290, 33, 530, 0.72]]]);
     const cam = { x: k[0], y: k[1], z: k[2], Z: k[3] };
     DP.sweep(c);
     DP.base(c, cam, -240, 820, -110, 260, 60, (g) => { g.fillStyle = 'rgba(236,206,166,0.5)'; g.font = font(58, FONT.ar, 600); g.direction = 'rtl'; g.textAlign = 'center'; if (T >= dThen) g.fillText('1965', 78, 190); if (T >= dYear) g.fillText('2016', 498, 190); });
     DP.shadow(c, cam, 0, 0, topA); DP.shadow(c, cam, 420, 0, topB);
     DP.stack(c, cam, 0, 0, nA, (i) => seg(T, tA(i), tA(i) + 0.22));
     DP.stack(c, cam, 420, 0, nB, (i) => seg(T, tB(i), tB(i) + 0.22));
-    if (T >= dPay + 0.5 && T < dSix + 0.2) {   // the unit rule, once, bracketed on the first piece
-      const a = DP.P(cam, 0, 66, 11), b = DP.P(cam, 156, 66, 11), q = E.out(seg(T, dPay + 0.5, dPay + 0.9)) * (1 - seg(T, dSix - 0.1, dSix + 0.2));
+    if (T >= dKan && T < dSix + 0.2 /*end*/) {   // the unit rule, once, bracketed on the first piece
+      const a = DP.P(cam, 0, 66, 11), b = DP.P(cam, 156, 66, 11), q = E.out(seg(T, dKan, dKan + 0.4)) * (1 - seg(T, dSix, dSix + 0.2 /*end*/));
       c.save(); c.globalAlpha = q; c.strokeStyle = DP.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(a[0], a[1] + 30); c.lineTo(b[0], b[1] + 30); c.stroke(); c.restore();
-      arText(c, T, 'رزمة = 500 دولار', (a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 120, { size: 58, wt: 600, color: DP.ink, align: 'center', times: dPay + 0.55, mode: 'rise', dur: 0.3, alpha: q });
+      arText(c, T, 'رزمة = 500 دولار', (a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 120, { size: 58, wt: 600, color: DP.ink, align: 'center', times: dKan, mode: 'rise', dur: 0.3, alpha: q });
     }
     const nAl = [...Array(nA).keys()].filter(i => T >= tA(i) + 0.22).length, nBl = [...Array(nB).keys()].filter(i => T >= tB(i) + 0.22).length;
     if (T >= dSix) { const p = DP.P(cam, 78, 33, topA + 2); DP.read(c, T, dSix, p[0], p[1], p[0] - 70, p[1] - 90, T >= dThen ? 'سنة 1965' : 'المبلغ', k3(nAl * 500), { size: T < dEq ? 110 : 84 }); }
-    if (T >= dEq + 0.2) { const p = DP.P(cam, 498, 33, topB + 2), done = nBl >= nB; DP.read(c, T, dEq + 0.2, p[0], p[1], p[0] + 90, Math.max(p[1] - 30, 300), T >= dYear ? 'بدولارات 2016' : 'بيعادل', done ? '≈ 48,900 $' : k3(nBl * 500), { size: 96, left: true, col: DP.red }); }
-    DP.source(c, T, dSix + 0.4, 'المصدر: Kearns وزملاؤها، JAMA Internal Medicine، 2016 · رزمة = 500 دولار');
+    if (T >= dEq) { const p = DP.P(cam, 498, 33, topB + 2), done = nBl >= nB; DP.read(c, T, dEq, p[0], p[1], p[0] + 90, Math.max(p[1] - 30, 300), T >= dYear ? 'بدولارات 2016' : 'بيعادل', done ? '≈ 48,900 $' : k3(nBl * 500), { size: 96, left: true, col: DP.red }); }
+    DP.source(c, T, dSix, 'المصدر: Kearns وزملاؤها، JAMA Internal Medicine، 2016 · رزمة = 500 دولار');
   };
   const k3 = (v) => v.toLocaleString('en-US') + ' $';
 

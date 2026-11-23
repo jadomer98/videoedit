@@ -1,0 +1,63 @@
+const INK = '#F4F1EA', RED = '#D93A2B', AMB = '#E8B04A';
+function grade(g, k, dark) {   // documentary grade over the stock clip: darker, vignette, low band
+const W = k.W, H = k.H;
+g.fillStyle = 'rgba(6,8,12,' + (dark == null ? 0.42 : dark) + ')'; g.fillRect(0, 0, W, H);
+const vg = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.95);
+vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.75)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+const lb = g.createLinearGradient(0, H * 0.45, 0, H);
+lb.addColorStop(0, 'rgba(0,0,0,0)'); lb.addColorStop(1, 'rgba(0,0,0,0.72)'); g.fillStyle = lb; g.fillRect(0, H * 0.45, W, H * 0.55);
+}
+function sayW(g, k, words, times, x, y, o) {
+o = o || {};
+if (k.t < times[0] || (o.until != null && k.t >= o.until)) return;
+const size = o.size || 64, wt = o.weight || 700, al = o.align || 'right', out = o.until != null ? k.clamp((o.until - k.t) / 0.2) : 1;
+g.save(); g.font = k.font(size, wt);
+const gap = size * 0.28, ws = words.map(w => g.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+let R = al === 'right' ? x : al === 'center' ? x + tot / 2 : x + tot;
+if (o.plate) { const first = times[0]; g.globalAlpha = out * k.enter(first, 0.15, 'out'); g.fillStyle = o.plate; g.fillRect(R - tot - size * 0.45, y - size * 0.85, tot + size * 0.9, size * 1.7); if (o.bar) { g.fillStyle = o.bar; g.fillRect(R + size * 0.45 - 5, y - size * 0.85, 5, size * 1.7); } }
+g.shadowColor = o.plate ? 'transparent' : 'rgba(0,0,0,0.6)'; g.shadowBlur = o.plate ? 0 : 16;
+words.forEach((w, i) => {
+const t0 = times[Math.min(i, times.length - 1)], cx = R - ws[i] / 2; R -= ws[i] + gap;
+if (k.t < t0) return; const p = k.enter(t0, 0.22, 'out');
+g.globalAlpha = out * p; k.text(g, w, cx, y + (1 - p) * 14, { size: size, weight: wt, color: Array.isArray(o.color) ? o.color[i] : (o.color || INK), align: 'center' });
+});
+g.restore();
+}
+function headW(g, k, words, times, o) {
+o = o || {};
+if (k.t < times[0] || (o.until != null && k.t >= o.until)) return;
+const x = o.x || k.W - 145, y = o.y || 132, h = k.enter(times[0], 0.45, 'out'), out = o.until != null ? k.clamp((o.until - k.t) / 0.2) : 1;
+g.save(); g.globalAlpha *= out; g.fillStyle = RED; g.fillRect(x + 27, y - 46, 6, 92 * h); g.restore();
+sayW(g, k, words, times, x, y, { size: o.size || 64, color: o.color, until: o.until });
+}
+function wrapL(g, k, str, size, wt, maxW) {
+g.save(); g.font = k.font(size, wt); const out = []; let cur = '';
+str.split(' ').forEach(w => { const t = cur ? cur + ' ' + w : w; if (cur && g.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; });
+if (cur) out.push(cur); const ws = out.map(l => g.measureText(l).width); g.restore(); return out.map((l, i) => [l, ws[i]]);
+}
+function drawL(g, k, lines, x, y, size, wt, color, lh) {
+return lines.map(([l, w], i) => { const yy = y + i * (lh || size * 1.32); g.save(); g.font = k.font(size, wt); g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'middle'; g.direction = 'ltr'; g.fillText(l, x, yy); g.restore(); return [x, yy, w]; });
+}
+function draw(g, t, k) {
+grade(g, k, 0.5);
+const tS = 5.12, tT = 2.36, tIf = 11.48;
+headW(g, k, ['مشكلة', 'صحية', 'كبيرة'], [0.44, 1.0, 1.48], { until: 2.04 });
+headW(g, k, ['تهديد', 'واضح', 'للمبيعات'], [tT, 3.08, 3.64], { until: tS });
+if (k.t >= tT && k.t < tS) {   // the memo card: real wording, typewriter, with its date and source
+const e = k.enter(tT, 0.35, 'out'), out = k.clamp((tS - k.t) / 0.2), X = 300, Y = 330, W = 1120, H = 520;
+g.save(); g.globalAlpha = e * out; g.translate(0, 40 * (1 - e)); g.rotate(-0.012);
+g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 40; g.fillStyle = '#EFE7D4'; g.fillRect(X, Y, W, H); g.shadowColor = 'transparent';
+g.fillStyle = '#1a1814'; g.font = k.font(30, 800); g.textAlign = 'left'; g.direction = 'ltr'; g.textBaseline = 'middle';
+g.fillText('SUGAR RESEARCH FOUNDATION, INC.', X + 50, Y + 62); g.font = k.font(24, 500); g.fillStyle = '#4a463e'; g.fillText('Memorandum · John L. Hickson · December 14, 1964', X + 50, Y + 104);
+g.fillStyle = '#1a1814'; g.fillRect(X + 50, Y + 132, W - 100, 2);
+const L = wrapL(g, k, '"From a number of laboratories of greater or lesser repute, there are flowing reports that sugar is a less desirable dietary source of calories than other carbohydrates, eg,—Yudkin."', 34, 600, W - 100);
+drawL(g, k, L, X + 50, Y + 190, 34, 600, '#1a1814', 50);
+g.font = k.font(20, 500); g.fillStyle = '#6a655a'; g.fillText('Papers of Roger Adams, University of Illinois Archives · quoted in Kearns et al., JAMA Intern Med 2016', X + 50, Y + H - 40);
+g.restore();
+}
+const items = [['بالمشروبات', 6.04], ['والحلويات', 7.12]];
+items.forEach((it, i) => sayW(g, k, [it[0]], [it[1]], k.W - 145, 330 + i * 130, { size: 78, until: tIf }));
+sayW(g, k, ['وكتير', 'منتجات', 'كل', 'يوم'], [8.4, 8.96, 10.72, 10.92], k.W - 145, 590, { size: 78, color: AMB, until: tIf });
+headW(g, k, ['إذا', 'تغيّرت', 'سمعته'], [tIf, 11.92, 12.4]);
+sayW(g, k, ['بتتغيّر', 'عادات', 'الشراء'], [13.36, 13.92, 14.72], k.W - 145, 900, { size: 88, color: RED });
+}

@@ -149,7 +149,7 @@ PUP.placard = (c, T, t0, str, o = {}) => {
   c.globalAlpha = p; c.translate(0, (1 - p) * -24);
   c.fillStyle = '#1b0905'; c.fillRect(x, y - h / 2, w, h); c.strokeStyle = '#b48a3c'; c.lineWidth = 2; c.strokeRect(x + 8, y - h / 2 + 8, w - 16, h - 16);
   c.fillStyle = '#b4301c'; c.fillRect(x + w - 54, y - 14, 28, 28);
-  arText(c, 0, str, 960 - 22, y + (o.size || 52) * 0.36, { size: o.size || 52, wt: 700, color: '#f3e6cc', align: 'center', mode: 'pop', dur: 0 });
+  arText(c, T, str, 960 - 22, y + (o.size || 52) * 0.36, { size: o.size || 52, wt: 700, color: '#f3e6cc', align: 'center', times: o.times || t0, mode: 'rise', dur: 0.22 });
   c.restore();
 };
 PUP.post = (c, T) => {   // warm vignette (toward brown, never grey) + light grain

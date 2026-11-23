@@ -1,23 +1,24 @@
-// K2 · 887.40–903.44 · sugar → dollars (a sales line that falls in red) → drinks, sweets, everyday food → carts (buying habits)
+// K2 · 887.40–903.44 · sugar → dollars + the REAL Dec 14, 1964 SRF memo (Kearns 2016, ref 15) → drinks, sweets, everyday food → carts
 function draw(g, t, k) {
   grade(g, k, 0.5);
-  const tS = Q('السكر', 892.52), tT = Q('تهديد', 889.76), tW = Q('واضح', 890.48), tIf = Q('فاذا', 898.88);
-  head(g, k, 'مشكلة صحية كبيرة', Q('بمشكلة', 887.84), { until: Q('كان', 889.44) });
-  head(g, k, 'تهديد واضح للمبيعات', tT, { until: tS });
-  if (k.t >= tT - 0.2 && k.t < tS) {
-    const out = k.clamp((tS - k.t) / 0.2), X0 = 330, X1 = 1590, Y0 = 900, H = 520;
-    const P = [[0, 0.22], [0.14, 0.3], [0.28, 0.37], [0.42, 0.46], [0.56, 0.53], [0.7, 0.6]], D = [[0.7, 0.6], [0.84, 0.36], [1, 0.08]];
-    const pt = (q) => [X0 + (X1 - X0) * q[0], Y0 - H * q[1]];
-    const line = (pts, p, col) => { if (p <= 0) return; const n = (pts.length - 1) * p, i = Math.floor(n), f = n - i; g.strokeStyle = col; g.beginPath(); const s0 = pt(pts[0]); g.moveTo(s0[0], s0[1]);
-      for (let j = 1; j <= i; j++) { const q = pt(pts[j]); g.lineTo(q[0], q[1]); }
-      if (i < pts.length - 1) { const a = pt(pts[i]), b = pt(pts[i + 1]); g.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); } g.stroke(); };
-    g.save(); g.globalAlpha = out * 0.45; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(X0, Y0); g.lineTo(X1, Y0); g.stroke();
-    g.globalAlpha = out; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round';
-    line(P, k.enter(tT - 0.2, 0.7, 'out'), INK); line(D, k.enter(tW, 0.6, 'out'), RED); g.restore();
-    say(g, k, 'المبيعات', tT, X0 + 230, Y0 + 60, { size: 40, color: INK, align: 'right', until: tS });
+  const tS = Q('السكر', 892.52), tT = Q('تهديد', 889.76), tIf = Q('فاذا', 898.88);
+  headW(g, k, ['مشكلة', 'صحية', 'كبيرة'], [Q('بمشكلة', 887.84), Q('صحية', 888.4), Q('كبيرة', 888.88)], { until: Q('كان', 889.44) });
+  headW(g, k, ['تهديد', 'واضح', 'للمبيعات'], [tT, Q('واضح', 890.48), Q('للمبيعات', 891.04)], { until: tS });
+  if (k.t >= tT && k.t < tS) {   // the memo card: real wording, typewriter, with its date and source
+    const e = k.enter(tT, 0.35, 'out'), out = k.clamp((tS - k.t) / 0.2), X = 300, Y = 330, W = 1120, H = 520;
+    g.save(); g.globalAlpha = e * out; g.translate(0, 40 * (1 - e)); g.rotate(-0.012);
+    g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 40; g.fillStyle = '#EFE7D4'; g.fillRect(X, Y, W, H); g.shadowColor = 'transparent';
+    g.fillStyle = '#1a1814'; g.font = k.font(30, 800); g.textAlign = 'left'; g.direction = 'ltr'; g.textBaseline = 'middle';
+    g.fillText('SUGAR RESEARCH FOUNDATION, INC.', X + 50, Y + 62); g.font = k.font(24, 500); g.fillStyle = '#4a463e'; g.fillText('Memorandum · John L. Hickson · December 14, 1964', X + 50, Y + 104);
+    g.fillStyle = '#1a1814'; g.fillRect(X + 50, Y + 132, W - 100, 2);
+    const L = wrapL(g, k, '"From a number of laboratories of greater or lesser repute, there are flowing reports that sugar is a less desirable dietary source of calories than other carbohydrates, eg,—Yudkin."', 34, 600, W - 100);
+    drawL(g, k, L, X + 50, Y + 190, 34, 600, '#1a1814', 50);
+    g.font = k.font(20, 500); g.fillStyle = '#6a655a'; g.fillText('Papers of Roger Adams, University of Illinois Archives · quoted in Kearns et al., JAMA Intern Med 2016', X + 50, Y + H - 40);
+    g.restore();
   }
-  const items = [['بالمشروبات', Q('بالمشروبات', 893.44)], ['والحلويات', Q('والحلويات', 894.52)], ['وكتير منتجات كل يوم', Q('منتجات', 896.36)]];
-  items.forEach((it, i) => say(g, k, it[0], it[1], k.W - 145, 330 + i * 130, { size: 78, color: i === 2 ? AMB : INK, until: tIf }));
-  head(g, k, 'إذا تغيّرت سمعته', Q('تغيرت', 899.32));
-  say(g, k, 'بتتغيّر عادات الشراء', Q('عادات', 901.32), k.W - 145, 900, { size: 88, color: RED });
+  const items = [['بالمشروبات', Q('بالمشروبات', 893.44)], ['والحلويات', Q('والحلويات', 894.52)]];
+  items.forEach((it, i) => sayW(g, k, [it[0]], [it[1]], k.W - 145, 330 + i * 130, { size: 78, until: tIf }));
+  sayW(g, k, ['وكتير', 'منتجات', 'كل', 'يوم'], [Q('وكتير', 895.8), Q('منتجات', 896.36), Q('كل', 898.12), Q('يوم', 898.32)], k.W - 145, 590, { size: 78, color: AMB, until: tIf });
+  headW(g, k, ['إذا', 'تغيّرت', 'سمعته'], [tIf, Q('تغيرت', 899.32), Q('سمعته', 899.8)]);
+  sayW(g, k, ['بتتغيّر', 'عادات', 'الشراء'], [Q('تتغير', 900.76), Q('عادات', 901.32), Q('الشراء', 902.12)], k.W - 145, 900, { size: 88, color: RED });
 }

@@ -50,8 +50,8 @@ NR.place = (c, T, t0, t1, line, sub, o = {}) => {
   w += 76; const x1 = o.x1 ?? NR.gx + NR.gw - 48, x0 = x1 - w, y = o.y ?? 56, h = sub ? 112 : 74;
   c.globalAlpha = out; c.beginPath(); c.rect(x1 - w * p, y - 2, w * p + 2, h + 4); c.clip();
   c.fillStyle = NR.plate; c.fillRect(x0, y, w, h); c.strokeStyle = NR.cream; c.lineWidth = 2; c.strokeRect(x0 + 7, y + 7, w - 14, h - 14);
-  arText(c, 0, line, x1 - 36, y + 50, { size: 36, wt: 600, color: NR.cream, align: 'right', mode: 'pop', dur: 0 });
-  if (sub) arText(c, 0, sub, x1 - 36, y + 92, { size: 25, wt: 400, color: NR.cream2, align: 'right', mode: 'pop', dur: 0 });
+  arText(c, T, line, x1 - 36, y + 50, { size: 36, wt: 600, color: NR.cream, align: 'right', times: o.times || t0, mode: 'rise', dur: 0.2 });
+  if (sub) arText(c, T, sub, x1 - 36, y + 92, { size: 25, wt: 400, color: NR.cream2, align: 'right', times: o.subTimes || t0, mode: 'rise', dur: 0.2 });
   c.restore();
 };
 // silver Art-Deco lettering (gradient with a hard metal break at the middle, black outline)
@@ -69,11 +69,10 @@ NR.deco = (pc, T, t0, title, sub, subT) => {
       for (let r = 26; r <= 86; r += 20) { pc.beginPath(); pc.arc(0, 0, r, 0, Math.PI / 2); pc.stroke(); }
       for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI / 2; pc.beginPath(); pc.moveTo(Math.cos(a) * 26, Math.sin(a) * 26); pc.lineTo(Math.cos(a) * 86, Math.sin(a) * 86); pc.stroke(); }
       pc.restore(); });
-    if (T >= t0 + 0.2) {
-      const s = 112; pc.save(); pc.globalAlpha = E.out(seg(T, t0 + 0.2, t0 + 0.5));
-      arText(pc, T, title, 960, 560, { size: s, fam: FONT.kufi, wt: 700, color: NR.silver(pc, s), stroke: '#000', sw: 12, align: 'center', times: t0 + 0.2, mode: 'pop', dur: 0.3 }); pc.restore();
+    if (T >= t0) {
+      const s = 112; pc.save();
+      arText(pc, T, title, 960, 560, { size: s, fam: FONT.kufi, wt: 700, color: NR.silver(pc, s), stroke: '#000', sw: 12, align: 'center', times: subT || t0, mode: 'pop', dur: 0.3 }); pc.restore();
     }
-    if (sub && T >= subT) arText(pc, T, sub, 960, 700, { size: 44, fam: FONT.ar, wt: 500, color: '#d6cfc0', align: 'center', times: subT, mode: 'rise', dur: 0.3 });
   });
 };
 // the map: Natural Earth lower 48 (Albers), cream outline on dark print; pulses spread city by city (no data claimed: no numbers)
@@ -108,7 +107,7 @@ NR.label = (c, T, t0, str, cx, y, o = {}) => {
   if (T < t0) return; const p = E.out(seg(T, t0, t0 + 0.2));
   c.save(); c.font = font(o.size || 40, FONT.ar, 600); const w = c.measureText(str).width + 60, h = (o.size || 40) * 1.7;
   c.globalAlpha = p; c.fillStyle = NR.plate; c.fillRect(cx - w / 2, y, w, h); c.strokeStyle = NR.cream; c.lineWidth = 2; c.strokeRect(cx - w / 2 + 6, y + 6, w - 12, h - 12);
-  arText(c, 0, str, cx, y + h * 0.66, { size: o.size || 40, wt: 600, color: o.color || NR.cream, align: 'center', mode: 'pop', dur: 0 }); c.restore();
+  arText(c, T, str, cx, y + h * 0.66, { size: o.size || 40, wt: 600, color: o.color || NR.cream, align: 'center', times: o.times || t0, mode: 'rise', dur: 0.2 }); c.restore();
 };
 // the newsreel's own transitions (each used once)
 TRANS.iris = (c, A, Bc, p) => { c.drawImage(A, 0, 0); c.save(); c.beginPath(); c.arc(960, 540, 1150 * E.io(p), 0, Math.PI * 2); c.clip(); c.drawImage(Bc, 0, 0); c.restore(); };

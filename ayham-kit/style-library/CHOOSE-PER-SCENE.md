@@ -23,6 +23,8 @@ Updated 2026-11-22. Read this file instead of the big libraries. Then open **onl
   - IBM Plex Sans Arabic (or the studio's k.family in live draws);
   - light grain; hard cuts.
 - **Hard rules:**
+  - **every start on a CapCut word** (shots, cuts, photos, each keyword word, cards, marks, camera moves); no constant offsets; run `tools/cuelint.py <part>`;
+  - **documents and charts show REAL content** (verbatim quotes, real titles, authors, dates and data, with a source line; never bars, dashes or invented numbers); keep `<part>/FACTS.md`;
   - no women in any shot;
   - no repeated stock clip;
   - real stock video first, and a photo always moves;
@@ -60,7 +62,7 @@ Updated 2026-11-22. Read this file instead of the big libraries. Then open **onl
 **C. Remotion doc kit** (`projects/cat/doc-min1`). Only if A and B can't do the shot. It's slow (~10 min per minute) and bakes the footage, so prefer A.
 
 ## His favourites (2026-11-23)
-- **GV `/headline`** (a newspaper article push-in with one line highlighted) and **GV `/paper-desk`** (evidence papers landing on a desk, marked up in red): use them often as part of the ~50 % doc-kit share, mixed with the real stock clips, built in Arabic, for any report, study, memo or article he mentions.
+- **GV `/headline`** (a newspaper article push-in with one line highlighted) and **GV `/paper-desk`** (evidence papers landing on a desk, marked up in red): use them often as part of the ~50 % doc-kit share, mixed with the real stock clips, for any report, study, memo or article he mentions. They show the REAL document: its real name, title, authors and date, and the real sentence highlighted. Arabic cards build word by word on his words.
 - **GV `backdrop-word`:** a huge keyword glowing BEHIND him on face windows (draw with behind:true, like year-behind.js), for key words he stresses. No lines across his face.
 
 ## Menu: scene type → styles to pick from
