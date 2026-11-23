@@ -1,0 +1,66 @@
+{
+ "needle": [
+  "إبرة صغيرة ومحلول شفاف، وورم بحجم ليمونة تحت الجلد",
+  "Full screen hook: syringe draws in and fills, skin line, tumor grows, dashed lemon for size."
+ ],
+ "bed": [
+  "بدل ما يكون المريض نايم على التخت… الصورة كانت شي تاني تماماً",
+  "Split: the usual hospital picture (bed + doctor in white), then crossed out."
+ ],
+ "same": [
+  "المريضة هي نفسها العالِمة… زرعتها بإيدها بالمختبر",
+  "Split: one figure labelled patient AND scientist; viruses fill the syringe; flask = her own lab."
+ ],
+ "zagreb": [
+  "سنة 2020 عالمة فيروسات بمدينة زغرب اسمها بياتا هلاسي",
+  "Card over the background: year counts up to 2020, role chip, Zagreb pin, her name."
+ ],
+ "relapse": [
+  "رجع لها سرطان الثدي بنفس المكان… كيماوي كمان مرة",
+  "Split: torso outline, old spot (dashed) and the new tumor in the same place; then chemo bag ×2."
+ ],
+ "lab": [
+  "رجعت على المختبر حضّرت فيروسات وخلّت حدا من زميلاتها يحقنها بورمها",
+  "Full screen: flask multiplies viruses → colleague → injection into her tumor (RTL flow)."
+ ],
+ "shrink": [
+  "بعد شهرين الورم صار أصغر… قدروا يشيلوه بعملية… ما رجعلها المرض",
+  "Split: day counter 0→60, tumor shrinks, lets go of skin/muscle, dashed cut + lifted out, green check."
+ ],
+ "investigation": [
+  "فاليوم عبالي أعمل تحقيق صغير: ٣ أسئلة",
+  "Full screen: 'تحقيق صغير' + three numbered questions that light up as he says them."
+ ],
+ "question": [
+  "السؤال اللي قسم الأطباء والعلماء لنصّين: شجاعة ولا جنون؟",
+  "Full screen: the question mark splits down the middle; شجاعة (gold) vs جنون (coral)."
+ ],
+ "nametag": [
+  "أهلين يا جماعة… هاد أول فيديو إلي على اليوتيوب",
+  "Speaker only + small name tag 'أيهم · أول فيديو على القناة' (bottom-left)."
+ ],
+ "clickbait": [
+  "هاد عنوان من عناوين 'عالِمة اكتشفت علاج السرطان والأطباء مخبّينه'",
+  "Card: fake 'عاجل' headline builds word by word, then a 'مشكوك فيه' stamp."
+ ],
+ "forwarded": [
+  "اللي بيبعتوه الأهل لبعض… الكركم أو الليمون السخن بيشفي من كل شي",
+  "Split: family chat on a phone with forwarded messages, turmeric/lemon, the 'cures everything' claim struck through."
+ ],
+ "dig": [
+  "خليني اقرا القصة من أصلها… طلعت قصة حقيقية… ورقة علمية بمجلة Vaccines 2024",
+  "Full screen: magnifier scans the story, digging deeper, 'قصة حقيقية' stamp, then the paper with her name highlighted."
+ ],
+ "nature": [
+  "مجلة Nature عملت عنها تقرير… تجربة إيجابية بالنسبة إلها",
+  "Split: the Nature report, then her own view with a green check."
+ ],
+ "rejected": [
+  "أصعب جزء ما كان العلاج، كان إنو حدا يقبل ينشرها",
+  "Card: 'العلاج' struck out, three manuscripts stamped 'مرفوض', then a pin: خلّوا هالتفصيل ببالكم."
+ ],
+ "nature2": [
+  "وبنفس التقرير باحثين تانيين حذّروا بوضوح… القصة مقسومة لنصّين",
+  "Split: other researchers warn clearly, then the story splits in two (worked for her / risky to repeat)."
+ ]
+}

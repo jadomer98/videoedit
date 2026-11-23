@@ -1,0 +1,330 @@
+<!-- Example for the bar-race skill: our own clip, built for a local frame-by-frame renderer (three.js and fonts load from local paths; use the CDN and system fonts instead). -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>barrace</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fafefd}
+  #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px}
+  .abs{position:absolute}
+  #kicker{left:40px;top:120px;font:500 35px/1 Inter;color:#8b9091;letter-spacing:-0.005em}
+  #title{left:36px;top:170px;font:800 64px/1 Inter;color:#050505;letter-spacing:-0.035em;white-space:nowrap}
+  #axis{left:0;top:0}
+  .tk{font:500 26px Inter;fill:#a2a7a7;text-anchor:middle;font-variant-numeric:tabular-nums}
+  #rows{left:0;top:0;width:1080px;height:1920px}
+  .row{position:absolute;left:0;top:0;width:1080px;height:96px;will-change:transform}
+  .flag{position:absolute;left:36px;top:19px;width:58px;height:58px}
+  .name{position:absolute;left:108px;top:0;height:96px;line-height:96px;font:600 34px/96px Inter;color:#1a1c1c;
+        letter-spacing:-0.015em;white-space:nowrap}
+  .bar{position:absolute;left:300px;top:6px;height:84px;border-radius:12px;background:#d3d8d7;overflow:hidden}
+  .lab{position:absolute;left:0;top:0;width:296px;height:96px;background:#fafefd}
+  .val{position:absolute;top:26px;height:44px;padding:0 8px;margin-left:-8px;background:#fafefd;border-radius:8px;
+       font:700 34px/44px Inter;color:#111;letter-spacing:-0.02em;
+       font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
+  .sheen{position:absolute;top:0;left:0;width:220px;height:100%;
+         background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%)}
+  #band{position:absolute;left:18px;top:-10px;width:1044px;height:116px;border-radius:24px;background:#fbe7de;display:none}
+  #badge{position:absolute;top:24px;height:48px;padding:0 16px;border-radius:24px;background:#fff;color:#d2683f;
+         font:800 34px/48px Inter;letter-spacing:-0.02em;opacity:0;white-space:nowrap}
+  #ring{position:absolute;left:300px;top:0;height:84px;border-radius:16px;border:5px solid #d97757;opacity:0;box-sizing:border-box}
+  #call{left:36px;top:1400px;height:84px;border-radius:42px;background:#d97757;color:#fff;
+        font:700 44px/84px Inter;letter-spacing:-0.02em;white-space:nowrap;padding:0 34px 0 28px;overflow:hidden}
+  #call .ar{display:inline-block;width:34px;margin-right:14px;vertical-align:-2px}
+  #year{right:44px;top:1530px;font:800 268px/1 Inter;color:#050505;letter-spacing:-0.05em;
+        font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
+  #year .dg{display:inline-block;position:relative;overflow:hidden;height:268px;vertical-align:top;
+           -webkit-mask-image:linear-gradient(to bottom,transparent 22px,#000 36px,#000 234px,transparent 248px);
+           mask-image:linear-gradient(to bottom,transparent 22px,#000 36px,#000 234px,transparent 248px)}
+  #year .dg span{position:absolute;left:0;width:100%;text-align:center;height:268px}
+  #src{left:40px;top:1790px;font:500 26px/1 Inter;color:#a2a7a7}
+</style></head>
+<body>
+<div id="stage">
+  <div class="abs" id="kicker">Population, 1950 → 2026</div>
+  <div class="abs" id="title">Most populous countries</div>
+  <svg class="abs" id="axis" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="abs" id="rows"></div>
+  <div class="abs" id="call"><svg class="ar" viewBox="0 0 34 34"><path d="M17 30V6M6 16L17 5l11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>India passes China, 2023</div>
+  <div class="abs" id="year">1950</div>
+  <div class="abs" id="src">Source: UN population estimates</div>
+</div>
+<script>
+(async () => {
+  // ───────── data (UN WPP estimates, millions). 2022 added for China/India so the swap lands inside 2023 ─────────
+  const YRS = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2022, 2023, 2026];
+  const RAW = {
+    China:      [544, 654, 822, 982, 1153, 1264, 1348, 1424, 1426, 1422, 1412],
+    India:      [357, 435, 555, 697, 870, 1060, 1240, 1396, 1414, 1429, 1470],
+    USA:        [158, 186, 209, 229, 248, 282, 309, 335, null, 340, 348],
+    Russia:     [102, 120, 130, 139, 148, 146, 143, 145, null, 144, 143],
+    Japan:      [84, 94, 105, 117, 124, 127, 128, 125, null, 124, 122],
+    Indonesia:  [70, 88, 115, 148, 182, 214, 244, 271, null, 278, 285],
+    Germany:    [70, 73, 78, 78, 79, 82, 81, 83, null, 84, 84],
+    Brazil:     [54, 72, 96, 122, 150, 175, 196, 213, null, 216, 219],
+    UK:         [50, 52, 56, 56, 57, 59, 63, 67, null, 68, 69],
+    Italy:      [46, 50, 54, 56, 57, 57, 60, 60, null, 59, 59],
+    Bangladesh: [38, 48, 66, 83, 106, 129, 148, 167, null, 172, 177],
+    Pakistan:   [37, 45, 58, 80, 115, 154, 194, 227, null, 240, 255],
+    Nigeria:    [37, 45, 55, 72, 95, 122, 160, 208, null, 223, 237],
+    Mexico:     [28, 37, 51, 68, 81, 98, 113, 125, null, 129, 132],
+  };
+  const NAMES = Object.keys(RAW);
+  for (const k of NAMES) { const a = RAW[k]; if (a[8] == null) a[8] = a[7] + (a[9] - a[7]) * 2 / 3; }
+
+  // monotone cubic (Fritsch–Carlson) per country over non-uniform knots
+  function mono(xs, ys) {
+    const n = xs.length, d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (3 * (d[i - 1] + d[i])) / ((2 * d[i] + d[i - 1]) / d[i - 1] + (d[i] + 2 * d[i - 1]) / d[i]);
+    return (x) => {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[n - 1]) return ys[n - 1];
+      let i = 0; while (x > xs[i + 1]) i++;
+      const h = xs[i + 1] - xs[i], s = (x - xs[i]) / h;
+      const h00 = 2*s*s*s - 3*s*s + 1, h10 = s*s*s - 2*s*s + s, h01 = -2*s*s*s + 3*s*s, h11 = s*s*s - s*s;
+      return h00 * ys[i] + h10 * h * m[i] + h01 * ys[i + 1] + h11 * h * m[i + 1];
+    };
+  }
+  const VAL = NAMES.map((k) => mono(YRS, RAW[k]));
+  const CH = 0, IN = 1, N = NAMES.length;
+
+  // year where India passes China (bisection on the interpolants)
+  let lo = 2020, hi = 2026;
+  for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (VAL[IN](mid) > VAL[CH](mid)) hi = mid; else lo = mid; }
+  const Y_CROSS = (lo + hi) / 2;
+
+  // ───────── time → year: 1950 at T0, 2026 at T1, ease-out power p chosen so the crossing lands at T_X ─────────
+  const T0 = 0.1, T1 = 1.9, T_X = 1.38, T_FX = 1.48;   // T_X: values cross · T_FX: India settles on top, marks fire
+  const uX = (T_X - T0) / (T1 - T0), fX = (Y_CROSS - 1950) / 76;
+  const P = Math.log(1 - fX) / Math.log(1 - uX);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const yearAt = (t) => 1950 + 76 * (1 - Math.pow(1 - clamp((t - T0) / (T1 - T0)), P));
+
+  // ───────── ranks (step function) → smoothed slot positions (Hann window in clip time) ─────────
+  const DT = 1 / 600, TA = -0.6, TB = 6.6, NS = Math.round((TB - TA) / DT) + 1;
+  const rank = NAMES.map(() => new Float32Array(NS));
+  for (let s = 0; s < NS; s++) {
+    const y = yearAt(TA + s * DT);
+    const v = VAL.map((f) => f(y));
+    const order = [...Array(N).keys()].sort((a, b) => v[b] - v[a] || a - b);
+    order.forEach((ci, r) => { rank[ci][s] = r; });
+  }
+  // half-width widens around the money swap so India's climb past China is unhurried
+  const halfW = (t) => 0.13 + 0.04 * Math.exp(-Math.pow((t - 0.06 - T_X) / 0.2, 2));
+  const POS_T0 = 0, POS_N = Math.round(6.2 / DT) + 1;
+  const pos = NAMES.map(() => new Float32Array(POS_N));
+  for (let s = 0; s < POS_N; s++) {
+    const t = POS_T0 + s * DT, h = halfW(t), k = Math.round(h / DT);
+    const c = Math.round((t - 0.06 - TA) / DT);   // slide starts as the values cross, not before
+    for (let ci = 0; ci < N; ci++) {
+      let acc = 0, wsum = 0;
+      for (let j = -k; j <= k; j++) {
+        const w = 0.5 + 0.5 * Math.cos(Math.PI * j / (k + 1));
+        acc += w * rank[ci][clamp(c + j, 0, NS - 1)]; wsum += w;
+      }
+      pos[ci][s] = acc / wsum;
+    }
+  }
+  const posAt = (ci, t) => {
+    const f = clamp((t - POS_T0) / DT, 0, POS_N - 1), i = Math.floor(f), a = f - i;
+    return i >= POS_N - 1 ? pos[ci][POS_N - 1] : pos[ci][i] * (1 - a) + pos[ci][i + 1] * a;
+  };
+
+  // ───────── flags: flat SVG discs ─────────
+  const star = (cx, cy, r, fill) => {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r;
+      d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2);
+    }
+    return `<path d="${d}Z" fill="${fill}"/>`;
+  };
+  const hb = (...c) => c.map((col, i) => `<rect x="0" y="${(60 / c.length) * i}" width="60" height="${60 / c.length + 0.5}" fill="${col}"/>`).join('');
+  const vb = (...c) => c.map((col, i) => `<rect y="0" x="${(60 / c.length) * i}" height="60" width="${60 / c.length + 0.5}" fill="${col}"/>`).join('');
+  const FLAGS = {
+    China: `<rect width="60" height="60" fill="#de2910"/>${star(20, 20, 10, '#ffde00')}${star(34, 10, 3.2, '#ffde00')}${star(39, 18, 3.2, '#ffde00')}${star(39, 27, 3.2, '#ffde00')}${star(34, 34, 3.2, '#ffde00')}`,
+    India: `${hb('#ff9933', '#ffffff', '#138808')}<circle cx="30" cy="30" r="6.5" fill="none" stroke="#000080" stroke-width="2"/><circle cx="30" cy="30" r="1.6" fill="#000080"/>`,
+    USA: (() => { let s = ''; for (let i = 0; i < 9; i++) s += `<rect x="0" y="${i * 60 / 9}" width="60" height="${60 / 9 + 0.3}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`;
+      s += `<rect x="0" y="0" width="30" height="${4 * 60 / 9 + 0.3}" fill="#3c3b6e"/>`;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += `<circle cx="${5 + c * 6.8 + (r % 2) * 3.4}" cy="${5 + r * 7.8}" r="1.5" fill="#fff"/>`; return s; })(),
+    Russia: hb('#ffffff', '#0039a6', '#d52b1e'),
+    Japan: `<rect width="60" height="60" fill="#fff"/><circle cx="30" cy="30" r="14" fill="#bc002d"/>`,
+    Indonesia: hb('#ce1126', '#ffffff'),
+    Germany: hb('#000000', '#dd0000', '#ffce00'),
+    Brazil: `<rect width="60" height="60" fill="#009b3a"/><path d="M30 9L55 30L30 51L5 30Z" fill="#fedf00"/><circle cx="30" cy="30" r="11" fill="#002776"/><path d="M19.5 27.5Q30 24 40.6 32" stroke="#fff" stroke-width="2" fill="none"/>`,
+    UK: `<rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#c8102e" stroke-width="4"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#c8102e" stroke-width="10"/>`,
+    Italy: vb('#009246', '#ffffff', '#ce2b37'),
+    Bangladesh: `<rect width="60" height="60" fill="#006a4e"/><circle cx="27" cy="30" r="14" fill="#f42a41"/>`,
+    Pakistan: `<rect width="60" height="60" fill="#01411c"/><rect width="15" height="60" fill="#fff"/><circle cx="37" cy="31" r="13" fill="#fff"/><circle cx="41" cy="27.5" r="11" fill="#01411c"/>${star(43, 24, 4.2, '#fff')}`,
+    Nigeria: vb('#008751', '#ffffff', '#008751'),
+    Mexico: `${vb('#006847', '#ffffff', '#ce1126')}<circle cx="30" cy="30" r="5.5" fill="#8c5a2b"/><circle cx="30" cy="31.5" r="3" fill="#5e8c3a"/>`,
+  };
+
+  // ───────── build rows ─────────
+  const BAR_X = 300, BAR_L = 588, TOP = 350, PITCH = 128;
+  const COLORS = { China: '#121212', India: '#d97757' };
+  const rowsEl = document.getElementById('rows');
+  const rows = NAMES.map((name, ci) => {
+    const el = document.createElement('div'); el.className = 'row';
+    el.innerHTML = `<div class="lab"></div><svg class="flag" viewBox="0 0 60 60"><defs><clipPath id="c${ci}"><circle cx="30" cy="30" r="30"/></clipPath></defs>` +
+      `<g clip-path="url(#c${ci})">${FLAGS[name]}</g><circle cx="30" cy="30" r="29.2" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.6"/></svg>` +
+      `<div class="name">${name}</div><div class="bar"></div><div class="val"></div>`;
+    rowsEl.appendChild(el);
+    const bar = el.querySelector('.bar');
+    if (COLORS[name]) bar.style.background = COLORS[name];
+    if (name === 'China' || name === 'India') el.querySelector('.name').style.fontWeight = 700;
+    return { el, bar, val: el.querySelector('.val'), name };
+  });
+  // India extras: sheen sweep, outline ring pulse, "#1" badge
+  const band = document.createElement('div'); band.id = 'band'; rows[IN].el.insertBefore(band, rows[IN].el.firstChild);
+  const sheen = document.createElement('div'); sheen.className = 'sheen'; rows[IN].bar.appendChild(sheen);
+  const ring = document.createElement('div'); ring.id = 'ring'; rows[IN].el.appendChild(ring);
+  const badge = document.createElement('div'); badge.id = 'badge'; badge.textContent = '#1'; rows[IN].el.appendChild(badge);
+  rows[IN].el.style.zIndex = 3; rows[CH].el.style.zIndex = 2;
+
+  // ───────── axis: vertical gridlines + tick labels that re-space as the scale changes ─────────
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const axis = document.getElementById('axis');
+  const TICKS = [0, 250, 500, 750, 1000, 1250, 1500];
+  const tickEls = TICKS.map((v) => {
+    const g = document.createElementNS(SVGNS, 'g');
+    const ln = document.createElementNS(SVGNS, 'line');
+    ln.setAttribute('y1', 322); ln.setAttribute('y2', TOP + 8 * PITCH - 40);
+    ln.setAttribute('stroke', v === 0 ? '#1b1b1b' : '#e3e7e6'); ln.setAttribute('stroke-width', v === 0 ? 2.2 : 2);
+    const tx = document.createElementNS(SVGNS, 'text'); tx.setAttribute('class', 'tk'); tx.setAttribute('y', 304);
+    tx.textContent = v === 0 ? '0' : v >= 1000 ? (v / 1000) + 'B' : v + 'M';
+    g.appendChild(ln); g.appendChild(tx); axis.appendChild(g);
+    return { g, ln, tx, v };
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const call = $('call'), yearEl = $('year'), stage = $('stage');
+  const eo = (s) => 1 - Math.pow(1 - s, 3);
+  const ss = (s) => s * s * (3 - 2 * s);
+  const backOut = (s) => { const c = 1.9; return 1 + (c + 1) * Math.pow(s - 1, 3) + c * Math.pow(s - 1, 2); };
+  const fmt = (v) => v >= 1000 ? (v / 1000).toFixed(2) + 'B' : Math.round(v) + 'M';
+  const rowY = (p) => TOP + p * PITCH;
+
+  // year digits as rolling columns (tabular width measured from the font)
+  await document.fonts.ready;
+  const probe = document.createElement('span'); probe.textContent = '0000'; yearEl.textContent = ''; yearEl.appendChild(probe);
+  const DW = probe.getBoundingClientRect().width / 4; yearEl.removeChild(probe);
+  const DIG = [0, 1, 2, 3].map(() => {
+    const c = document.createElement('span'); c.className = 'dg'; c.style.width = DW.toFixed(2) + 'px';
+    const a = document.createElement('span'), b = document.createElement('span');
+    c.appendChild(a); c.appendChild(b); yearEl.appendChild(c); return { a, b };
+  });
+
+  window.DURATION = 6.0;
+  window.seek = (t) => {
+    const y = yearAt(t);
+    const vals = VAL.map((f) => f(y));
+    // axis max eases toward the current leader (a hair of headroom)
+    const vmax = Math.max(...vals) * 1.0;
+    const scale = BAR_L / vmax;
+    const after = ss(clamp((t - 1.65) / 0.4));                 // 0 → 1 as we settle on 2026
+    const live = t - T1;
+
+    // grid ticks
+    const sp250 = 250 * scale;
+    for (const k of tickEls) {
+      const x = BAR_X + k.v * scale;
+      let a = k.v === 0 ? 1 : (k.v % 500 === 0 ? 1 : clamp((sp250 - 92) / 50));
+      if (x > BAR_X + BAR_L + 40) a = 0; else a *= clamp((BAR_X + BAR_L + 40 - x) / 50);
+      k.ln.setAttribute('x1', x); k.ln.setAttribute('x2', x); k.tx.setAttribute('x', x);
+      k.g.setAttribute('opacity', a.toFixed(3));
+    }
+
+    // rows
+    for (let ci = 0; ci < N; ci++) {
+      const r = rows[ci], p = posAt(ci, t);
+      const op = clamp(7.85 - p) * clamp(1 - (p - 7.85)), vis = clamp(8.0 - p);
+      if (vis <= 0) { r.el.style.display = 'none'; continue; }
+      r.el.style.display = 'block';
+      // bars grow out of the axis at the very start (staggered by slot)
+      const grow = eo(clamp((t - 0.015 * p) / 0.32));
+      const breathe = 1 + 0.008 * after * Math.sin(live * 2.1 + ci * 1.7);
+      const w = Math.max(14, vals[ci] * scale * grow * breathe);
+      r.el.style.transform = `translateY(${rowY(p).toFixed(2)}px)`;
+      if (ci !== IN && ci !== CH) r.el.style.zIndex = posAt(ci, t) - posAt(ci, t - 0.02) < -1e-4 ? 2 : 1;
+      r.el.style.opacity = clamp(8.0 - p).toFixed(3);
+      r.bar.style.width = w.toFixed(2) + 'px';
+      r.val.style.left = (BAR_X + w + 16).toFixed(2) + 'px';
+      r.val.textContent = fmt(vals[ci]);
+      r.val.style.opacity = clamp((t - 0.12) / 0.15).toFixed(3);
+    }
+
+    // ── money moment: India passes China ──
+    const a = t - T_FX;
+    const pIN = posAt(IN, t);
+    const wIN = parseFloat(rows[IN].bar.style.width);
+    // row highlight band follows India's slot, fades in through the swap and then breathes
+    // opaque, so India slides over China cleanly; colour runs page-white → warm tint, then breathes
+    const bandA = clamp((t - (T_X - 0.2)) / 0.32);
+    if (t > T_X - 0.2) {
+      const k = bandA * (0.9 + 0.1 * Math.sin(Math.max(0, a - 0.3) * 3.2));
+      const mix = (c0, c1) => Math.round(c0 + (c1 - c0) * k);
+      band.style.display = 'block';
+      band.style.background = `rgb(${mix(250, 251)},${mix(254, 231)},${mix(253, 222)})`;
+      band.style.boxShadow = `0 ${(10 * bandA).toFixed(1)}px ${(30 * bandA).toFixed(1)}px rgba(120,60,30,${(0.10 * bandA).toFixed(3)})`;
+      rows[IN].el.querySelector('.lab').style.display = 'none';
+      rows[IN].val.style.background = 'transparent';
+    } else {
+      band.style.display = 'none';
+      rows[IN].el.querySelector('.lab').style.display = 'block';
+      rows[IN].val.style.background = '';
+    }
+    // sheen sweeps the bar once at the pass, again gently every ~1.6 s afterwards
+    const sw = (k) => { const s = clamp(k / 0.42); return s <= 0 || s >= 1 ? -300 : -240 + (wIN + 300) * ss(s); };
+    let sx = -300;
+    if (a > 0 && a < 0.42) sx = sw(a);
+    else if (a > 1.0) { const k = (a - 1.0) % 1.6; sx = sw(k); }
+    sheen.style.transform = `translateX(${sx.toFixed(1)}px)`;
+    // outline ring pulse out of the bar
+    if (a > 0 && a < 0.55) {
+      const s = clamp(a / 0.55), g = 4 + 26 * eo(s);
+      ring.style.opacity = (1 - s).toFixed(3);
+      ring.style.left = (BAR_X - g) + 'px'; ring.style.top = (6 - g) + 'px';
+      ring.style.width = (wIN + 2 * g) + 'px'; ring.style.height = (84 + 2 * g) + 'px';
+      ring.style.borderRadius = (12 + g) + 'px';
+    } else ring.style.opacity = 0;
+    // "#1" badge pops inside the bar's right end
+    const bs = clamp((a - 0.05) / 0.32);
+    const bsc = bs <= 0 ? 0 : backOut(bs) * (1 + 0.04 * Math.sin(Math.max(0, a - 0.4) * 3.2));
+    badge.style.opacity = bs > 0 ? '1' : '0';
+    badge.style.left = (BAR_X + wIN - 96) + 'px';
+    badge.style.transform = `scale(${bsc.toFixed(4)})`;
+    // callout pill wipes in under the chart
+    const cs = clamp((a + 0.02) / 0.3);
+    call.style.opacity = cs > 0 ? 1 : 0;
+    call.style.clipPath = `inset(0 ${(100 - 100 * eo(cs)).toFixed(2)}% 0 0 round 42px)`;
+    call.style.transform = `translateY(${(18 * (1 - eo(cs))).toFixed(2)}px)`;
+
+    // year counter (rounded so the pass reads "2023")
+    // odometer: each year's last ~45% rolls the changing digits up (rounded, so the pass reads "2023")
+    const Y = y + 0.5, n = Math.floor(Y), roll = ss(clamp((Y - n - 0.55) / 0.45));
+    const cur = String(Math.min(n, 2026)).padStart(4, '0'), nxt = String(Math.min(n + 1, 2026)).padStart(4, '0');
+    for (let i = 0; i < 4; i++) {
+      const d = DIG[i], changes = cur[i] !== nxt[i] && n < 2026;
+      if (d.a.textContent !== cur[i]) d.a.textContent = cur[i];
+      if (d.b.textContent !== nxt[i]) d.b.textContent = nxt[i];
+      const off = changes ? roll * 268 : 0;
+      d.a.style.transform = `translateY(${(-off).toFixed(2)}px)`;
+      d.b.style.transform = `translateY(${(268 - off).toFixed(2)}px)`;
+      d.b.style.display = changes ? 'block' : 'none';
+    }
+
+    // gentle camera: tiny drift always, slow push-in after the pass
+    const dq = clamp((t - 1.45) / 4.55), dr = 1 - (1 - dq) * (1 - dq) * (1 - 0.35 * dq);
+    const k = 1 + 0.045 * dr + 0.003 * Math.sin(t * 1.3);
+    stage.style.transform = `translate(${(-4 * dr + 2 * Math.sin(t * 0.7)).toFixed(2)}px,${(3 * Math.sin(t * 0.9)).toFixed(2)}px) scale(${k.toFixed(5)})`;
+  };
+  window.__info = { Y_CROSS, P };
+
+  await document.fonts.ready;
+  window.seek(0);
+  window.__ready = true;
+})();
+</script>
+</body></html>

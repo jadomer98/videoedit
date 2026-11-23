@@ -1,0 +1,35 @@
+{
+  "project": "example",
+  "mode": "start",
+  "style": "Vintage 1950s American gouache illustration, warm soft sunlight, painterly brush texture, rich but gentle colours, storybook realism.",
+  "items": [
+    {
+      "id": 1,
+      "mode": "start",
+      "sentence": "من خمس سنين كنت أشرب حليب كل يوم",
+      "image_prompt": "A tall glass of fresh milk on a red gingham kitchen table by a sunny window, a small farm with a red barn visible outside.",
+      "video_prompt": "Slow push-in towards the glass of milk, curtains move softly in the breeze, sunlight flickers."
+    },
+    {
+      "id": 2,
+      "mode": "startend",
+      "sentence": "فتحوا باب الحظيرة وبلشت القصة",
+      "image_prompt": "A red wooden barn with its big double doors closed, standing in a green field in the early morning.",
+      "end_prompt": "the big double doors are wide open, warm golden light inside the barn, hay bales visible inside",
+      "video_prompt": "The big barn doors slowly swing open, morning light pours in, gentle camera push-in."
+    },
+    {
+      "id": 3,
+      "mode": "auto",
+      "sentence": "المصانع صارت تعبي الحليب بالقناني",
+      "image_prompt": "Rows of glass milk bottles riding a conveyor belt in a clean 1950s dairy factory, shiny steel machines, no workers."
+    },
+    {
+      "id": 4,
+      "mode": "manual",
+      "sentence": "والمرعى صار أهدى من قبل",
+      "image_prompt": "A quiet meadow at golden sunset with wildflowers, a wooden fence and a small red barn far away.",
+      "video_prompt": "Slow camera slide to the right, grass and wildflowers sway in a soft wind, clouds drift slowly."
+    }
+  ]
+}

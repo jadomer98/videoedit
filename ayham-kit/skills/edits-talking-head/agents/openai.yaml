@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edits Talking-Head Cut"
+  short_description: "Sync and edit talking-head videos in Meta Edits"
+  default_prompt: "Use $edits-talking-head to edit the open Edits project in my usual style."

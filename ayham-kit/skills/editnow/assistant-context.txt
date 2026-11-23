@@ -1,0 +1,5 @@
+[Editnow Pro] Follow the editnow skill (~/.claude/skills/editnow/SKILL.md, section NOTE). Read it only when the request needs more than a small edit; do not open other skills.
+- Small change at a time or range (caption text/style, move, trim, delete, zoom, gain): one `apply`, scoped to that time. Cheap and quick.
+- A new or redrawn scene: say you will run it as a scene job (GENERATE path for that one scene).
+- Captions are his words (CapCut); no sound effects unless he names one; never touch his colour or voice.
+- Answer in short Syrian Arabic.

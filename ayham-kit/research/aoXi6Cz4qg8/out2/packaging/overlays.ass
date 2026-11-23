@@ -1,0 +1,326 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: label_1,Sans,91,&H00CBD9ED,&H0000FFFF,&H00697699,&H00000000,0,0,0,0,100,100,0,-36,1,1,0,5,0,0,0,1
+Style: subtitle_2,Sans,20,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,8,1,0,0,5,0,0,0,1
+Style: subtitle_3,Sans,40,&H008C9A99,&H0000FFFF,&H003A3530,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_4,Sans,38,&H00B5C5C5,&H0000FFFF,&H0047413A,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: subtitle_5,Sans,66,&H005AD1EF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_6,Sans,57,&H005FD3F1,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_7,Sans,42,&H0060D0E5,&H0000FFFF,&H002A4445,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: subtitle_8,Sans,27,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_9,Sans,93,&H00CBD6EA,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-34,1,0,0,5,0,0,0,1
+Style: subtitle_10,Sans,17,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,2,1,0,0,5,0,0,0,1
+Style: subtitle_11,Sans,41,&H008E9D9D,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_12,Sans,41,&H008C9A99,&H0000FFFF,&H004E4A46,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: subtitle_13,Sans,71,&H005DD8F0,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_14,Sans,83,&H005AD9F2,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_15,Sans,95,&H00A1ACC4,&H0000FFFF,&H00C7D5E7,&H00000000,0,0,0,0,100,100,0,-29,1,2,0,5,0,0,0,1
+Style: subtitle_16,Sans,16,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,4,1,0,0,5,0,0,0,1
+Style: subtitle_17,Sans,19,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_18,Sans,40,&H000A131C,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_19,Sans,45,&H0006111B,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_20,Sans,58,&H00313E47,&H0000FFFF,&H00ADC4CF,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: subtitle_21,Sans,18,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,5,1,0,0,5,0,0,0,1
+Style: label_22,Sans,97,&H00CDDAEE,&H0000FFFF,&H00586FA6,&H00000000,0,0,0,0,100,100,0,-32,1,1,0,5,0,0,0,1
+Style: label_23,Sans,96,&H00D0DBEF,&H0000FFFF,&H002E3A4E,&H00000000,0,0,0,0,100,100,0,-29,1,1,0,5,0,0,0,1
+Style: label_24,Sans,16,&H007C91B4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_25,Sans,77,&H00547BB2,&H0000FFFF,&H0018246D,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_26,Sans,96,&H00D0DBEF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-30,1,0,0,5,0,0,0,1
+Style: subtitle_27,Sans,20,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,4,1,0,0,5,0,0,0,1
+Style: subtitle_28,Sans,58,&H000F171F,&H0000FFFF,&H00ABC4D0,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_29,Sans,96,&H00CDD8EE,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-30,1,0,0,5,0,0,0,1
+Style: label_30,Sans,15,&H00A4B1CC,&H0000FFFF,&H00313955,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_31,Sans,93,&H00CDDAEE,&H0000FFFF,&H00C7D4E9,&H00000000,0,0,0,0,100,100,0,-30,1,1,0,5,0,0,0,1
+Style: subtitle_32,Sans,16,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,4,1,0,0,5,0,0,0,1
+Style: subtitle_33,Sans,40,&H008C9A99,&H0000FFFF,&H00302D28,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_34,Sans,39,&H00281409,&H0000FFFF,&H00727673,&H00000000,-1,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_35,Sans,94,&H00CAD7EC,&H0000FFFF,&H008288A0,&H00000000,0,0,0,0,100,100,0,-33,1,1,0,5,0,0,0,1
+Style: subtitle_36,Sans,16,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_37,Sans,16,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-4,1,0,0,5,0,0,0,1
+Style: label_38,Sans,13,&H00ADB9D7,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_39,Sans,18,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,2,1,0,0,5,0,0,0,1
+Style: subtitle_40,Sans,66,&H00193296,&H0000FFFF,&H0094C9E4,&H00000000,0,0,0,0,100,100,0,-0,1,4,0,5,0,0,0,1
+Style: label_41,Sans,83,&H00010C11,&H0000FFFF,&H00152EA0,&H00000000,0,0,0,0,100,100,0,-12,1,3,0,5,0,0,0,1
+Style: label_42,Sans,95,&H00C9D6EB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-31,1,0,0,5,0,0,0,1
+Style: subtitle_43,Sans,17,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,3,1,0,0,5,0,0,0,1
+Style: huazi_44,Sans,706,&H005B739D,&H0000FFFF,&H003E4C67,&H00000000,0,0,0,0,100,100,0,-6,1,2,0,5,0,0,0,1
+Style: subtitle_45,Sans,38,&H00020406,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_46,Sans,23,&H00B5CFD8,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: subtitle_47,Sans,24,&H004A99BD,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: subtitle_48,Sans,26,&H004B9ABE,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_49,Sans,77,&H00C6D0E3,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-39,1,0,0,5,0,0,0,1
+Style: subtitle_50,Sans,18,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-2,1,0,0,5,0,0,0,1
+Style: label_51,Sans,19,&H00465471,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_52,Sans,29,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,8,1,0,0,5,0,0,0,1
+Style: label_53,Sans,92,&H00C8D6E8,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-32,1,0,0,5,0,0,0,1
+Style: subtitle_54,Sans,17,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,8,1,0,0,5,0,0,0,1
+Style: label_55,Sans,92,&H00BCCEE7,&H0000FFFF,&H006D7893,&H00000000,0,0,0,0,100,100,0,-36,1,1,0,5,0,0,0,1
+Style: label_56,Sans,18,&H009EACCE,&H0000FFFF,&H00252C44,&H00000000,0,0,0,0,100,100,0,4,1,0,0,5,0,0,0,1
+Style: label_57,Sans,65,&H0032332F,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_58,Sans,164,&H0037352D,&H0000FFFF,&H0099A4A7,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_59,Sans,74,&H0037362E,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_60,Sans,133,&H0037362E,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_61,Sans,128,&H0037362E,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_62,Sans,18,&H0098AED6,&H0000FFFF,&H0031415F,&H00000000,0,0,0,0,100,100,0,6,1,0,0,5,0,0,0,1
+Style: label_63,Sans,91,&H00BBCDE6,&H0000FFFF,&H0054607C,&H00000000,0,0,0,0,100,100,0,-34,1,1,0,5,0,0,0,1
+Style: subtitle_64,Sans,18,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-4,1,0,0,5,0,0,0,1
+Style: subtitle_65,Sans,31,&H0093A5CD,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,6,1,0,0,5,0,0,0,1
+Style: label_66,Sans,94,&H00BFCEE9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-34,1,0,0,5,0,0,0,1
+Style: label_67,Sans,92,&H00BECFEB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-36,1,0,0,5,0,0,0,1
+Style: label_68,Sans,12,&H006F81A4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_69,Sans,17,&H0093A8CE,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_70,Sans,37,&H00645F73,&H0000FFFF,&H00201B2C,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_71,Sans,15,&H00938C8D,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_72,Sans,23,&H008E8EA1,&H0000FFFF,&H0013121D,&H0013121D,0,0,0,0,100,100,0,-6,3,8,0,5,0,0,0,1
+Style: label_73,Sans,87,&H00BDCFE8,&H0000FFFF,&H005B698A,&H00000000,0,0,0,0,100,100,0,-35,1,1,0,5,0,0,0,1
+Style: subtitle_74,Sans,13,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_75,Sans,39,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_76,Sans,28,&H0096A4C8,&H0000FFFF,&H00060A11,&H00060A11,0,0,0,0,100,100,0,11,3,8,0,5,0,0,0,1
+Style: label_77,Sans,25,&H007C89AB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_78,Sans,27,&H008FA1C9,&H0000FFFF,&H002C3754,&H00000000,0,0,0,0,100,100,0,5,1,1,0,5,0,0,0,1
+Style: label_79,Sans,205,&H0034447B,&H0000FFFF,&H004C60A8,&H00000000,0,0,0,0,100,100,0,4,1,3,0,5,0,0,0,1
+Style: subtitle_80,Sans,22,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,7,1,0,0,5,0,0,0,1
+Style: subtitle_81,Sans,16,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-7,1,0,0,5,0,0,0,1
+Style: label_82,Sans,93,&H00BDCFE8,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-31,1,0,0,5,0,0,0,1
+Style: label_83,Sans,16,&H009BAED4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-4,1,0,0,5,0,0,0,1
+Style: label_84,Sans,91,&H00BFD0EC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-34,1,0,0,5,0,0,0,1
+Style: subtitle_85,Sans,19,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,3,1,0,0,5,0,0,0,1
+Style: label_86,Sans,80,&H00C0E0EC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: subtitle_87,Sans,19,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_88,Sans,94,&H00BCD0EA,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-37,1,0,0,5,0,0,0,1
+Style: subtitle_89,Sans,22,&H0093A5CD,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_90,Sans,17,&H0033405F,&H0000FFFF,&H009AADD3,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_91,Sans,94,&H00C0CFEA,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-35,1,0,0,5,0,0,0,1
+Style: label_92,Sans,74,&H00CDD8EE,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-50,1,0,0,5,0,0,0,1
+Style: subtitle_93,Sans,18,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: subtitle_94,Sans,22,&H0093A5CD,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_95,Sans,23,&H00A0B6C1,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_96,Sans,22,&H00B7CCD6,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_97,Sans,20,&H00A1B2BB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: huazi_98,Sans,24,&H00A8BFCA,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_99,Sans,21,&H00B5CBD5,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_100,Sans,28,&H00191E10,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,1,1,0,0,5,0,0,0,1
+Style: subtitle_101,Sans,23,&H004E5D66,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_102,Sans,21,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_103,Sans,22,&H00B8CDD7,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_104,Sans,29,&H004A4E42,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,1,1,0,0,5,0,0,0,1
+Style: subtitle_105,Sans,20,&H00B5CBD5,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_106,Sans,24,&H00B5CBD5,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_107,Sans,22,&H008B9CA4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: subtitle_108,Sans,23,&H00A0B6C1,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_109,Sans,21,&H00B8CDD7,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_110,Sans,22,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_111,Sans,29,&H00353A2C,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,1,1,0,0,5,0,0,0,1
+Style: label_112,Sans,22,&H00B5CBD5,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_113,Sans,41,&H00181C0F,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,1,1,0,0,5,0,0,0,1
+Style: label_114,Sans,28,&H00424738,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,1,1,0,0,5,0,0,0,1
+Style: label_115,Sans,74,&H00D0DBEF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-54,1,0,0,5,0,0,0,1
+Style: label_116,Sans,23,&H00415767,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_117,Sans,67,&H00191F25,&H0000FFFF,&H004F5760,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_118,Sans,60,&H00AFBBCA,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_119,Sans,27,&H00B4CED7,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_120,Sans,18,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: subtitle_121,Sans,31,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_122,Sans,15,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_123,Sans,14,&H0086929D,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_124,Sans,13,&H0097A3B1,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_125,Sans,16,&H008B9CA4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_126,Sans,16,&H005D6874,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_127,Sans,60,&H00333F99,&H0000FFFF,&H00091035,&H00000000,-1,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: subtitle_128,Sans,17,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_129,Sans,13,&H0083909F,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_130,Sans,15,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_131,Sans,87,&H00437A98,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-2,1,0,0,5,0,0,0,1
+Style: huazi_132,Sans,80,&H0029317A,&H0000FFFF,&H000C102A,&H00000000,-1,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: subtitle_133,Sans,33,&H008C9A99,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_134,Sans,18,&H00616C79,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_135,Sans,17,&H009FABB9,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: subtitle_136,Sans,16,&H009CACC9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_137,Sans,30,&H00B0BCCB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: subtitle_138,Sans,20,&H00A0B6C1,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_139,Sans,29,&H00050C16,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-4,1,0,0,5,0,0,0,1
+Style: subtitle_140,Sans,26,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_141,Sans,17,&H00767F88,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_142,Sans,90,&H00353940,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_143,Sans,174,&H001B1E23,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_144,Sans,43,&H004D94B7,&H0000FFFF,&H001E506C,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_145,Sans,34,&H00242E38,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_146,Sans,44,&H009BA7B5,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_147,Sans,44,&H000C2336,&H0000FFFF,&H004182A3,&H00000000,0,0,0,0,100,100,0,1,1,3,0,5,0,0,0,1
+Style: subtitle_148,Sans,36,&H008C9A99,&H0000FFFF,&H00397391,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_149,Sans,45,&H001A4A65,&H0000FFFF,&H004483A3,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: label_150,Sans,39,&H0038414A,&H0000FFFF,&H00B6C3D5,&H00B6C3D5,0,0,0,0,100,100,0,-2,3,8,0,5,0,0,0,1
+Style: label_151,Sans,76,&H003C424A,&H0000FFFF,&H007B848D,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: subtitle_152,Sans,18,&H0094A1BF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_153,Sans,80,&H00D0DBEF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-34,1,0,0,5,0,0,0,1
+Style: subtitle_154,Sans,15,&H00A6B9DC,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_155,Sans,20,&H00A0B0D3,&H0000FFFF,&H0036405C,&H00000000,0,0,0,0,100,100,0,-7,1,0,0,5,0,0,0,1
+Style: label_156,Sans,74,&H00CDD9EC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-45,1,0,0,5,0,0,0,1
+Style: label_157,Sans,24,&H00FCFCFC,&H0000FFFF,&H000D0D0D,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: subtitle_158,Sans,17,&H009CACC9,&H0000FFFF,&H00222222,&H00222222,0,0,0,0,100,100,0,-0,3,8,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:06.60,label_1,,0,0,0,,{\pos(548,1022)}ROD
+Dialogue: 0,0:00:01.40,0:00:04.20,subtitle_2,,0,0,0,,{\pos(1097,907)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}EastDistrictAth
+Dialogue: 0,0:00:10.00,0:00:26.00,subtitle_3,,0,0,0,,{\pos(151,60)}1UP\N000110
+Dialogue: 1,0:00:10.40,0:00:24.20,label_4,,0,0,0,,{\pos(839,59)}HIGH SCORE\N000500
+Dialogue: 0,0:00:11.00,0:00:12.60,subtitle_5,,0,0,0,,{\pos(791,363)}LACTASE
+Dialogue: 1,0:00:16.40,0:00:16.60,label_6,,0,0,0,,{\pos(955,737)}LACTOSE
+Dialogue: 0,0:00:21.00,0:00:24.40,subtitle_7,,0,0,0,,{\pos(1105,692)}LACTOSE
+Dialogue: 0,0:00:25.40,0:00:31.60,subtitle_8,,0,0,0,,{\pos(1058,967)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}strictAth
+Dialogue: 1,0:00:25.40,0:00:35.00,label_9,,0,0,0,,{\pos(548,1022)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}ROD
+Dialogue: 0,0:00:32.00,0:00:33.40,subtitle_10,,0,0,0,,{\pos(1065,935)}irictAthetics
+Dialogue: 0,0:00:34.40,0:00:45.20,subtitle_11,,0,0,0,,{\pos(151,59)}1UP\N000500
+Dialogue: 0,0:00:45.60,0:00:52.00,subtitle_12,,0,0,0,,{\pos(115,34)}1UP
+Dialogue: 0,0:00:46.20,0:00:48.40,subtitle_13,,0,0,0,,{\pos(950,360)}FEAST!
+Dialogue: 0,0:00:50.60,0:00:52.00,subtitle_14,,0,0,0,,{\pos(954,307)}GAS!
+Dialogue: 1,0:00:52.00,0:01:06.60,label_15,,0,0,0,,{\pos(549,1022)}ROD
+Dialogue: 0,0:00:52.40,0:00:56.00,subtitle_16,,0,0,0,,{\pos(1093,875)\fad(200,200)}istrictAthletics
+Dialogue: 0,0:01:00.00,0:01:04.60,subtitle_17,,0,0,0,,{\pos(1061,976)}stDistrictAth
+Dialogue: 0,0:01:06.00,0:01:11.00,subtitle_18,,0,0,0,,{\pos(407,893)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}80-100%
+Dialogue: 0,0:01:09.00,0:01:10.60,subtitle_19,,0,0,0,,{\pos(374,528)\fad(200,200)}0-15%
+Dialogue: 0,0:01:22.40,0:01:22.60,subtitle_20,,0,0,0,,{\pos(1120,251)}0-15%
+Dialogue: 0,0:01:25.40,0:01:31.20,subtitle_21,,0,0,0,,{\pos(1097,918)}astDistrictAth
+Dialogue: 1,0:01:25.40,0:01:32.00,label_22,,0,0,0,,{\pos(547,1019)}ROD
+Dialogue: 1,0:01:36.00,0:01:39.40,label_23,,0,0,0,,{\pos(548,1021)}ROD
+Dialogue: 1,0:01:36.00,0:01:36.20,label_24,,0,0,0,,{\pos(1019,974)}ADi
+Dialogue: 1,0:01:40.40,0:01:40.60,label_25,,0,0,0,,{\pos(1427,412)}日品
+Dialogue: 1,0:01:44.80,0:01:52.80,label_26,,0,0,0,,{\pos(548,1021)}ROD
+Dialogue: 0,0:01:49.40,0:01:51.60,subtitle_27,,0,0,0,,{\pos(1077,957)}DistrictAth
+Dialogue: 0,0:01:51.60,0:01:52.80,subtitle_28,,0,0,0,,{\pos(1099,238)}0-15%
+Dialogue: 1,0:01:59.60,0:02:01.00,label_29,,0,0,0,,{\pos(548,1022)}ROD
+Dialogue: 1,0:02:05.00,0:02:06.60,label_30,,0,0,0,,{\pos(1078,913)}65T.1994
+Dialogue: 1,0:02:05.00,0:02:12.20,label_31,,0,0,0,,{\pos(548,1023)}ROD
+Dialogue: 0,0:02:07.40,0:02:09.20,subtitle_32,,0,0,0,,{\pos(1121,931)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}EastDistrictAthke
+Dialogue: 0,0:02:13.40,0:02:16.00,subtitle_33,,0,0,0,,{\pos(151,59)}1UP\N000110
+Dialogue: 1,0:02:13.40,0:02:16.00,label_34,,0,0,0,,{\pos(839,35)}HIGH SCORE
+Dialogue: 1,0:02:16.00,0:02:30.60,label_35,,0,0,0,,{\pos(548,1022)}ROD
+Dialogue: 0,0:02:16.40,0:02:23.00,subtitle_36,,0,0,0,,{\pos(1110,931)}East DistrictAthletics
+Dialogue: 0,0:02:21.60,0:02:23.00,subtitle_37,,0,0,0,,{\pos(1090,863)}trictAthlelics
+Dialogue: 1,0:02:24.00,0:02:24.60,label_38,,0,0,0,,{\pos(1063,865)}Distrio
+Dialogue: 0,0:02:25.20,0:02:25.60,subtitle_39,,0,0,0,,{\pos(1106,913)\fad(200,200)}EestDistrictAtl
+Dialogue: 0,0:02:33.00,0:02:33.20,subtitle_40,,0,0,0,,{\pos(830,300)}R
+Dialogue: 1,0:02:40.40,0:02:40.60,label_41,,0,0,0,,{\pos(683,588)}di
+Dialogue: 1,0:02:43.20,0:02:48.20,label_42,,0,0,0,,{\pos(549,1022)}ROD
+Dialogue: 0,0:02:44.80,0:02:45.80,subtitle_43,,0,0,0,,{\pos(1097,931)}East DistrictAt
+Dialogue: 1,0:02:45.60,0:02:47.20,huazi_44,,0,0,0,,{\pos(960,597)}国
+Dialogue: 0,0:02:49.40,0:02:52.80,subtitle_45,,0,0,0,,{\pos(960,263)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}MAGAZINE
+Dialogue: 0,0:02:49.40,0:02:53.20,subtitle_46,,0,0,0,,{\pos(538,470)}A newbook provides an udderly fascinating chronicle of the controversial drink
+Dialogue: 0,0:02:49.40,0:02:51.60,subtitle_47,,0,0,0,,{\pos(967,721)\fad(200,200)}And argue,they did: In subsequent reporting,Leslie's alleged that “the deaths of two-thirds of the childrenin NewYork and\NBrooklyn could be distinctly traced to the use of impure milk” and the normally restrained New York Times wondered how“the\N8,000 children that died lastyear from thepoison of swill milkcould not spur public health officials and local leaders into action.
+Dialogue: 0,0:02:51.80,0:02:53.20,subtitle_48,,0,0,0,,{\pos(967,769)\fad(200,200)}Brooklyn could be distinctly traced to theuse of impure milk”and the normally restrained NewYork Times wondered how“the\N8,000 children that died last year from the poison of swill milk could not spur public health oficials and local leaders into action.
+Dialogue: 1,0:02:54.00,0:03:00.00,label_49,,0,0,0,,{\pos(556,995)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}RODE
+Dialogue: 0,0:02:56.00,0:02:57.80,subtitle_50,,0,0,0,,{\pos(1075,895)}EastDistrictAthltic
+Dialogue: 1,0:02:57.00,0:02:57.40,label_51,,0,0,0,,{\pos(1079,914)}6ST:1
+Dialogue: 0,0:03:06.00,0:03:13.60,subtitle_52,,0,0,0,,{\pos(1113,865)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}rictAthletic
+Dialogue: 1,0:03:06.00,0:03:13.60,label_53,,0,0,0,,{\pos(548,1023)\fad(200,200)}ROD
+Dialogue: 0,0:03:17.80,0:03:18.20,subtitle_54,,0,0,0,,{\pos(1088,865)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}DistrictAthe
+Dialogue: 1,0:03:18.00,0:03:22.40,label_55,,0,0,0,,{\pos(549,1022)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}ROD
+Dialogue: 1,0:03:19.40,0:03:19.60,label_56,,0,0,0,,{\pos(1093,928)}EastDistrictAth
+Dialogue: 1,0:03:28.40,0:03:28.60,label_57,,0,0,0,,{\pos(426,397)}Louis Pasteur
+Dialogue: 1,0:03:37.40,0:03:37.60,label_58,,0,0,0,,{\pos(760,515)}FEEI
+Dialogue: 1,0:03:37.40,0:03:37.60,label_59,,0,0,0,,{\pos(762,708)}Pasteurization
+Dialogue: 1,0:03:39.00,0:03:39.20,label_60,,0,0,0,,{\pos(740,490)}Louis
+Dialogue: 1,0:03:39.00,0:03:39.20,label_61,,0,0,0,,{\pos(1127,495)}Pasteur
+Dialogue: 1,0:03:42.00,0:03:42.20,label_62,,0,0,0,,{\pos(1086,959)}EastDistrictAthle
+Dialogue: 1,0:03:42.00,0:03:48.60,label_63,,0,0,0,,{\pos(550,1022)\fad(200,200)}ROD
+Dialogue: 0,0:03:46.40,0:03:46.60,subtitle_64,,0,0,0,,{\pos(1102,937)}EastDistrictAthle
+Dialogue: 0,0:03:48.00,0:03:51.40,subtitle_65,,0,0,0,,{\pos(1090,1023)\fad(200,200)}DistrictA
+Dialogue: 1,0:03:52.00,0:03:57.40,label_66,,0,0,0,,{\pos(550,1021)}ROD
+Dialogue: 1,0:04:03.60,0:04:12.00,label_67,,0,0,0,,{\pos(550,1022)}ROD
+Dialogue: 1,0:04:04.40,0:04:04.60,label_68,,0,0,0,,{\pos(1075,942)}Sr.
+Dialogue: 1,0:04:09.00,0:04:09.20,label_69,,0,0,0,,{\pos(1093,905)}tDistrictAt
+Dialogue: 0,0:04:12.00,0:04:12.20,subtitle_70,,0,0,0,,{\pos(1656,138)}Deset
+Dialogue: 1,0:04:15.00,0:04:15.20,label_71,,0,0,0,,{\pos(1877,27)}MONDUIF\NDELLA
+Dialogue: 1,0:04:15.00,0:04:15.20,label_72,,0,0,0,,{\pos(1696,364)}Desset
+Dialogue: 1,0:04:15.80,0:04:18.60,label_73,,0,0,0,,{\pos(548,1024)}ROD
+Dialogue: 0,0:04:16.40,0:04:16.60,subtitle_74,,0,0,0,,{\pos(1153,881)}ast DistrictAttel
+Dialogue: 0,0:04:25.40,0:04:28.00,subtitle_75,,0,0,0,,{\pos(961,985)\fad(200,200)}California Fluid Milk Processor Advisory Board
+Dialogue: 1,0:04:28.20,0:04:30.20,label_76,,0,0,0,,{\pos(1109,919)\fad(200,200)}JirictAt
+Dialogue: 1,0:04:28.40,0:04:28.60,label_77,,0,0,0,,{\pos(1109,940)}.1994
+Dialogue: 1,0:04:30.60,0:04:34.60,label_78,,0,0,0,,{\pos(1110,916)}DistrictAth
+Dialogue: 1,0:04:31.40,0:04:31.60,label_79,,0,0,0,,{\pos(962,501)}福
+Dialogue: 0,0:04:31.40,0:04:31.60,subtitle_80,,0,0,0,,{\pos(1116,958)}65.1994
+Dialogue: 0,0:04:34.40,0:04:34.60,subtitle_81,,0,0,0,,{\pos(1073,896)}65T.1994
+Dialogue: 1,0:04:34.40,0:04:36.80,label_82,,0,0,0,,{\pos(550,1022)}ROD
+Dialogue: 1,0:04:35.80,0:04:36.20,label_83,,0,0,0,,{\pos(1100,886)}listrictAthletics
+Dialogue: 1,0:04:39.80,0:04:44.00,label_84,,0,0,0,,{\pos(550,1022)}ROD
+Dialogue: 0,0:04:40.20,0:04:42.20,subtitle_85,,0,0,0,,{\pos(1075,910)\fad(200,200)}stDistrictAth
+Dialogue: 1,0:04:48.00,0:04:49.60,label_86,,0,0,0,,{\pos(1005,418)\fad(200,200)}Margarine
+Dialogue: 0,0:04:51.00,0:04:53.20,subtitle_87,,0,0,0,,{\pos(1075,904)}DistrictAt
+Dialogue: 1,0:04:51.00,0:04:58.80,label_88,,0,0,0,,{\pos(549,1019)\fad(200,200)}ROD
+Dialogue: 0,0:04:58.40,0:05:01.40,subtitle_89,,0,0,0,,{\pos(1091,1018)}stDistrictA
+Dialogue: 1,0:05:05.80,0:05:08.80,label_90,,0,0,0,,{\pos(1030,946)}tDie
+Dialogue: 1,0:05:05.80,0:05:11.40,label_91,,0,0,0,,{\pos(550,1022)}ROD
+Dialogue: 1,0:05:15.00,0:05:19.60,label_92,,0,0,0,,{\pos(512,1026)}ROD
+Dialogue: 0,0:05:16.20,0:05:17.00,subtitle_93,,0,0,0,,{\pos(1061,912)}EastDistrictAt
+Dialogue: 0,0:05:18.60,0:05:19.60,subtitle_94,,0,0,0,,{\pos(1302,1016)}to onemolecules ofpotassium chloride,togetherwith
+Dialogue: 0,0:05:19.20,0:05:19.60,subtitle_95,,0,0,0,,{\pos(1303,495)}estfactorfortheprotectionofmankind,incorrecting
+Dialogue: 1,0:05:19.20,0:05:19.60,label_96,,0,0,0,,{\pos(1305,640)}constituent of the diet,but in too small amounts
+Dialogue: 1,0:05:19.20,0:05:19.60,label_97,,0,0,0,,{\pos(1304,667)}in the case of three of them, to enable the animals to
+Dialogue: 1,0:05:19.40,0:05:24.20,huazi_98,,0,0,0,,{\pos(1315,117)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}THEVEGETARIANDIET
+Dialogue: 1,0:05:19.40,0:05:25.80,label_99,,0,0,0,,{\pos(1316,327)}numerous properly planned feeding experiments,\Nbut such studieswerenotpossiblebefore thesolution\Noftheproblemof successfullyfeedingmixturesof\Npurified food-stuffs.These studies led to the formula-\Ntion ofan adequate working hypothesis regarding\Nwhatfactors operate tomake an adequate diet,and\Nmade possible the interpretation of the cause of\Nsuccess or of failurewith diets of the complexity em-
+Dialogue: 1,0:05:19.40,0:05:22.80,label_100,,0,0,0,,{\pos(559,304)}PRESERVATION OF VITALITY AND HEALTH\NE·V·MCOLLUM
+Dialogue: 0,0:05:19.40,0:05:19.60,subtitle_101,,0,0,0,,{\pos(1304,437)}ployedindailylife.Itwill beshownlater that the
+Dialogue: 0,0:05:19.40,0:05:25.80,subtitle_102,,0,0,0,,{\pos(1315,945)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}result of the observations in physiology,that muscle\Nbehaves more nearly normally in solutions con-\Ntaining certain salts in definite proportions.Ringer's\Nsolution contains,for each 100molecules of sodium\Nchloride,twomoleculesofcalcium chloride and two
+Dialogue: 1,0:05:20.00,0:05:22.80,label_103,,0,0,0,,{\pos(1308,699)}grow,revealed themineral constituents of the diet
+Dialogue: 1,0:05:20.80,0:05:21.20,label_104,,0,0,0,,{\pos(562,238)}THE NEWER KNOWLEDGE\NOFNUTRITION\NTHE USE OF FOODS FOR THE\NPRESERVATION OF VITALITY AND HEALTH\NE-V·MCOLLUM
+Dialogue: 0,0:05:21.00,0:05:21.20,subtitle_105,,0,0,0,,{\pos(1307,409)}numerous properly planned feeding experiments,\Nbutsuch studies were notpossiblebefore the solution\Noftheproblem ofsuccessfullyfeedingmixturesof\Npurified food-stuffs.These studiesled to the formula-\Ntion of an adequateworkinghypothesisregarding\Nwhat factors operate tomake an adequate diet,and\Nmade possible the interpretation of the cause of\Nsuccess or of failure with diets of the complexity em-\Nployed in daily life.It will be shown later that the\Nconsumption of milk and its products forms the great-\Nestfactorfortheprotection ofmankind,in correcting\Nthe faults in his otherwise vegetarian and meat diet.\NThe fact,that although the cereal grains each con-\Ntain every inorganic element which is contained in\Nan animal body,and every one which is a necessary
+Dialogue: 0,0:05:21.60,0:05:23.60,subtitle_106,,0,0,0,,{\pos(1315,376)}made possible theinterpretation of the causeof
+Dialogue: 0,0:05:21.60,0:05:25.80,subtitle_107,,0,0,0,,{\pos(1318,433)}ployed in daily life.Itwill be shown later that the
+Dialogue: 0,0:05:21.60,0:05:25.80,subtitle_108,,0,0,0,,{\pos(1317,480)}consumptionofmilkanditsproductsformsthegreat-\Nestfactorfortheprotection ofmankind,in correcting
+Dialogue: 1,0:05:21.60,0:05:25.20,label_109,,0,0,0,,{\pos(1313,659)}estfactorfor theprotection ofmankind,in correcting\NThe fact, that although the cereal grains each con-\Ntain every inorganic element which is contained in\Nan animal body,and every one which is a necessary\Nconstituentof the diet,but in too small amounts\Nin the case of three of them,to enable the animals to\Ngrow,revealed themineral constituentsof the diet\Nin a new and important light. The animal is sensi-\Ntivetoeithertheactualamountsofcertainofthe\Nmineralelements in the foodmixture,or to the re\Nlationships among them.Sidney Ringer was led
+Dialogue: 0,0:05:21.80,0:05:23.20,subtitle_110,,0,0,0,,{\pos(1310,850)}in1891 tohis description ofRinger's solution,as the
+Dialogue: 1,0:05:22.20,0:05:22.80,label_111,,0,0,0,,{\pos(559,208)}OFNUTRITION\NTHE USE OF FOODS FOR THE
+Dialogue: 1,0:05:23.00,0:05:25.80,label_112,,0,0,0,,{\pos(1317,581)}the faults inhis otherwise vegetarian and meat diet.\NThe fact,that although the cereal grains each con-\Ntain every inorganic element which is contained in\Nan animal body,and every one which is a necessary\Nconstituent of the diet,but in too small amounts
+Dialogue: 1,0:05:23.60,0:05:24.60,label_113,,0,0,0,,{\pos(557,326)}E·V·MCOLLUM
+Dialogue: 1,0:05:23.80,0:05:24.20,label_114,,0,0,0,,{\pos(551,251)}THE USE OF FOODS FOR THE\NPRESERVATION OF VITALITY AND HEALTH
+Dialogue: 1,0:05:25.40,0:05:25.80,label_115,,0,0,0,,{\pos(511,1025)}ROD
+Dialogue: 1,0:05:31.40,0:05:31.60,label_116,,0,0,0,,{\pos(836,231)}DIPAIHLIN
+Dialogue: 1,0:05:33.00,0:05:33.20,label_117,,0,0,0,,{\pos(1413,311)}MILK
+Dialogue: 1,0:05:33.00,0:05:34.60,label_118,,0,0,0,,{\pos(713,652)}MILK-FOR\NHEALTH
+Dialogue: 0,0:05:33.00,0:05:33.20,subtitle_119,,0,0,0,,{\pos(1413,781)}MIILKFORHEALTHCAMIPAIGN
+Dialogue: 0,0:05:33.00,0:05:33.20,subtitle_120,,0,0,0,,{\pos(1342,841)}Surfih Dhilane Snne Cailiege
+Dialogue: 0,0:05:34.20,0:05:35.00,subtitle_121,,0,0,0,,{\pos(1549,833)}MILKFORHEALTHCAMPAIGN\NBrown County\NSouthDakota State College\NU.S.Department of Agrieulture
+Dialogue: 0,0:05:34.20,0:05:34.60,subtitle_122,,0,0,0,,{\pos(765,907)\fad(200,200)}geants,parades,ete.
+Dialogue: 1,0:05:34.40,0:05:34.60,label_123,,0,0,0,,{\pos(1444,51)}urveys in
+Dialogue: 1,0:05:34.40,0:05:34.60,label_124,,0,0,0,,{\pos(1577,103)}should
+Dialogue: 0,0:05:34.40,0:05:35.00,subtitle_125,,0,0,0,,{\pos(1714,436)}These rats are the same age\Nexcept milk
+Dialogue: 1,0:05:34.40,0:05:35.00,label_126,,0,0,0,,{\pos(1379,644)}Milk builds a strong healthy\Nbody
+Dialogue: 1,0:05:34.40,0:05:34.60,label_127,,0,0,0,,{\pos(743,687)}HEALTH
+Dialogue: 0,0:05:34.40,0:05:34.60,subtitle_128,,0,0,0,,{\pos(1552,903)}Co-operating
+Dialogue: 1,0:05:34.40,0:05:34.60,label_129,,0,0,0,,{\pos(651,907)}hibats
+Dialogue: 0,0:05:34.40,0:05:34.60,subtitle_130,,0,0,0,,{\pos(674,922)}fphyxiealand dietary surveys.
+Dialogue: 1,0:05:36.00,0:05:40.60,label_131,,0,0,0,,{\pos(154,680)}FOR
+Dialogue: 1,0:05:36.00,0:05:40.40,huazi_132,,0,0,0,,{\pos(159,764)\fad(200,200)}TH
+Dialogue: 0,0:05:36.00,0:05:40.40,subtitle_133,,0,0,0,,{\pos(928,61)}making such information available.
+Dialogue: 1,0:05:37.40,0:05:37.60,label_134,,0,0,0,,{\pos(675,16)}Follow-up plans and
+Dialogue: 1,0:05:37.40,0:05:37.60,label_135,,0,0,0,,{\pos(817,16)}their result
+Dialogue: 0,0:05:37.40,0:05:37.60,subtitle_136,,0,0,0,,{\pos(139,902)}artment ofAgriculture
+Dialogue: 1,0:05:37.40,0:05:37.60,label_137,,0,0,0,,{\pos(926,932)}Brown County
+Dialogue: 0,0:05:39.00,0:05:39.20,subtitle_138,,0,0,0,,{\pos(1139,464)}These rats are the same age\Nexcept milk
+Dialogue: 1,0:05:39.00,0:05:39.20,label_139,,0,0,0,,{\pos(731,730)}body
+Dialogue: 0,0:05:39.00,0:05:39.20,subtitle_140,,0,0,0,,{\pos(836,975)}South Dakota State College
+Dialogue: 1,0:05:39.00,0:05:39.20,label_141,,0,0,0,,{\pos(178,987)}ganizations.
+Dialogue: 1,0:05:40.40,0:05:40.60,label_142,,0,0,0,,{\pos(1106,47)}UNERATH
+Dialogue: 1,0:05:40.40,0:05:42.80,label_143,,0,0,0,,{\pos(1242,164)\fad(200,200)}MILK
+Dialogue: 1,0:05:40.40,0:05:42.20,label_144,,0,0,0,,{\pos(1596,570)\fad(200,200)}and each had the same feed\Nexcept milk
+Dialogue: 1,0:05:40.40,0:05:40.60,label_145,,0,0,0,,{\pos(799,1000)}Milk builds a strong healthy
+Dialogue: 1,0:05:40.40,0:05:40.60,label_146,,0,0,0,,{\pos(815,1049)}body
+Dialogue: 1,0:05:42.00,0:05:42.20,label_147,,0,0,0,,{\pos(1687,622)}except milk
+Dialogue: 0,0:05:43.40,0:05:43.60,subtitle_148,,0,0,0,,{\pos(1156,22)}These rats are the same age
+Dialogue: 1,0:05:43.40,0:05:43.60,label_149,,0,0,0,,{\pos(1150,90)}and each had the same feed\Nexcept milk
+Dialogue: 1,0:05:43.40,0:05:43.60,label_150,,0,0,0,,{\pos(270,635)}Ik builds a strong healthy\Nbody
+Dialogue: 1,0:05:43.40,0:05:43.60,label_151,,0,0,0,,{\pos(733,1016)}LK FOR HEALTH CAMPAIGN
+Dialogue: 0,0:05:45.00,0:05:46.60,subtitle_152,,0,0,0,,{\pos(1052,912)\fad(200,200)}EastDistrictAthl
+Dialogue: 1,0:05:50.80,0:05:53.20,label_153,,0,0,0,,{\pos(516,1028)}ROD
+Dialogue: 0,0:05:51.00,0:05:51.20,subtitle_154,,0,0,0,,{\pos(1019,941)}stDist
+Dialogue: 1,0:05:54.60,0:05:55.60,label_155,,0,0,0,,{\pos(1015,956)}stDistrictAth
+Dialogue: 1,0:05:56.00,0:05:59.60,label_156,,0,0,0,,{\pos(513,1028)}ROD
+Dialogue: 1,0:05:57.00,0:06:00.00,label_157,,0,0,0,,{\pos(938,869)}Omaraburobb
+Dialogue: 0,0:05:58.20,0:05:59.40,subtitle_158,,0,0,0,,{\pos(923,908)}Subscribe

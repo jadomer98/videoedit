@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>cat B-roll</title>
+<style>
+  @font-face { font-family: 'PlexAr'; src: url('fonts/IBMPlexSansArabic-ExtraLight.ttf'); font-weight: 200; font-display: block; }
+  @font-face { font-family: 'PlexAr'; src: url('fonts/IBMPlexSansArabic-Light.ttf'); font-weight: 300; font-display: block; }
+  @font-face { font-family: 'PlexAr'; src: url('fonts/IBMPlexSansArabic-Regular.ttf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'PlexAr'; src: url('fonts/IBMPlexSansArabic-SemiBold.ttf'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'PlexAr'; src: url('fonts/IBMPlexSansArabic-Bold.ttf'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'PlexMono'; src: url('fonts/IBMPlexMono-Light.ttf'); font-weight: 300; font-display: block; }
+  @font-face { font-family: 'PlexMono'; src: url('fonts/IBMPlexMono-Regular.ttf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'PlexMono'; src: url('fonts/IBMPlexMono-SemiBold.ttf'); font-weight: 600; font-display: block; }
+  @font-face { font-family: 'Amiri'; src: url('fonts/Amiri-Regular.ttf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Amiri'; src: url('fonts/Amiri-Bold.ttf'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'ReemKufi'; src: url('fonts/ReemKufi.ttf'); font-weight: 400 700; font-display: block; }
+  @font-face { font-family: 'LeagueGothic'; src: url('fonts/LeagueGothic.ttf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Alexandria'; src: url('fonts/Alexandria-Bold.ttf'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf'); font-weight: 100 900; font-display: block; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="engine.js"></script>
+<script src="st_xray.js"></script>
+<script src="st_xray2.js"></script>
+<script src="st_radar.js"></script>
+<script src="st_keynote.js"></script>
+<script src="st_dexp.js"></script>
+<script src="st_spy.js"></script>
+<script src="st_pinto.js"></script>
+<script src="st_blueprint.js"></script>
+<script src="st_thermal.js"></script>
+<script src="st_vinv.js"></script>
+<script src="st_engrave.js"></script>
+<script src="st_gen.js"></script>
+<script src="p4/kit_shim.js"></script>
+<script src="p4/live_prev.js"></script>
+<script src="parts/hook.js"></script>
+<script src="parts/cards.js"></script>
+<script src="parts/p2.js"></script>
+<script src="parts/p3.js"></script>
+<script src="parts/p4.js"></script>
+<script src="parts/p5.js"></script>
+<script src="parts/p6.js"></script>
+<script>
+boot(['200 40px PlexAr', '300 40px PlexAr', '400 40px PlexAr', '600 40px PlexAr', '700 40px PlexAr',
+      '300 20px PlexMono', '400 20px PlexMono', '600 20px PlexMono', '400 40px Amiri', '700 40px Amiri', '400 40px Inter', '600 40px Inter', '500 40px ReemKufi', '700 40px ReemKufi', '400 40px LeagueGothic', '700 40px Alexandria'])
+  .catch(e => { console.error(e); throw e; });
+</script>
+</body>
+</html>

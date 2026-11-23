@@ -1,0 +1,495 @@
+<!-- Example for the globe skill: our own clip, built for a local frame-by-frame renderer (three.js and fonts load from local paths; use the CDN and system fonts instead). -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>globe</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04060c}
+  canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script src="../node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="../node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="../node_modules/topojson-client/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const W = 1080, H = 1920;
+window.DURATION = 6.0;
+
+// ---------- helpers ----------
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const easeInOutCubic = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const D2R = Math.PI / 180;
+// lat/lon → unit vector. lon 0 faces +z, east is +x, north is +y.
+const ll = (lat, lon, r = 1) => new THREE.Vector3(r * Math.cos(lat * D2R) * Math.sin(lon * D2R), r * Math.sin(lat * D2R),
+  r * Math.cos(lat * D2R) * Math.cos(lon * D2R));
+
+// ---------- data ----------
+const LHR = { code: 'LHR', lat: 51.47, lon: -0.45 };
+const CITIES = [
+  ['CDG', 'Paris', 49.01, 2.55], ['MAD', 'Madrid', 40.47, -3.56], ['FCO', 'Rome', 41.80, 12.25],
+  ['BER', 'Berlin', 52.37, 13.50], ['KEF', 'Reykjavik', 63.99, -22.62], ['OSL', 'Oslo', 60.19, 11.10],
+  ['ATH', 'Athens', 37.94, 23.94], ['IST', 'Istanbul', 41.26, 28.74], ['CAI', 'Cairo', 30.12, 31.41],
+  ['LOS', 'Lagos', 6.58, 3.32], ['JFK', 'New York', 40.64, -73.78], ['YYZ', 'Toronto', 43.68, -79.63],
+  ['DOH', 'Doha', 25.27, 51.61], ['DXB', 'Dubai', 25.25, 55.36], ['NBO', 'Nairobi', -1.32, 36.93],
+  ['MIA', 'Miami', 25.79, -80.29], ['DEL', 'Delhi', 28.56, 77.10], ['BOM', 'Mumbai', 19.09, 72.87],
+  ['GRU', 'São Paulo', -23.43, -46.47], ['JNB', 'Johannesburg', -26.14, 28.24], ['LAX', 'Los Angeles', 33.94, -118.41],
+  ['HKG', 'Hong Kong', 22.31, 113.91], ['SIN', 'Singapore', 1.36, 103.99], ['HND', 'Tokyo', 35.55, 139.78],
+  ['SYD', 'Sydney', -33.94, 151.18],
+].map(([code, name, lat, lon]) => ({ code, name, lat, lon }));
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0x04060c, 1);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const FOV = 26;
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 200);
+const globe = new THREE.Group(); scene.add(globe);
+
+// background: soft radial wash + faint stars (fixed to the camera, so they barely move)
+{
+  const c = document.createElement('canvas'); c.width = 540; c.height = 960;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(270, 540, 40, 270, 540, 620);
+  grd.addColorStop(0, '#0d1428'); grd.addColorStop(0.55, '#070a16'); grd.addColorStop(1, '#03040a');
+  g.fillStyle = grd; g.fillRect(0, 0, 540, 960);
+  scene.background = new THREE.CanvasTexture(c); scene.background.colorSpace = THREE.SRGBColorSpace;
+}
+const stars = (() => {
+  const r = mulberry32(77), n = 420, pos = new Float32Array(n * 3), a = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    pos.set([40 * s * Math.cos(th), 40 * u, 40 * s * Math.sin(th)], i * 3); a[i] = 0.15 + 0.55 * Math.pow(r(), 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('a', new THREE.BufferAttribute(a, 1));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+    uniforms: { uT: { value: 0 } },
+    vertexShader: `attribute float a; varying float va; uniform float uT;
+      void main(){ va = a * (0.75 + 0.25*sin(uT*2.0 + position.x*3.1)); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); gl_PointSize = 2.2 + a*2.0; }`,
+    fragmentShader: `varying float va; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(vec3(.75,.8,1.)*va*(1.-d*2.),1.); }`,
+    blending: THREE.AdditiveBlending });
+  const p = new THREE.Points(g, m); scene.add(p); return p;
+})();
+
+// ocean / occluder sphere with a soft inner rim
+const ocean = new THREE.Mesh(new THREE.SphereGeometry(0.997, 128, 96), new THREE.ShaderMaterial({
+  uniforms: {},
+  vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float f = clamp(1.0 - dot(normalize(vN),normalize(vV)), 0.0, 1.0);
+    vec3 base = mix(vec3(0.0060,0.0105,0.026), vec3(0.0030,0.0050,0.0130), f);
+    float f2 = f*f; base += vec3(0.10,0.22,0.65) * f2*f*sqrt(f) * 0.30;
+    gl_FragColor = vec4(base,1.); }`,
+}));
+globe.add(ocean);
+
+// atmosphere halo (back-face shell, fixed in camera space so it never rotates)
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.07, 96, 64), new THREE.ShaderMaterial({
+  side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uK: { value: 1 } },
+  vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vV; uniform float uK; void main(){ float d = dot(-normalize(vN), normalize(vV));
+    float i = clamp(d / 0.36, 0.0, 1.0); i = i*i*(3.0-2.0*i); i = i*i*i;
+    gl_FragColor = vec4(vec3(0.16,0.34,1.0) * i * 0.36 * uK, 1.); }`,
+}));
+scene.add(atmo);
+
+// ---------- land dots ----------
+async function landMask() {
+  const topo = await (await fetch('../node_modules/world-atlas/land-50m.json')).json();
+  const land = topojson.feature(topo, topo.objects.land);
+  const MW = 3600, MH = 1800;
+  const c = document.createElement('canvas'); c.width = MW; c.height = MH;
+  const g = c.getContext('2d');
+  const proj = d3.geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MW / 2, MH / 2]).precision(0.1);
+  g.fillStyle = '#000'; g.fillRect(0, 0, MW, MH);
+  g.fillStyle = '#fff'; g.beginPath(); d3.geoPath(proj, g)(land); g.fill();
+  const data = g.getImageData(0, 0, MW, MH).data;
+  return (lat, lon) => {
+    const x = Math.floor((lon + 180) / 360 * MW) % MW, y = clamp(Math.floor((90 - lat) / 180 * MH), 0, MH - 1);
+    return data[(y * MW + x) * 4] > 127;
+  };
+}
+
+const DOT_STEP = 0.9;   // degrees between dot rows / along rows
+const MAX_CITY = 26;
+const dotUniforms = {
+  uScale: { value: 1 }, uT: { value: 0 },
+  uCity: { value: Array.from({ length: MAX_CITY }, () => new THREE.Vector4(0, 0, 1, -99)) },   // xyz pos, w = last arrival time
+  uLon: { value: ll(LHR.lat, LHR.lon) },
+};
+let dots;
+async function buildDots() {
+  const isLand = await landMask();
+  const pos = [], rnd = [];
+  const r = mulberry32(9);
+  for (let lat = -85 + DOT_STEP / 2; lat < 84; lat += DOT_STEP) {
+    const n = Math.max(1, Math.round(360 * Math.cos(lat * D2R) / DOT_STEP));
+    const off = (Math.round(lat / DOT_STEP) % 2) * 0.5;
+    for (let i = 0; i < n; i++) {
+      const lon = -180 + (i + off) * 360 / n;
+      if (!isLand(lat, lon)) continue;
+      const v = ll(lat, lon, 1.0);
+      pos.push(v.x, v.y, v.z); rnd.push(r());
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('rnd', new THREE.Float32BufferAttribute(rnd, 1));
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: dotUniforms,
+    vertexShader: `
+      attribute float rnd; uniform float uScale; uniform float uT; uniform vec4 uCity[${MAX_CITY}]; uniform vec3 uLon;
+      varying float vA; varying vec3 vHot;
+      void main(){
+        vec4 mv = modelViewMatrix*vec4(position,1.);
+        vec3 n = normalize(normalMatrix*position);
+        float ndv = dot(n, normalize(-mv.xyz));
+        vA = mix(0.18, 1.0, smoothstep(0.0, 0.6, ndv)) * (0.85 + 0.15*rnd);
+        // ripples: arrivals at cities + a constant pulse around London
+        float hot = 0.0;
+        for (int i=0;i<${MAX_CITY};i++){
+          float age = uT - uCity[i].w;
+          if (age < 0.0 || age > 1.2) continue;
+          float ang = acos(clamp(dot(position, uCity[i].xyz), -1.0, 1.0)) * 57.2958;
+          float ring = 0.6 + age * 7.0;
+          float dr = (ang - ring)/0.9;
+          hot += exp(-dr*dr) * (1.0 - age/1.2) + exp(-ang*ang/2.0) * (1.0 - smoothstep(0.0,1.2,age));
+        }
+        float la = acos(clamp(dot(position, uLon), -1.0, 1.0)) * 57.2958;
+        float ph = fract(uT/0.9);
+        float dl = (la - (0.5 + ph*6.0))/0.9;
+        hot += exp(-dl*dl) * (1.0 - ph) * 0.9 + exp(-la*la/3.0)*0.8;
+        hot = clamp(hot, 0.0, 1.4);
+        vHot = vec3(hot);
+        gl_Position = projectionMatrix*mv;
+        gl_PointSize = uScale * (1.0 + 0.25*hot) / -mv.z;
+      }`,
+    fragmentShader: `
+      varying float vA; varying vec3 vHot;
+      void main(){
+        float d = length(gl_PointCoord - .5);
+        float a = 1.0 - smoothstep(0.36, 0.5, d);
+        if (a <= 0.0) discard;
+        float h = vHot.x;
+        vec3 base = vec3(0.60, 0.65, 0.76);
+        vec3 col = mix(base, vec3(1.0, 0.46, 0.16) * 1.15, clamp(h, 0.0, 1.0));
+        gl_FragColor = vec4(col, a * vA * mix(0.72, 1.0, clamp(h,0.,1.)));
+      }`,
+  });
+  dots = new THREE.Points(g, m);
+  globe.add(dots);
+  return pos.length / 3;
+}
+
+// ---------- routes ----------
+const ORANGE = new THREE.Color('#ff6418');
+const routeMatVS = `varying float vS; varying float vF; varying vec3 vN; varying vec3 vV;
+  void main(){ vS = uv.x; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+const routeMatFS = `uniform float uHead; uniform float uTail; uniform float uTrack; uniform float uComet; uniform vec3 uCol;
+  varying float vS; varying vec3 vN; varying vec3 vV;
+  void main(){
+    if (vS > uHead) discard;
+    float edge = sqrt(clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0));
+    float d = (uHead - vS) / max(uTail, 1e-4);
+    float comet = exp(-d * 2.6) * uComet;
+    float start = smoothstep(0.0, 0.02, vS);
+    vec3 col = uCol * (uTrack + comet * 1.6) + vec3(1.0, 0.78, 0.45) * comet*comet*comet * 1.1;
+    gl_FragColor = vec4(col * edge * start, 1.0);
+  }`;
+function routeMaterial() {
+  return new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uHead: { value: 0 }, uTail: { value: 0.3 }, uTrack: { value: 0 }, uComet: { value: 0 }, uCol: { value: ORANGE.clone() } },
+    vertexShader: routeMatVS, fragmentShader: routeMatFS });
+}
+
+// glow sprite texture (deterministic canvas)
+const glowTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.12, 'rgba(255,236,210,0.95)');
+  grd.addColorStop(0.3, 'rgba(255,140,70,0.45)'); grd.addColorStop(0.6, 'rgba(255,110,40,0.12)'); grd.addColorStop(1, 'rgba(255,100,30,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const makeSprite = (s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending })); sp.scale.setScalar(s); return sp; };
+
+const ringGeo = new THREE.RingGeometry(0.86, 1.0, 64);
+function makeRing() {
+  const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 0.72, 0.30), transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  m.visible = false; return m;
+}
+function orientOnSurface(obj, v, lift = 1.002) {
+  obj.position.copy(v).multiplyScalar(lift);
+  obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v.clone().normalize());
+}
+
+const P0 = ll(LHR.lat, LHR.lon);
+const ROUTES = CITIES.map((c, idx) => {
+  const p1 = ll(c.lat, c.lon);
+  const ang = P0.angleTo(p1);                        // radians
+  const lift = 0.012 + 0.30 * Math.pow(ang / Math.PI, 1.05);
+  const N = 96, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const s = i / N;
+    // slerp on the great circle
+    const v = new THREE.Vector3().copy(P0).multiplyScalar(Math.sin((1 - s) * ang) / Math.sin(ang))
+      .add(p1.clone().multiplyScalar(Math.sin(s * ang) / Math.sin(ang)));
+    const h = 1.0 + lift * Math.sin(Math.PI * s);
+    pts.push(v.normalize().multiplyScalar(h));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const segs = Math.max(24, Math.round(220 * ang / Math.PI) + 24);
+  const trackGeo = new THREE.TubeGeometry(curve, segs, 0.0042, 6, false);
+  const cometGeo = new THREE.TubeGeometry(curve, segs, 0.0075, 8, false);
+  return { ...c, idx, p1, ang, curve, trackGeo, cometGeo, km: ang * 6371 };
+});
+
+// ---------- flight schedule (deterministic) ----------
+// Wave 1: every route launches once, near ones first (they read while we're zoomed on Europe).
+const flights = [];
+{
+  const r = mulberry32(4242);
+  const order = [...ROUTES].sort((a, b) => a.ang - b.ang);
+  const n = order.length;
+  order.forEach((rt, i) => {
+    const t0 = 0.12 + 0.86 * Math.pow(i / (n - 1), 0.95) + (r() - 0.5) * 0.03;
+    const dur = 0.30 + 0.62 * Math.pow(rt.ang / Math.PI, 0.7);
+    flights.push({ rt, t0, dur, wave: 1 });
+  });
+  // Wave 2+: keeps firing after the money moment.
+  let t = 1.62;
+  const pool = ROUTES.filter((x) => x.ang > 0.12);
+  while (t < 6.4) {
+    const rt = pool[Math.floor(r() * pool.length)];
+    const dur = 0.55 + 0.9 * Math.pow(rt.ang / Math.PI, 0.7);
+    flights.push({ rt, t0: t, dur, wave: 2 });
+    t += 0.075 + r() * 0.07;
+  }
+}
+const firstArrival = new Map();
+for (const f of flights) if (f.wave === 1) firstArrival.set(f.rt.idx, f.t0 + f.dur);
+
+// meshes
+const routeGroup = new THREE.Group(); globe.add(routeGroup);
+for (const rt of ROUTES) {
+  rt.track = new THREE.Mesh(rt.trackGeo, routeMaterial()); rt.track.renderOrder = 2; routeGroup.add(rt.track);
+  rt.cityDot = makeSprite(0.03); rt.cityDot.position.copy(rt.p1).multiplyScalar(1.004); routeGroup.add(rt.cityDot);
+}
+const COMET_POOL = 40, RING_POOL = 40;
+const comets = Array.from({ length: COMET_POOL }, () => {
+  const mesh = new THREE.Mesh(ROUTES[0].cometGeo, routeMaterial()); mesh.renderOrder = 3; mesh.visible = false;
+  const head = makeSprite(0.06); head.visible = false; head.renderOrder = 4;
+  routeGroup.add(mesh, head); return { mesh, head };
+});
+const rings = Array.from({ length: RING_POOL }, () => { const m = makeRing(); globe.add(m); return m; });
+
+// London marker: core + pulse rings
+const lonCore = makeSprite(0.075); lonCore.position.copy(P0).multiplyScalar(1.006); globe.add(lonCore);
+const lonRings = [makeRing(), makeRing(), makeRing()]; lonRings.forEach((m) => globe.add(m));
+
+// airport code labels (drawn on the 2D HUD canvas)
+const LABELS = ['JFK', 'LAX', 'GRU', 'JNB', 'DXB', 'DEL', 'SIN', 'HND', 'SYD', 'HKG', 'NBO', 'MIA'];
+const labelRts = LABELS.map((code) => ROUTES.find((r) => r.code === code));
+// The HUD is drawn on an offscreen 2D canvas and composited inside the WebGL frame (one layer: no compositor tiles).
+const hud = document.createElement('canvas'); hud.width = W; hud.height = H; const hx = hud.getContext('2d', { willReadFrequently: true });
+// uploaded as raw pixels (a canvas→texture upload came through stale/black in headless Chrome)
+const hudTex = new THREE.DataTexture(new Uint8Array(W * H * 4), W, H, THREE.RGBAFormat);
+hudTex.minFilter = hudTex.magFilter = THREE.NearestFilter; hudTex.generateMipmaps = false;
+
+// ---------- post ----------
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.setPixelRatio(1); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 1.0, 0.55, 0.62);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const hudPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, tHud: { value: hudTex } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform sampler2D tHud; varying vec2 vUv;
+    void main(){ vec4 b = texture2D(tDiffuse, vUv); vec4 h = texture2D(tHud, vec2(vUv.x, 1.0 - vUv.y)); gl_FragColor = vec4(mix(b.rgb, h.rgb, h.a), 1.0); }`,
+});
+hudPass.uniforms.tHud.value = hudTex;    // ShaderPass clones uniforms (and textures); point it back at the live one
+composer.addPass(hudPass);
+
+// ---------- camera path ----------
+// view = which lat/lon faces the camera, rpx = globe radius on screen (px), cy = screen y of globe centre
+function view(t) {
+  const k = easeInOutCubic((t - 0.05) / 1.05);
+  const lat = lerp(LHR.lat - 1, 33, k);
+  const drift = Math.max(0, t - 1.0);
+  const lon = lerp(LHR.lon + 1, 20, k) + drift * 3.2 + 0.6 * Math.sin(t * 0.7);
+  const rpx = lerp(1450, 535, Math.pow(k, 0.85)) + drift * 6;
+  const cy = lerp(960, 1075, k);
+  return { lat, lon, rpx, cy };
+}
+const focal = (H / 2) / Math.tan(FOV / 2 * D2R);
+const tmpV = new THREE.Vector3();
+
+function flightHead(f, t) { return easeInOutCubic((t - f.t0) / f.dur) ; }
+
+window.seek = (t) => {
+  const v = view(t);
+  globe.rotation.set(v.lat * D2R, -v.lon * D2R, 0, 'XYZ');
+  // camera distance for desired projected radius: tan(asin(1/d)) = rpx/focal
+  const tanA = v.rpx / focal, sinA = tanA / Math.sqrt(1 + tanA * tanA);
+  const dist = 1 / sinA;
+  camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
+  camera.near = Math.max(0.02, dist - 1.6); camera.far = dist + 60;
+  camera.setViewOffset(W, H, 0, -(v.cy - H / 2), W, H);
+  camera.updateProjectionMatrix();
+  globe.updateMatrixWorld(true);
+
+  // dots: size in px at distance 1 → world size of DOT_STEP * 0.5
+  dotUniforms.uScale.value = focal * (DOT_STEP * D2R) * 0.6;
+  dotUniforms.uT.value = t;
+  stars.material.uniforms.uT.value = t;
+  stars.rotation.y = -v.lon * D2R * 0.08; stars.rotation.x = v.lat * D2R * 0.08;
+
+  // tracks (persistent web): grows behind the first flight, holds, then settles dimmer
+  for (const r of ROUTES) {
+    const f = flights.find((x) => x.wave === 1 && x.rt === r);
+    const h = flightHead(f, t);
+    const u = r.track.material.uniforms;
+    u.uHead.value = h <= 0 ? -1 : h;
+    const settle = lerp(0.85, 0.5, sstep(2.0, 3.6, t));
+    u.uTrack.value = settle; u.uComet.value = 0;
+    // city dot: lights on first arrival
+    const arr = firstArrival.get(r.idx);
+    const on = sstep(arr - 0.04, arr + 0.08, t);
+    r.cityDot.visible = on > 0;
+    r.cityDot.material.opacity = on * 0.9;
+    r.cityDot.scale.setScalar(0.034 * (1 + 0.8 * Math.exp(-Math.max(0, t - arr) * 5)) );
+  }
+
+  // comets: active flights
+  let ci = 0, ri = 0;
+  for (const c of comets) { c.mesh.visible = false; c.head.visible = false; }
+  for (const r of rings) r.visible = false;
+  const cityLast = new Array(MAX_CITY).fill(-99);
+  for (const f of flights) {
+    const age = t - f.t0;
+    if (age < 0) continue;
+    const arr = f.t0 + f.dur;
+    // arrival ring + dot ripple
+    if (t >= arr) {
+      cityLast[f.rt.idx] = Math.max(cityLast[f.rt.idx], arr);
+      const ra = t - arr;
+      if (ra < 0.7 && ri < RING_POOL) {
+        const m = rings[ri++]; m.visible = true;
+        orientOnSurface(m, f.rt.p1, 1.003);
+        const s = 0.01 + 0.05 * easeOutCubic(ra / 0.7);
+        m.scale.setScalar(s); m.material.opacity = 0.95 * (1 - ra / 0.7);
+      }
+    }
+    const tailOut = f.wave === 1 ? 0.6 : 0.35;                       // comet tail drains into the city after landing
+    if (age > f.dur + tailOut || ci >= COMET_POOL) continue;
+    const c = comets[ci++];
+    c.mesh.geometry = f.rt.cometGeo; c.mesh.visible = true;
+    const h = flightHead(f, t);
+    const u = c.mesh.material.uniforms;
+    u.uHead.value = Math.max(h, 1e-4);
+    const tl = f.wave === 1 ? 0.55 : 0.32;
+    u.uTail.value = tl;
+    u.uTrack.value = 0;
+    u.uComet.value = 1.0 - sstep(f.dur, f.dur + tailOut, age);
+    if (h < 1) {
+      c.head.visible = true;
+      c.head.position.copy(f.rt.curve.getPointAt(clamp(h, 0, 1)));
+      c.head.material.opacity = sstep(0, 0.05, age);
+      c.head.scale.setScalar((f.wave === 1 ? 0.07 : 0.055) * (0.75 + 0.25 * Math.sin(Math.PI * h)) + 0.012 * f.rt.ang);
+    }
+  }
+  ROUTES.forEach((r, i) => dotUniforms.uCity.value[i].set(r.p1.x, r.p1.y, r.p1.z, cityLast[i]));
+
+  // London pulse
+  const lp = 0.85 + 0.15 * Math.sin(t * 9);
+  lonCore.scale.setScalar(0.085 * lp);
+  lonRings.forEach((m, i) => {
+    const ph = ((t / 0.9) + i / 3) % 1;
+    m.visible = true; orientOnSurface(m, P0, 1.004);
+    m.scale.setScalar(0.01 + 0.06 * easeOutCubic(ph)); m.material.opacity = 0.9 * Math.pow(1 - ph, 1.5);
+  });
+
+  // HUD (2D canvas)
+  hx.clearRect(0, 0, W, H);
+  { const g = hx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(3,5,11,0.72)'); g.addColorStop(1, 'rgba(3,5,11,0)');
+    hx.fillStyle = g; hx.fillRect(0, 0, W, 420); }
+  const camDir = new THREE.Vector3();
+  const project = (p) => {
+    tmpV.copy(p).applyMatrix4(globe.matrixWorld);
+    const n = tmpV.clone().normalize();
+    camDir.copy(camera.position).sub(tmpV).normalize();
+    const facing = sstep(0.12, 0.35, n.dot(camDir));
+    tmpV.project(camera);
+    return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H, facing };
+  };
+  const tag = (txt, p, a, col, left = false, off = 22) => {
+    if (a <= 0.003) return;
+    hx.globalAlpha = a; hx.font = "600 24px 'JetBrains Mono'"; hx.textBaseline = 'alphabetic';
+    hx.shadowColor = 'rgba(3,5,11,0.95)'; hx.shadowBlur = 9; hx.fillStyle = col;
+    hx.textAlign = left ? 'right' : 'left';
+    const tx = left ? p.x - off : p.x + 15, ty = left ? p.y + 8 : p.y - 15;
+    hx.fillText(txt, tx, ty); hx.fillText(txt, tx, ty); hx.textAlign = 'left';
+    hx.shadowBlur = 0; hx.globalAlpha = 1;
+  };
+  labelRts.forEach((r) => {
+    const arr = firstArrival.get(r.idx), p = project(r.p1);
+    tag(r.code, p, sstep(arr, arr + 0.15, t) * sstep(0.8, 1.0, t) * p.facing * 0.92, '#e9e6e1');
+  });
+  { const p = project(P0); tag('LHR', p, p.facing, '#ffb48c', true, Math.max(24, v.rpx * 0.1)); }
+
+  const secs = 14 * 3600 + 32 * 60 + 6 + Math.floor(t);
+  const hh = String(Math.floor(secs / 3600)).padStart(2, '0'), mm = String(Math.floor(secs / 60) % 60).padStart(2, '0'), ss = String(secs % 60).padStart(2, '0');
+  const departed = flights.filter((f) => t >= f.t0).length;
+  hx.shadowColor = 'rgba(3,5,11,0.9)'; hx.shadowBlur = 12;
+  const X0 = 74, Y0 = 186;
+  hx.fillStyle = '#ff6a1a'; hx.globalAlpha = (Math.floor(t * 2) % 2 === 0) ? 1 : 0.35;
+  hx.beginPath(); hx.arc(X0 + 7, Y0 - 12, 7.5, 0, Math.PI * 2); hx.fill(); hx.globalAlpha = 1;
+  hx.font = "700 34px 'JetBrains Mono'"; hx.fillStyle = '#ece8e2'; hx.letterSpacing = '3px';
+  hx.fillText('LONDON / DEPARTURES', X0 + 32, Y0);
+  hx.font = "500 28px 'JetBrains Mono'"; hx.letterSpacing = '2px'; hx.fillStyle = '#8a93a6';
+  const l2a = `${hh}:${mm}:${ss} GMT  ·  `;
+  hx.fillText(l2a, X0 + 32, Y0 + 50);
+  const w2 = hx.measureText(l2a).width;
+  hx.fillStyle = '#ff8a4d'; hx.font = "600 28px 'JetBrains Mono'";
+  const num = String(departed).padStart(3, '0'); hx.fillText(num, X0 + 32 + w2, Y0 + 50);
+  const w3 = hx.measureText(num).width;
+  hx.fillStyle = '#8a93a6'; hx.font = "500 28px 'JetBrains Mono'"; hx.fillText(' DEPARTED', X0 + 32 + w2 + w3, Y0 + 50);
+  hx.shadowBlur = 0; hx.letterSpacing = '0px';
+
+  hudTex.image.data.set(hx.getImageData(0, 0, W, H).data);
+  hudTex.needsUpdate = true;
+  composer.render();
+};
+
+(async () => {
+  await document.fonts.ready;
+  await Promise.all(["700 34px 'JetBrains Mono'", "500 28px 'JetBrains Mono'", "600 24px 'JetBrains Mono'"].map((f) => document.fonts.load(f)));
+  try { const n = await buildDots(); console.log('land dots', n); window.seek(0); }
+  catch (e) { console.log('INIT ERROR', e.message, e.stack); }
+  window.__ready = true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,231 @@
+PROMPT PACK
+
+10 Claude
+Animation styles.
+
+One knight, ten looks, a different dragon fight in
+each one. All of it comes out of one single prompt.
+This pack gives you that prompt and shows you
+how to use it.
+
+tudor.ai  10 Animation Styles, One Prompt  1 / 7
+HOW TO USE IT
+
+Five steps, no editor.
+
+ 1 Open Claude
+
+        Go to claude.ai or open the app and start a new chat. Pick the
+        strongest model you have access to, because this is a long build.
+
+ 2 Paste the prompt
+
+        Copy both parts from the next two pages into one message, part
+        1 first, then part 2. Send it.
+
+ 3 Let it build
+
+        Claude writes the animation as one HTML page and shows it as a
+        live preview. If you only get code, reply: "show it as a preview".
+
+ 4 Direct it like a director
+
+        Say what you see. "The feet slide in style 3." "Make the dragon
+        bigger." "Slow the wipe down." Fix one thing per message.
+
+ 5 Record it
+
+        Open the preview full screen and screen record it, then crop to
+        9:16. You can also download the HTML file and open it in any
+        browser.
+
+tudor.ai  10 Animation Styles, One Prompt  2 / 7
+THE PROMPT, PART 1 OF 2
+
+Copy this.
+
+    Build one self-contained HTML file: a single <canvas>, plain
+    JavaScript, no libraries, no images, no external assets. It plays a
+    looping 9:16 animation (1080x1920) that shows the SAME character in
+    10 animation styles, one after another.
+
+    SUBJECT
+    A knight in full armour, side view, facing right, walking in place
+    while the ground scrolls under him. Helmet with a red plume, cape,
+    kite shield on the far arm, sword in the near hand. In every style he
+    fights a small green dragon, and the fight is different each time
+    (slash, shield block, jump stab, shield bash, duck, uppercut, two
+    dragons, bat a fireball back, stomp, boomerang sword).
+
+    HOW TO BUILD IT
+    1. One rig. Write pose(t) that returns every joint from the time
+    alone: hips, knees, ankles with two-bone IK so the feet never slide,
+    torso, head, both arms, sword, cape and plume with a little lag.
+    2. One shape list. Turn the pose into simple shapes (limbs, circles,
+    polygons), each tagged with a role: metal, cloth, shield, gold,
+    blade, dragon, fire.
+    3. Ten renderers. Each style is a function that draws the same shape
+    list its own way: its own palette, outline, texture, background and
+    frame rate. Never redraw the character by hand per style.
+    4. Everything is a pure function of time. Expose window.seek(t) that
+    paints the frame for second t. No CSS animation, no timers, no
+    Math.random (use a seeded hash).
+
+tudor.ai  10 Animation Styles, One Prompt                                  3 / 7
+THE PROMPT, PART 2 OF 2
+
+THE 10 STYLES (2 seconds each, in this order)
+1. 1930s rubber hose cartoon: black and white, noodle limbs, pie
+eyes, white gloves, film grain, scratches, flicker.
+2. Paper cutout: flat cut shapes with soft drop shadows, brass brads
+on the joints, paper fibre texture, 12 fps.
+3. Stained glass: jewel colours, thick dark lead lines, a mesh of
+glass panes behind, a band of light sweeping across.
+4. Blueprint sketch: white line art on blue grid paper, construction
+marks on the joints, a live knee-angle readout, a height dimension.
+5. Claymation: soft rounded lumps with a highlight and a shadow side,
+slight wobble every frame, 12 fps.
+6. PS1 low poly: angular facets, vertices snapped to a coarse grid,
+rendered at one third resolution with 15-bit colour and dithering.
+7. Risograph print: three spot inks (pink, blue, yellow) multiplied
+together, halftone dots, layers slightly out of register, grain.
+8. Japanese ink wash: black brush outlines, soft grey washes, misty
+mountains, one red sun, a red seal in the corner.
+9. Game Boy pixel: 4 shades of green, very low resolution scaled up
+with hard pixels, brick ground, 10 fps.
+10. Felt stop motion: fuzzy edges, stitched dashed seams, felt fibre
+texture, 10 fps.
+
+TRANSITION
+Between styles, a hard vertical wipe travels from the right edge to
+the left in 0.25 s. The pose keeps running through the wipe, so for a
+few frames the knight is half one style and half the next.
+
+LAYOUT             Title at the top: "10 Animation styles". Numbered
+Cream background.  each name types on when its style starts. The
+list on the left;  a rounded card on the right with an orange border.
+animation sits in  "KNIGHT" FOR THE PROMPT.
+End card: COMMENT
+
+Before you finish, check every style at three different moments and
+fix anything that overlaps, floats above the ground or leaves the
+card.
+
+tudor.ai           10 Animation Styles, One Prompt                     4 / 7
+THE STYLES, 1 TO 5
+
+               01
+
+        Rubber Hose
+
+             1930s cartoon. Noodle limbs, pie eyes, grain and flicker.
+
+                   Fight: Overhead slash
+
+          02
+
+          Paper Cutout
+
+          Flat cut shapes, drop shadows, brads on the joints.
+
+           Fight: Shield vs fire
+
+          03
+
+          Stained Glass
+
+          Jewel colours, lead lines, light sweeping across.
+
+           Fight: Jump stab
+
+          04
+
+          Blueprint
+
+          White line art on grid paper, live measurements.
+
+           Fight: Shield bash
+
+          05
+
+          Claymation
+
+          Soft lumps with a wobble, shot on twos.
+
+           Fight: Duck
+
+tudor.ai  10 Animation Styles, One Prompt                               5 / 7
+THE STYLES, 6 TO 10
+
+               06
+
+        PS1 Low Poly
+
+             Angular facets, snapped vertices, dithered colour.
+
+                   Fight: Uppercut
+
+          07
+
+          Risograph
+
+          Three spot inks, halftone dots, off register.
+
+           Fight: Two dragons
+
+          08
+
+          Ink Wash
+
+          Brush outlines, grey washes, misty mountains.
+
+           Fight: Fireball return
+
+          09
+
+          Game Boy
+
+          Four greens, chunky pixels, brick ground.
+
+           Fight: Stomp
+
+          10
+
+          Felt Stop Motion
+
+          Fuzzy edges, stitched seams, wool texture.
+
+           Fight: Boomerang sword
+
+tudor.ai  10 Animation Styles, One Prompt                        6 / 7
+MAKE IT YOURS
+
+Swap one line.
+
+  Change the character
+
+  Rewrite the SUBJECT block. Example: A samurai walking through
+  rain, fighting paper lanterns. Keep "side view, walking in place".
+
+  Change the styles
+
+  Replace any line in the list. Try neon sign , chalkboard , cross stitch ,
+   VHS anime , woodblock print . Give each one three or four concrete
+  traits.
+
+  Change the pace
+
+  Edit "2 seconds each". Shorter than 1.5 seconds and the fights stop
+  reading.
+
+  Change the comment word
+
+  Edit the end card line so it matches your post.
+
+  If it comes out broken
+
+  Ask for one fix at a time and name the style number. If a style looks flat,
+  say what is missing: texture, outline, shadow or frame rate.
+
+tudor.ai  10 Animation Styles, One Prompt  7 / 7
+

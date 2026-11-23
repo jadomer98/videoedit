@@ -1,0 +1,502 @@
+<!-- Example for the versus skill: our own clip, built for a local frame-by-frame renderer (three.js and fonts load from local paths; use the CDN and system fonts instead). -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>versus</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+  canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// /versus: "Motivation vs discipline". Split screen, two people shooting baskets.
+// Top: MOTIVATION makes 3 quick shots, quits, drops the ball, sits on it, scrolls his phone.
+// Bottom: DISCIPLINE shoots on a steady rhythm forever, counter climbing.
+// Physics: every ball flies a gravity parabola into the rim, swishes through a net that reacts, drops onto a
+// return ramp under the hoop and rolls back down to the shooter (balls queue against each other, nothing teleports).
+// Every pixel is a pure function of t: ramp dynamics are simulated once at load on a fixed step and sampled.
+(async () => {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const ORANGE = '#d97757';
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, s) => a + (b - a) * s;
+  const eio = (s) => s < 0.5 ? 2 * s * s : 1 - Math.pow(-2 * s + 2, 2) / 2;
+  const eio3 = (s) => s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+  const eo = (s) => 1 - (1 - s) * (1 - s);
+  const ei = (s) => s * s;
+  const sstep = (a, b, x) => { const s = clamp((x - a) / (b - a)); return s * s * (3 - 2 * s); };
+  function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const rnd = mulberry32(20261118);
+  const SEAM = Array.from({ length: 64 }, () => rnd() * Math.PI * 2);
+
+  // ---------------- world (same layout in both halves; px, y down) ----------------
+  const G = 5000;                 // gravity (px/s²)
+  const R = 24;                   // ball radius
+  const FLOOR = 830;
+  const RIM = { x: 800, y: 430, rx: 46, ry: 9 };
+  const NET_LEN = 84;
+  const P0 = { x: 872, y: 556 }, P1 = { x: 372, y: 690 };          // return ramp: top (under the net) → end (by the shooter)
+  const RL = Math.hypot(P1.x - P0.x, P1.y - P0.y);
+  const D = { x: (P1.x - P0.x) / RL, y: (P1.y - P0.y) / RL };       // down the ramp
+  const NRM = { x: -D.y, y: D.x };                                   // up-left normal
+  const ROFF = R + 3.5;                                              // centre offset above the ramp line
+  const S_END = RL - R - 5;                                          // resting against the end stop
+  const A_ROLL = G * D.y * 0.6;                                      // rolling hollow sphere down the incline
+  const rampPt = (s) => ({ x: P0.x + D.x * s + NRM.x * ROFF, y: P0.y + D.y * s + NRM.y * ROFF });
+  const F = 0.56;                                                    // flight time release → rim
+
+  // ---------------- figure poses ----------------
+  // pose: hip x/y, lean (rad, + = forward/right), tilt (head), hands (front, back), feet (front, back), ball (held centre or null)
+  const holdHands = (b) => ({ hFx: b.x - 6, hFy: b.y + 21, hBx: b.x - 21, hBy: b.y + 5 });
+  const FEET = { fFx: 262, fFy: FLOOR, fBx: 222, fBy: FLOOR };
+  const REL_B = { x: 300, y: 418 }, SET_B = { x: 274, y: 452 };
+  const P_REL = (b) => ({ hx: 240, hy: 658, lean: -0.06, tilt: -0.22, ...holdHands(b), ...FEET, bx: b.x, by: b.y });
+  const P_FOL = () => ({ hx: 240, hy: 664, lean: -0.04, tilt: -0.18, hFx: 328, hFy: 386, hBx: 314, hBy: 396, ...FEET, bx: 330, by: 380 });
+  const P_REACH = (b) => ({ hx: 248, hy: 686, lean: 0.36, tilt: 0.12, ...holdHands(b), ...FEET, bx: b.x, by: b.y });
+  const P_SET = () => ({ hx: 240, hy: 686, lean: 0.04, tilt: -0.2, ...holdHands(SET_B), ...FEET, bx: SET_B.x, by: SET_B.y });
+  function lerpPose(a, b, s) { const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], s); return o; }
+  // lift path from the ramp to the set point bends out in front of the face
+  function liftBall(from, s) {
+    const c = { x: 372, y: 476 }, u = 1 - s;
+    return { x: u * u * from.x + 2 * u * s * c.x + s * s * SET_B.x, y: u * u * from.y + 2 * u * s * c.y + s * s * SET_B.y };
+  }
+  // one shooting cycle, tau = time since the last release, P = period, reachB = ball position at the coming pick
+  function cyclePose(tau, P, reachB) {
+    const f = tau / P;
+    if (f < 0.2) return lerpPose(P_REL(REL_B), P_FOL(), eo(f / 0.2));
+    if (f < 0.5) return lerpPose(P_FOL(), P_REACH(reachB), eio(( f - 0.2) / 0.3));
+    if (f < 0.8) { const s = eio((f - 0.5) / 0.3); const b = liftBall(reachB, s);
+      const p = lerpPose(P_REACH(reachB), P_SET(), s); return { ...p, ...holdHands(b), bx: b.x, by: b.y }; }
+    const s = eio((f - 0.8) / 0.2); const p = lerpPose(P_SET(), P_REL(REL_B), s);
+    const b = { x: lerp(SET_B.x, REL_B.x, s), y: lerp(SET_B.y, REL_B.y, s) };
+    return { ...p, ...holdHands(b), bx: b.x, by: b.y };
+  }
+
+  // ---------------- flights (release → rim → net → ramp) ----------------
+  function makeFlight(rel) {
+    const vx = (RIM.x - rel.x) / F, vy = (RIM.y - rel.y - 0.5 * G * F * F) / F;
+    const vyRim = vy + G * F, vyN = vyRim * 0.5, drift = vx * 0.022;
+    const posNet = (tp) => ({ x: RIM.x + drift * (1 - Math.exp(-tp / 0.022)), y: RIM.y + vyN * tp + 0.5 * G * tp * tp });
+    // landing on the ramp
+    let tp = 0; for (; tp < 1; tp += 1e-4) { const p = posNet(tp); const s = (p.x - rampPt(0).x) / D.x; if (p.y >= rampPt(s).y) break; }
+    const pl = posNet(tp), sLand = (pl.x - rampPt(0).x) / D.x;
+    const vImp = vyN + G * tp;
+    return { rel, vx, vy, tNet: tp, tLand: F + tp, sLand, v0: Math.max(0, vImp * D.y * 0.45), tSwish: F + 0.045,
+      pos(tau) {
+        if (tau < F) return { x: rel.x + vx * tau, y: rel.y + vy * tau + 0.5 * G * tau * tau };
+        return posNet(Math.min(tau - F, tp));
+      } };
+  }
+
+  // ---------------- ramp simulation (fixed step, at load) ----------------
+  const SIM_T0 = -6, SIM_T1 = 6.3, SIM_DT = 1 / 2000, SIM_N = Math.round((SIM_T1 - SIM_T0) / SIM_DT) + 1;
+  function simRamp(visits) {
+    for (const v of visits) v.S = new Float32Array(SIM_N).fill(NaN);
+    const byOrder = [...visits].sort((a, b) => a.order - b.order);
+    let active = byOrder.filter((v) => v.land <= SIM_T0 && v.pick > SIM_T0);
+    active.forEach((v, i) => { v.s = S_END - i * 2 * R; v.v = 0; });
+    for (let i = 0; i < SIM_N; i++) {
+      const t = SIM_T0 + i * SIM_DT;
+      for (const v of byOrder) if (v.land > t - SIM_DT && v.land <= t && v.land > SIM_T0) { v.s = v.sLand; v.v = v.v0; active.push(v); }
+      active.sort((a, b) => a.order - b.order);
+      let prev = null;
+      for (const v of active) {
+        v.v += A_ROLL * SIM_DT; v.s += v.v * SIM_DT;
+        const lim = prev ? prev.s - 2 * R : S_END;
+        if (v.s > lim) { v.s = lim; v.v = prev ? Math.min(v.v, prev.v) : 0; }
+        v.S[i] = v.s; prev = v;
+      }
+      active = active.filter((v) => v.pick > t);
+    }
+  }
+  const rampS = (v, t) => { const i = clamp(Math.round((t - SIM_T0) / SIM_DT), 0, SIM_N - 1); return v.S[i]; };
+
+  // ---------------- DISCIPLINE: endless rhythm ----------------
+  const DP = 0.4, DT0 = 0.3, DN = 5, DPICK = 0.2;            // period, release phase, balls in the loop, pick lead
+  const dRel = (k) => DT0 + k * DP;
+  const dFlight = makeFlight(REL_B);
+  const dVisits = {};
+  for (let k = -40; k <= 30; k++) dVisits[k] = { k, order: k, land: dRel(k) + dFlight.tLand, sLand: dFlight.sLand, v0: dFlight.v0, pick: dRel(k + DN) - DPICK };
+  simRamp(Object.values(dVisits));
+  const dRampPos = (k, t) => { const s = rampS(dVisits[k], t); const p = rampPt(s); return { x: p.x, y: p.y, s }; };
+  // sanity: every pick finds its ball resting at the end stop
+  { let worst = 0; for (let k = -5; k <= 10; k++) worst = Math.max(worst, S_END - rampS(dVisits[k], dVisits[k].pick)); console.log('discipline worst pick gap px', worst.toFixed(1)); }
+  function dPose(t) {
+    const k = Math.floor((t - DT0) / DP), tau = t - dRel(k);
+    return cyclePose(tau, DP, dRampPos(k + 1 - DN, dRel(k + 1) - DPICK));
+  }
+  const D_BASE = 26;
+  const dCount = (t) => D_BASE + Math.max(0, Math.floor((t - dRel(-2) - dFlight.tSwish) / DP) + 1);
+  const dSwishTimes = (t) => { const out = []; for (let k = Math.floor((t - DT0) / DP) - 3; k <= Math.floor((t - DT0) / DP) + 1; k++) out.push(dRel(k) + F); return out; };
+  // balls: shot j's ball is in flight/ramp/hand on [r_{j-N}, r_j)
+  function dBalls(t, pose) {
+    const out = [], kNow = Math.floor((t - DT0) / DP);
+    for (let j = kNow + 1; j <= kNow + DN; j++) {
+      const prev = j - DN, tau = t - dRel(prev), v = dVisits[prev];
+      if (tau < dFlight.tLand) { const p = dFlight.pos(tau); out.push({ x: p.x, y: p.y, ang: SEAM[(prev + 400) % 64] + 14 * tau, where: 'air' }); }
+      else if (t < v.pick) { const p = dRampPos(prev, t); out.push({ x: p.x, y: p.y, ang: SEAM[(prev + 400) % 64] + 14 * dFlight.tLand - (p.s - v.sLand) / R, where: 'ramp' }); }
+      else { const ps = rampS(v, v.pick); out.push({ x: pose.bx, y: pose.by, ang: SEAM[(prev + 400) % 64] + 14 * dFlight.tLand - (ps - v.sLand) / R, where: 'hand' }); }
+    }
+    return out;
+  }
+
+  // ---------------- MOTIVATION: three quick shots, then quits ----------------
+  const MP = 0.28, MPICK = 0.14, JUMP = 24;
+  const mRel = [-0.28, 0.0, 0.28];                          // balls A, B, C
+  const jumpAt = (t) => { let h = 0; for (const r of mRel) { const x = (t - r) / 0.075; if (Math.abs(x) < 1) h = Math.max(h, JUMP * (1 - x * x)); } return h; };
+  const mFlight = makeFlight({ x: REL_B.x, y: REL_B.y - JUMP });
+  // ramp visits: initial queue A,B,C,D (picked for the shots + D at 0.42), then A,B,C come back and stay
+  const T_PICK_D = 0.42;
+  const mV = {
+    A0: { order: 0, land: -Infinity, pick: mRel[0] - MPICK }, B0: { order: 1, land: -Infinity, pick: mRel[1] - MPICK },
+    C0: { order: 2, land: -Infinity, pick: mRel[2] - MPICK }, D0: { order: 3, land: -Infinity, pick: T_PICK_D },
+    A1: { order: 4, land: mRel[0] + mFlight.tLand, sLand: mFlight.sLand, v0: mFlight.v0, pick: Infinity },
+    B1: { order: 5, land: mRel[1] + mFlight.tLand, sLand: mFlight.sLand, v0: mFlight.v0, pick: Infinity },
+    C1: { order: 6, land: mRel[2] + mFlight.tLand, sLand: mFlight.sLand, v0: mFlight.v0, pick: Infinity },
+  };
+  simRamp(Object.values(mV));
+  const mRampPos = (key, t) => { const s = rampS(mV[key], t); const p = rampPt(s); return { x: p.x, y: p.y, s }; };
+  const mCount = (t) => mRel.filter((r) => t >= r + mFlight.tSwish).length;
+
+  // after D is picked: hold, slump, drop, sit, phone
+  const T_TURN = 0.66, T_DROP = 0.58, DROP_B = { x: 268, y: 672 };
+  const BALL_REST = FLOOR - R;
+  // dropped ball D: bounces (COR 0.4) and settles
+  function dropY(t) {
+    let tt = t - T_DROP, y0 = DROP_B.y, h = BALL_REST - y0;
+    const t1 = Math.sqrt(2 * h / G);
+    if (tt < t1) return y0 + 0.5 * G * tt * tt;
+    tt -= t1; let v = G * t1 * 0.4;
+    for (let i = 0; i < 8; i++) { const tf = 2 * v / G; if (tt < tf) return BALL_REST - (v * tt - 0.5 * G * tt * tt); tt -= tf; v *= 0.4; }
+    return BALL_REST;
+  }
+  const SIT = { hx: 270, hy: BALL_REST - R - 14 };
+  const P_HOLD = (b) => ({ hx: 242, hy: 670, lean: 0.02, tilt: 0.05, ...holdHands(b), ...FEET, bx: b.x, by: b.y });
+  const P_SLUMP = () => ({ hx: 244, hy: 674, lean: -0.04, tilt: 0.38, hFx: 262, hFy: 738, hBx: 236, hBy: 740, ...FEET, bx: 0, by: 0 });
+  const P_SITTING = () => ({ hx: SIT.hx, hy: SIT.hy, lean: 0.45, tilt: 0.3, hFx: 352, hFy: 744, hBx: 342, hBy: 748,
+    fFx: 362, fFy: FLOOR, fBx: 340, fBy: FLOOR, bx: 0, by: 0 });
+  const PHONE_AT = { x: 408, y: 722 };   // local (facing) frame; he sits facing away from the hoop
+  const P_PHONE = (t) => {
+    const sc = t - 1.2, flick = Math.max(0, Math.sin(sc * 9.5)) ** 6 * 5;        // thumb flicks (scrolling)
+    const nod = Math.sin(sc * 1.7);
+    return { hx: SIT.hx, hy: SIT.hy + 1.5 * Math.sin(sc * 2.3), lean: 0.62 + 0.02 * Math.sin(sc * 1.1), tilt: 0.5 + 0.04 * nod,
+      hFx: PHONE_AT.x + 2, hFy: PHONE_AT.y + 22 - flick, hBx: PHONE_AT.x - 10, hBy: PHONE_AT.y + 26,
+      fFx: 362, fFy: FLOOR, fBx: 340, fBy: FLOOR, bx: 0, by: 0 };
+  };
+  function mPose(t) {
+    if (t < T_PICK_D) {
+      // shooting cycle; the coming pick: B,C at mRel-MPICK, D at T_PICK_D
+      let r = mRel[0]; for (const x of mRel) if (t >= x) r = x;
+      const idx = mRel.indexOf(r);
+      const key = ['B0', 'C0', 'D0'][idx], pickT = idx < 2 ? mRel[idx + 1] - MPICK : T_PICK_D;
+      const p = cyclePose(t - r, MP, mRampPos(key, pickT));
+      const j = jumpAt(t); p.hy -= j; p.fFy -= j; p.fBy -= j; p.by -= j; p.hFy -= j; p.hBy -= j;
+      return p;
+    }
+    const dB = mRampPos('D0', T_PICK_D);
+    const HOLD_B = { x: 296, y: 610 };
+    if (t < 0.52) { const s = eio((t - T_PICK_D) / 0.1); const b = { x: lerp(dB.x, HOLD_B.x, s), y: lerp(dB.y, HOLD_B.y, s) - 20 * Math.sin(s * Math.PI) };
+      const p = lerpPose(P_REACH(dB), P_HOLD(HOLD_B), s); return { ...p, ...holdHands(b), bx: b.x, by: b.y }; }
+    if (t < T_DROP) { const s = eio((t - 0.52) / (T_DROP - 0.52)); const b = { x: lerp(HOLD_B.x, DROP_B.x, s), y: lerp(HOLD_B.y, DROP_B.y, s) };
+      const p = lerpPose(P_HOLD(HOLD_B), P_HOLD(DROP_B), s); p.tilt = lerp(0.05, 0.3, s); return { ...p, ...holdHands(b), bx: b.x, by: b.y }; }
+    if (t < 0.8) { const s = eo((t - T_DROP) / 0.16); const p = lerpPose(P_HOLD(DROP_B), P_SLUMP(), s);
+      p.face = Math.cos(Math.PI * eio(clamp((t - T_TURN) / 0.1))); return p; }
+    if (t < 1.06) {
+      const s = (t - 0.8) / 0.26;
+      const p = lerpPose(P_SLUMP(), P_SITTING(), eio3(s));
+      // feet step forward one at a time, each lifts a little
+      const sb = clamp((t - 0.8) / 0.12), sf = clamp((t - 0.88) / 0.12);
+      p.fBx = lerp(222, 340, eio(sb)); p.fBy = FLOOR - 14 * Math.sin(Math.PI * sb);
+      p.fFx = lerp(262, 362, eio(sf)); p.fFy = FLOOR - 14 * Math.sin(Math.PI * sf);
+      p.face = -1; return p;
+    }
+    if (t < 1.2) {
+      // hand to pocket (1.06–1.11), phone up (1.11–1.2)
+      const p = lerpPose(P_SITTING(), P_PHONE(1.2), eio((t - 1.06) / 0.14));
+      const s1 = eio(clamp((t - 1.06) / 0.05)), s2 = eio(clamp((t - 1.11) / 0.09));
+      const pocket = { x: SIT.hx + 18, y: SIT.hy + 4 };
+      const ph = P_PHONE(1.2);
+      p.hFx = s2 > 0 ? lerp(pocket.x, ph.hFx, s2) : lerp(352, pocket.x, s1);
+      p.hFy = s2 > 0 ? lerp(pocket.y, ph.hFy, s2) : lerp(744, pocket.y, s1);
+      p.hBx = lerp(342, ph.hBx, eio(clamp((t - 1.1) / 0.1))); p.hBy = lerp(748, ph.hBy, eio(clamp((t - 1.1) / 0.1)));
+      p.phone = t >= 1.11 ? 1 : 0;
+      p.face = -1; return p;
+    }
+    const p = P_PHONE(t); p.phone = 1; p.face = -1; p.scroll = -(t - 1.2) * 18 - 9 * Math.floor((t - 1.2) * 9.5 / (2 * Math.PI) + 0.25); return p;
+  }
+  function mBalls(t, pose) {
+    const out = [];
+    const ang = (key) => SEAM[mV[key].order * 7 % 64];
+    // A, B, C: first visit (queue) → hand → flight → back on the ramp
+    ['A', 'B', 'C'].forEach((n, i) => {
+      const v0 = mV[n + '0'], v1 = mV[n + '1'], r = mRel[i];
+      if (t < v0.pick) { const p = mRampPos(n + '0', t); out.push({ x: p.x, y: p.y, ang: ang(n + '0') - p.s / R }); }
+      else if (t < r) { out.push({ x: pose.bx, y: pose.by, ang: ang(n + '0') - rampS(v0, v0.pick) / R }); }
+      else if (t < v1.land) { const p = mFlight.pos(t - r); out.push({ x: p.x, y: p.y, ang: ang(n + '1') + 14 * (t - r) }); }
+      else { const p = mRampPos(n + '1', t); out.push({ x: p.x, y: p.y, ang: ang(n + '1') - (p.s - v1.sLand) / R }); }
+    });
+    // D: queue → hand → dropped, settles, sat on
+    const vD = mV.D0;
+    if (t < vD.pick) { const p = mRampPos('D0', t); out.push({ x: p.x, y: p.y, ang: ang('D0') - p.s / R }); }
+    else if (t < T_DROP) out.push({ x: pose.bx, y: pose.by, ang: ang('D0') - rampS(vD, vD.pick) / R });
+    else out.push({ x: DROP_B.x - 2 * clamp((t - T_DROP) / 0.6), y: dropY(t), ang: ang('D0') - rampS(vD, vD.pick) / R + 0.3 * clamp((t - T_DROP) / 0.6) });
+    return out;
+  }
+  const mSwishTimes = () => mRel.map((r) => r + F);
+
+  // ---------------- drawing ----------------
+  let S = 1;   // current camera scale (to keep some line weights constant on screen)
+  function ik(ax, ay, bx, by, l1, l2, bend) {
+    const dx = bx - ax, dy = by - ay, d = Math.max(1e-3, Math.hypot(dx, dy)), dm = Math.min(d, l1 + l2 - 0.5);
+    const ux = dx / d, uy = dy / d, a = (l1 * l1 - l2 * l2 + dm * dm) / (2 * dm), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    return [ax + ux * a - uy * h * bend, ay + uy * a + ux * h * bend, ax + ux * dm, ay + uy * dm];
+  }
+  function limb(pts, w) {
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = w + 9; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = w; ctx.stroke();
+  }
+  const TORSO = 118, UA = 76, FA = 74, TH = 84, SH = 82;
+  function figureJoints(p) {
+    const sl = Math.sin(p.lean), cl = Math.cos(p.lean);
+    const neck = { x: p.hx + sl * TORSO, y: p.hy - cl * TORSO };
+    const sh = { x: p.hx + sl * TORSO * 0.86, y: p.hy - cl * TORSO * 0.86 };
+    const ht = p.lean + p.tilt;
+    const head = { x: neck.x + Math.sin(ht) * 40, y: neck.y - Math.cos(ht) * 40 };
+    return { neck, sh, head };
+  }
+  function drawFigure(p, ballsInFront, glow) {
+    const face = p.face ?? 1;
+    ctx.save(); ctx.translate(p.hx, 0); ctx.scale(face, 1); ctx.translate(-p.hx, 0);
+    if (glow > 0) {
+      const g = ctx.createRadialGradient(PHONE_AT.x, PHONE_AT.y, 0, PHONE_AT.x, PHONE_AT.y, 150);
+      g.addColorStop(0, `rgba(217,119,87,${0.5 * glow})`); g.addColorStop(1, 'rgba(217,119,87,0)');
+      ctx.fillStyle = g; ctx.fillRect(PHONE_AT.x - 160, PHONE_AT.y - 160, 320, 320);
+    }
+    const { sh, head } = figureJoints(p);
+    const eb = face < 0 ? 1 : -1;     // elbows hang down once he's sat down
+    const armB = ik(sh.x, sh.y, p.hBx, p.hBy, UA, FA, eb);
+    const armF = ik(sh.x, sh.y, p.hFx, p.hFy, UA, FA, eb);
+    const legB = ik(p.hx - 4, p.hy, p.fBx, p.fBy - 6, TH, SH, -1);
+    const legF = ik(p.hx + 4, p.hy, p.fFx, p.fFy - 6, TH, SH, -1);
+    // back arm, back leg
+    limb([sh.x, sh.y, armB[0], armB[1], armB[2], armB[3]], 15);
+    limb([p.hx - 4, p.hy, legB[0], legB[1], legB[2], legB[3], legB[2] + 16, legB[3] + 2], 17);
+    // torso
+    limb([p.hx, p.hy, sh.x + (sh.x - p.hx) * 0.08, sh.y + (sh.y - p.hy) * 0.08], 30);
+    limb([p.hx + 4, p.hy, legF[0], legF[1], legF[2], legF[3], legF[2] + 16, legF[3] + 2], 17);
+    // head
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(head.x, head.y, 34 + 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(head.x, head.y, 34, 0, Math.PI * 2); ctx.fill();
+    if (glow > 0) {
+      ctx.save(); ctx.beginPath(); ctx.arc(head.x, head.y, 34, 0, Math.PI * 2); ctx.clip();
+      const g = ctx.createRadialGradient(PHONE_AT.x, PHONE_AT.y, 10, PHONE_AT.x, PHONE_AT.y, 95);
+      g.addColorStop(0, `rgba(217,119,87,${0.95 * glow})`); g.addColorStop(1, 'rgba(217,119,87,0)');
+      ctx.fillStyle = g; ctx.fillRect(head.x - 40, head.y - 40, 80, 80); ctx.restore();
+    }
+    ballsInFront();
+    if (p.phone) {
+      const px = (p.hFx + p.hBx) / 2 + 4, py = (p.hFy + p.hBy) / 2 - 24;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(-0.55);
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(-17, -27, 34, 54, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-13, -23, 26, 46, 6); ctx.fill();
+      ctx.fillStyle = ORANGE; ctx.beginPath(); ctx.roundRect(-9.5, -19.5, 19, 39, 3); ctx.fill();
+      // feed scrolling on the screen
+      ctx.save(); ctx.beginPath(); ctx.rect(-9.5, -19.5, 19, 39); ctx.clip();
+      ctx.fillStyle = 'rgba(255,236,226,0.85)';
+      const off = ((p.scroll || 0) % 14 + 14) % 14;
+      for (let y = -26 + off; y < 24; y += 14) { ctx.fillRect(-6.5, y, 13, 3.2); ctx.fillRect(-6.5, y + 5.5, 8, 2.4); }
+      ctx.restore(); ctx.restore();
+    }
+    limb([sh.x, sh.y, armF[0], armF[1], armF[2], armF[3]], 15);
+    ctx.restore();
+  }
+  function drawBall(b) {
+    ctx.save(); ctx.translate(b.x, b.y);
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, 0, R + 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.clip(); ctx.rotate(b.ang);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 3.2; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.moveTo(0, -R); ctx.lineTo(0, R); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-R * 1.25, 0, R * 0.95, -0.9, 0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(R * 1.25, 0, R * 0.95, Math.PI - 0.9, Math.PI + 0.9); ctx.stroke();
+    ctx.restore();
+  }
+  function line(x1, y1, x2, y2, w, a = 1) {
+    ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = w; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  function drawCourtBack() {
+    // floor
+    line(-400, FLOOR, 1500, FLOOR, 4, 0.75);
+    // pole + arm + base
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(929, 448, 12, FLOOR - 448); ctx.fillRect(908, FLOOR - 12, 54, 12);
+    ctx.fillRect(868, 444, 72, 9);
+    // backboard (edge-on)
+    ctx.fillRect(858, 326, 12, 150);
+    // ramp: brackets to the pole, struts to the floor, rail, end stop
+    const ps = (s) => ({ x: P0.x + D.x * s, y: P0.y + D.y * s });
+    const a1 = ps(14); line(a1.x, a1.y, 935, a1.y - 8, 5, 0.85);
+    for (const s of [60, 420]) { const q = ps(s); line(q.x, q.y, q.x, FLOOR, 5, 0.75); }
+    line(P0.x, P0.y, P1.x, P1.y, 7, 1);
+    line(P1.x, P1.y, P1.x + NRM.x * 26, P1.y + NRM.y * 26, 7, 1);
+    line(P0.x, P0.y, P0.x + NRM.x * 18, P0.y + NRM.y * 18, 6, 1);
+  }
+  // net: diamond mesh, deforms around a ball inside it, whips after each swish
+  function netGeom(t, balls, swishes) {
+    const L = 4, K = 10, lv = [];
+    let whip = 0, sway = 0;
+    for (const ts of swishes) { const a = t - ts; if (a < 0 || a > 1.5) continue;
+      whip += a < 0.07 ? Math.sin(a / 0.07 * Math.PI / 2) : Math.exp(-(a - 0.07) / 0.13) * Math.cos((a - 0.07) * 32);
+      sway += Math.exp(-a / 0.22) * Math.sin(a * 26); }
+    for (let l = 0; l < L; l++) {
+      const f = l / (L - 1);
+      let y = RIM.y + f * NET_LEN + 16 * f * whip, r = lerp(RIM.rx, 24, f) * (1 - 0.12 * f * Math.max(0, whip)), cx = RIM.x + 9 * f * sway;
+      for (const b of balls) {
+        const dy = Math.abs(b.y - y); if (dy < R + 6 && Math.abs(b.x - RIM.x) < 70) {
+          const half = Math.sqrt(Math.max(0, (R + 6) ** 2 - dy * dy)) + 3;
+          if (half > r) { r = lerp(r, half, 1); cx = lerp(cx, b.x, 0.6); }
+        }
+      }
+      lv.push({ y, r, cx });
+    }
+    return lv;
+  }
+  function drawNet(lv, front) {
+    const K = 10;
+    ctx.lineCap = 'round';
+    for (let l = 0; l < lv.length - 1; l++) for (let k = 0; k < K; k++) {
+      for (const dk of [0, 1]) {
+        const th1 = (k + l * 0.5) / K * Math.PI * 2, th2 = (k - dk + 0.5 + l * 0.5) / K * Math.PI * 2;
+        const a = lv[l], b = lv[l + 1];
+        const x1 = a.cx + Math.cos(th1) * a.r, y1 = a.y + Math.sin(th1) * a.r * 0.2;
+        const x2 = b.cx + Math.cos(th2) * b.r, y2 = b.y + Math.sin(th2) * b.r * 0.2;
+        const isFront = Math.sin(th1) + Math.sin(th2) > 0;
+        if (isFront !== front) continue;
+        ctx.strokeStyle = front ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.4)'; ctx.lineWidth = front ? 3 : 2.2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+    }
+    // bottom loop
+    const b = lv[lv.length - 1];
+    ctx.strokeStyle = front ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.4)'; ctx.lineWidth = front ? 3 : 2.2;
+    ctx.beginPath(); ctx.ellipse(b.cx, b.y, b.r, b.r * 0.2, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke();
+  }
+  function drawRim(front) {
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.ellipse(RIM.x, RIM.y, RIM.rx, RIM.ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke();
+    if (!front) { ctx.fillStyle = '#fff'; ctx.fillRect(RIM.x + RIM.rx - 2, RIM.y - 4, 860 - (RIM.x + RIM.rx) + 2, 9); }
+  }
+  // the world of one half
+  function drawWorld(t, pose, balls, swishes, glow, popColor) {
+    drawCourtBack();
+    const lv = netGeom(t, balls, swishes);
+    const inHoop = (b) => b.where !== 'hand' && Math.abs(b.x - RIM.x) < 70 && b.y > RIM.y - 60 && b.y < RIM.y + NET_LEN + 40;
+    drawRim(false); drawNet(lv, false);
+    for (const b of balls) if (inHoop(b)) drawBall(b);
+    drawNet(lv, true); drawRim(true);
+    for (const b of balls) if (!inHoop(b) && b.where !== 'hand' && b.where !== 'held') drawBall(b);
+    drawFigure(pose, () => { for (const b of balls) if (b.where === 'hand' || b.where === 'held') drawBall(b); }, glow);
+    // payoff: an orange ring bursts off the rim on every make (the ref's impact glow)
+    if (popColor === ORANGE) for (const ts of swishes) {
+      const a = t - ts; if (a < 0 || a > 0.32) continue;
+      const k = eo(clamp(a / 0.32)), al = (1 - clamp(a / 0.32)) * 0.9;
+      ctx.save(); ctx.shadowColor = `rgba(217,119,87,${al})`; ctx.shadowBlur = 24;
+      ctx.strokeStyle = `rgba(217,119,87,${al})`; ctx.lineWidth = lerp(7, 2, k);
+      ctx.beginPath(); ctx.ellipse(RIM.x, RIM.y, RIM.rx + 60 * k, RIM.ry + 14 * k, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = lerp(4, 1, k); ctx.strokeStyle = `rgba(217,119,87,${al * 0.6})`;
+      ctx.beginPath(); ctx.ellipse(RIM.x, RIM.y, RIM.rx + 26 * k, RIM.ry + 6 * k, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    // +1 rises off the rim on every make
+    for (const ts of swishes) {
+      const a = t - ts - 0.03; if (a < 0 || a > 0.3) continue;
+      const al = clamp(a / 0.04) * (1 - sstep(0.18, 0.3, a));
+      ctx.font = '800 40px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = popColor; ctx.globalAlpha = al;
+      ctx.fillText('+1', RIM.x - RIM.rx - 16, RIM.y - 14 - 40 * eo(clamp(a / 0.3)));
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // ---------------- HUD ----------------
+  function counter(n, x, y, size, color, pop) {
+    ctx.save(); ctx.translate(x, y); const s = 1 + 0.16 * pop; ctx.scale(s, s);
+    ctx.font = `800 ${size}px Poppins`; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.lineWidth = 16; ctx.strokeText(String(n), 0, 0);
+    ctx.fillStyle = color; ctx.fillText(String(n), 0, 0); ctx.restore();
+  }
+  function hud(label, n, lastTick, t, payoff, color, sub) {
+    ctx.font = '800 46px Poppins'; ctx.letterSpacing = '5px'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#fff'; ctx.fillText(label, 56, 104); ctx.letterSpacing = '0px';
+    const pop = lastTick === null ? 0 : Math.exp(-(t - lastTick) / 0.09) * (t >= lastTick ? 1 : 0);
+    const size = payoff ? 210 : 150;
+    counter(n, 1030, payoff ? 236 : 186, size, color, pop);
+    ctx.font = '500 24px "JetBrains Mono"'; ctx.letterSpacing = '4px'; ctx.textAlign = 'right';
+    ctx.fillStyle = sub.c; ctx.fillText(sub.t, 1024, payoff ? 284 : 226); ctx.letterSpacing = '0px';
+  }
+
+  // ---------------- cameras ----------------
+  const T_CUT = 1.2;
+  function camera(half, t) {
+    if (t < T_CUT) return { s: 1.06 + 0.012 * t, fx: 560, fy: 560, sx: 540, sy: 594 };
+    const u = sstep(T_CUT, 6.0, t);
+    if (half === 0) return { s: lerp(1.9, 2.05, u), fx: 250, fy: 720, sx: 470, sy: 610 };   // tight on the quitter
+    return { s: lerp(1.3, 1.34, u), fx: 578, fy: 560, sx: 540, sy: 604 };                    // shooter + hoop
+  }
+
+  window.DURATION = 6.0;
+  window.seek = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 1920);
+    const payoff = t >= T_CUT;
+
+    for (const half of [0, 1]) {
+      const oy = half * 960;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, oy, 1080, 960); ctx.clip();
+      const c = camera(half, t);
+      ctx.setTransform(c.s, 0, 0, c.s, c.sx - c.fx * c.s, oy + c.sy - c.fy * c.s); S = c.s;
+      if (half === 0) {
+        const pose = mPose(t);
+        const balls = mBalls(t, pose).map((b, i) => {
+          // where: the held one is whichever matches the pose ball
+          const held = (t < T_DROP && Math.abs(b.x - pose.bx) < 0.01 && Math.abs(b.y - pose.by) < 0.01);
+          return { ...b, where: held ? 'held' : (b.where || 'free') };
+        });
+        const glow = sstep(1.12, 1.22, t) * (0.85 + 0.15 * Math.sin(t * 7.3) * Math.sin(t * 3.1));
+        drawWorld(t, pose, balls, mSwishTimes(), glow, '#fff');
+      } else {
+        const pose = dPose(t);
+        drawWorld(t, pose, dBalls(t, pose), dSwishTimes(t), 0, payoff ? ORANGE : '#fff');
+      }
+      ctx.restore();
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    // HUD
+    const mc = mCount(t), mLast = mRel.map((r) => r + mFlight.tSwish).filter((x) => x <= t).pop() ?? null;
+    hud('MOTIVATION', mc, mLast, t, payoff, payoff ? '#5a5a5a' : '#fff', { t: payoff ? 'STOPPED' : 'SHOTS', c: payoff ? '#5a5a5a' : '#8a8a8a' });
+    ctx.save(); ctx.translate(0, 960);
+    const dc = dCount(t), dLast = dRel(dc - D_BASE - 3) + dFlight.tSwish;
+    hud('DISCIPLINE', dc, dc > D_BASE ? dLast : null, t, payoff, payoff ? ORANGE : '#fff', { t: payoff ? 'STILL GOING' : 'SHOTS', c: payoff ? ORANGE : '#8a8a8a' });
+    ctx.restore();
+    // divider + vs
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(0, 958, 1080, 4);
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(490, 936, 100, 48, 24); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = '700 26px "JetBrains Mono"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+    ctx.fillText('VS', 540, 961);
+  };
+
+  await Promise.all(['800 46px Poppins', '800 150px Poppins', '500 24px "JetBrains Mono"', '700 26px "JetBrains Mono"'].map((f) => document.fonts.load(f)));
+  await document.fonts.ready;
+  window.seek(0);
+  window.__ready = true;
+})();
+</script>
+</body></html>

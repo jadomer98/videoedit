@@ -1,0 +1,77 @@
+[
+  {
+    "path": "assets/fonts/Alexandria",
+    "type": "font",
+    "name": "Alexandria",
+    "source_url": "https://github.com/google/fonts/tree/main/ofl/alexandria",
+    "author": "see licence file",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "assets/fonts/Alexandria/OFL.txt",
+    "used_in": []
+  },
+  {
+    "path": "assets/fonts/Reem Kufi",
+    "type": "font",
+    "name": "Reem Kufi",
+    "source_url": "https://github.com/google/fonts/tree/main/ofl/reemkufi",
+    "author": "see licence file",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "assets/fonts/Reem Kufi/OFL.txt",
+    "used_in": []
+  },
+  {
+    "path": "assets/fonts/JetBrains Mono",
+    "type": "font",
+    "name": "JetBrains Mono",
+    "source_url": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+    "author": "see licence file",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "assets/fonts/JetBrains Mono/OFL.txt",
+    "used_in": []
+  },
+  {
+    "path": "assets/sfx/whoosh-soft-01.mp3",
+    "type": "sfx",
+    "source_url": "https://freesound.org/people/ludvique/sounds/71852",
+    "author": "ludvique",
+    "license": "CC0 1.0",
+    "license_file": "whoosh-soft-01.source.json",
+    "used_in": []
+  },
+  {
+    "path": "assets/sfx/pop-hollow-01.mp3",
+    "type": "sfx",
+    "source_url": "https://freesound.org/people/brandondelehoy/sounds/333428",
+    "author": "brandondelehoy",
+    "license": "CC0 1.0",
+    "license_file": "pop-hollow-01.source.json",
+    "used_in": []
+  },
+  {
+    "path": "assets/sfx/pop-bubble-01.mp3",
+    "type": "sfx",
+    "source_url": "https://freesound.org/people/el_boss/sounds/669918",
+    "author": "el_boss",
+    "license": "CC0 1.0",
+    "license_file": "pop-bubble-01.source.json",
+    "used_in": []
+  },
+  {
+    "path": "assets/sfx/stamp-01.mp3",
+    "type": "sfx",
+    "source_url": "https://freesound.org/people/kermite607/sounds/362624",
+    "author": "kermite607",
+    "license": "CC0 1.0",
+    "license_file": "stamp-01.source.json",
+    "used_in": []
+  },
+  {
+    "path": "assets/sfx/click-ui-01.mp3",
+    "type": "sfx",
+    "source_url": "https://freesound.org/people/benzix2/sounds/467951",
+    "author": "benzix2",
+    "license": "CC0 1.0",
+    "license_file": "click-ui-01.source.json",
+    "used_in": []
+  }
+]

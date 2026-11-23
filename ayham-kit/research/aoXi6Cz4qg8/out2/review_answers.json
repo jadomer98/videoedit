@@ -1,0 +1,4389 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-6.60",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "6.60-25.96",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted retro kitchen: the farmer's X-ray belly; camera dives into his gut and it becomes a Pac-Man maze",
+   "narrative": {
+    "role": "info",
+    "point": "Painted retro kitchen: the farmer's X-ray belly; camera dives into his gut and i"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "25.96-34.92",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "34.92-51.92",
+   "label_probs": {
+    "code_render": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Custom Pac-Man arcade explainer: lactase (Pac-Man) eats lactose; lives run out, lactose reaches gut bacteria (ghosts) -> 'GAS!'",
+   "narrative": {
+    "role": "info",
+    "point": "Custom Pac-Man arcade explainer: lactase (Pac-Man) eats lactose; lives run out, "
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "51.92-63.36",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "63.36-64.64",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "64.64-66.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "66.56-84.36",
+   "label_probs": {
+    "code_render": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Animated vintage map: lactose-tolerance percent legend, Arabic label «بيقدر يهضم الحليب», red pins drop on Europe / Middle East",
+   "narrative": {
+    "role": "info",
+    "point": "Animated vintage map: lactose-tolerance percent legend, Arabic label «بيقدر يهضم"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "84.36-85.52",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "85.52-92.00",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "92.00-93.68",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: dark clouds timelapse",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: dark clouds timelapse"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "93.68-94.68",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: rain on trees",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: rain on trees"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "94.68-95.96",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: snowy village",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: snowy village"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "95.96-99.32",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "99.32-100.68",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "100.68-102.32",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "102.32-102.44",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "102.44-102.84",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "102.84-104.72",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "104.72-112.84",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "112.84-115.48",
+   "label_probs": {
+    "code_render": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Same map, camera moves to Africa / Middle East, 60-80% legend",
+   "narrative": {
+    "role": "info",
+    "point": "Same map, camera moves to Africa / Middle East, 60-80% legend"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "115.48-117.84",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: desert dunes",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: desert dunes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "117.84-119.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: cracked dry earth",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: cracked dry earth"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "119.56-121.08",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "121.08-122.00",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: a man milking a camel",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: a man milking a camel"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "122.00-124.12",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Stock: camel milk into a bowl, close",
+   "narrative": {
+    "role": "info",
+    "point": "Stock: camel milk into a bowl, close"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "124.12-132.16",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "132.16-135.96",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "AI camera dives into the overalls' belly, becoming the Pac-Man maze again",
+   "narrative": {
+    "role": "info",
+    "point": "AI camera dives into the overalls' belly, becoming the Pac-Man maze again"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "135.96-150.64",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "150.64-151.08",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "151.08-154.64",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "154.64-154.92",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "154.92-155.32",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "155.32-159.40",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "159.40-159.84",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "159.84-163.20",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "163.20-167.20",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_038",
+   "time": "167.20-168.44",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "168.44-169.52",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "169.52-174.12",
+   "label_probs": {
+    "code_render": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Evidence card: Smithsonian article header + paragraph with highlighter",
+   "narrative": {
+    "role": "info",
+    "point": "Evidence card: Smithsonian article header + paragraph with highlighter"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_041",
+   "time": "174.12-179.92",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "179.92-186.72",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_043",
+   "time": "186.72-193.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_044",
+   "time": "193.56-198.20",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "198.20-202.48",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "202.48-207.68",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "207.68-222.72",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "222.72-228.52",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_049",
+   "time": "228.52-231.96",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_050",
+   "time": "231.96-237.40",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_051",
+   "time": "237.40-240.44",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_052",
+   "time": "240.44-241.84",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_053",
+   "time": "241.84-242.52",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_054",
+   "time": "242.52-247.00",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_055",
+   "time": "247.00-249.16",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_056",
+   "time": "249.16-251.92",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_057",
+   "time": "251.92-252.92",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Three vertical food clips side by side (cheese pulls)",
+   "narrative": {
+    "role": "info",
+    "point": "Three vertical food clips side by side (cheese pulls)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_058",
+   "time": "252.92-254.04",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Three vertical food clips (cheese pulls)",
+   "narrative": {
+    "role": "info",
+    "point": "Three vertical food clips (cheese pulls)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_059",
+   "time": "254.04-255.88",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Three vertical food clips (cheese pulls)",
+   "narrative": {
+    "role": "info",
+    "point": "Three vertical food clips (cheese pulls)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_060",
+   "time": "255.88-258.60",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_061",
+   "time": "258.60-259.80",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_062",
+   "time": "259.80-260.76",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_063",
+   "time": "260.76-261.52",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_064",
+   "time": "261.52-262.00",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_065",
+   "time": "262.00-263.24",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_066",
+   "time": "263.24-264.44",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_067",
+   "time": "264.44-265.60",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_068",
+   "time": "265.60-266.24",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_069",
+   "time": "266.24-267.28",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_070",
+   "time": "267.28-268.00",
+   "label_probs": {
+    "film_footage": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 1980s-90s milk TV commercial in the rounded old-TV frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_071",
+   "time": "268.00-274.92",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_072",
+   "time": "274.92-276.80",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_073",
+   "time": "276.80-279.88",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_074",
+   "time": "279.88-284.08",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_075",
+   "time": "284.08-291.56",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_076",
+   "time": "291.56-298.84",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_077",
+   "time": "298.84-301.48",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_078",
+   "time": "301.48-305.88",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_079",
+   "time": "305.88-311.44",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_080",
+   "time": "311.44-315.04",
+   "label_probs": {
+    "ai_video": 0.9,
+    "live_action": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera move",
+   "narrative": {
+    "role": "info",
+    "point": "Painted 1950s gouache AI scene (farm, cave, barn, 19th-century lab), slow camera"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_081",
+   "time": "315.04-319.64",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_082",
+   "time": "319.64-325.80",
+   "label_probs": {
+    "still_motion": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Book page 'The Newer Knowledge of Nutrition' with highlighter",
+   "narrative": {
+    "role": "info",
+    "point": "Book page 'The Newer Knowledge of Nutrition' with highlighter"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_083",
+   "time": "325.80-327.76",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_084",
+   "time": "327.76-331.08",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_085",
+   "time": "331.08-332.24",
+   "label_probs": {
+    "still_motion": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Old USDA document on a wooden desk, push-in",
+   "narrative": {
+    "role": "info",
+    "point": "Old USDA document on a wooden desk, push-in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_086",
+   "time": "332.24-345.68",
+   "label_probs": {
+    "still_motion": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Archive 'Milk for Health Campaign' poster, push-in",
+   "narrative": {
+    "role": "info",
+    "point": "Archive 'Milk for Health Campaign' poster, push-in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_087",
+   "time": "345.68-347.44",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_088",
+   "time": "347.44-349.96",
+   "label_probs": {
+    "anim_2d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Cartoon clip (Tom and Jerry: the cat drinking milk)",
+   "narrative": {
+    "role": "info",
+    "point": "Cartoon clip (Tom and Jerry: the cat drinking milk)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_089",
+   "time": "349.96-350.76",
+   "label_probs": {
+    "anim_2d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Cartoon clip (Tom and Jerry)",
+   "narrative": {
+    "role": "info",
+    "point": "Cartoon clip (Tom and Jerry)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_090",
+   "time": "350.76-353.12",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_091",
+   "time": "353.12-355.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  },
+  {
+   "id": "shot_092",
+   "time": "355.56-360.00",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "reviewed by eye on first/last frames"
+   ],
+   "description": "Presenter at his desk (same set-up as 0-4 min)",
+   "narrative": {
+    "role": "info",
+    "point": "Presenter at his desk (same set-up as 0-4 min)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "",
+   "gear_guess": ""
+  },
+  "lighting": {
+   "lighting_overall": ""
+  },
+  "grade": {
+   "grade_overall": ""
+  },
+  "editing": {
+   "editing": ""
+  },
+  "format": {
+   "format": ""
+  }
+ },
+ "story": {
+  "summary": "",
+  "hook": "",
+  "highlights": [
+   ""
+  ]
+ },
+ "cast": {
+  "style": "",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_03",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_04",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_05",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_06",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_07",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_08",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_09",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_10",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_11",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_12",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_13",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_14",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_15",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_16",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_17",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   },
+   {
+    "id": "sticker_18",
+    "is_overlay": false,
+    "what": "part of the scene picture"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   },
+   {
+    "id": "text_094",
+    "kind": ""
+   },
+   {
+    "id": "text_095",
+    "kind": ""
+   },
+   {
+    "id": "text_097",
+    "kind": ""
+   },
+   {
+    "id": "text_099",
+    "kind": ""
+   },
+   {
+    "id": "text_100",
+    "kind": ""
+   },
+   {
+    "id": "text_101",
+    "kind": ""
+   },
+   {
+    "id": "text_102",
+    "kind": ""
+   },
+   {
+    "id": "text_105",
+    "kind": ""
+   },
+   {
+    "id": "text_106",
+    "kind": ""
+   },
+   {
+    "id": "text_108",
+    "kind": ""
+   },
+   {
+    "id": "text_109",
+    "kind": ""
+   },
+   {
+    "id": "text_111",
+    "kind": ""
+   },
+   {
+    "id": "text_113",
+    "kind": ""
+   },
+   {
+    "id": "text_114",
+    "kind": ""
+   },
+   {
+    "id": "text_115",
+    "kind": ""
+   },
+   {
+    "id": "text_117",
+    "kind": ""
+   },
+   {
+    "id": "text_118",
+    "kind": ""
+   },
+   {
+    "id": "text_119",
+    "kind": ""
+   },
+   {
+    "id": "text_120",
+    "kind": ""
+   },
+   {
+    "id": "text_121",
+    "kind": ""
+   },
+   {
+    "id": "text_122",
+    "kind": ""
+   },
+   {
+    "id": "text_123",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

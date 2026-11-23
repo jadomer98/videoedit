@@ -1,0 +1,967 @@
+Your free resource
+86 Claude Animation Styles and How to Make Them
+
+Every style from the Reels, with the repo or skill behind it and a prompt to copy
+
+Each style in the Reels was made in code by Claude. 1 to 9 are from the first Reel. 10 to 14 are the new ones from the second Reel, which also uses 1, 2, 3 and 7. 15 to 18 are bonus styles. For each one you get the repo behind it, what it does, and a prompt you can paste into Claude Code. Swap the bits in [brackets] for your own topic. 52 to 59 are later styles from more recent Reels. 60 to 69 come from the One Prompt Reel: one prompt, with 10 style lines to swap in. 70 to 86 are the newest styles from the latest Reels.
+
+How to use a repo with Claude
+1
+A repo (repository) is a public folder of code on GitHub that anyone can copy and build on.
+2
+Open Claude Code and paste the repo's URL along with the prompt for the style you want.
+3
+Claude reads the repo, follows its rules, writes the animation as code and renders it to an MP4.
+4
+Change the bits in [brackets] to your own topic. The style stays the same.
+1. Isometric: lemo-opuscar
+
+66 film styles for Claude Code, each a detailed style guide plus a demo film made entirely in code. In the Reel, its isometric infographic style shows a data packet travelling from a phone to a cell tower, through fibre-optic cable into a data centre, all labelled. Good for tech explainers.
+
+Open Link →
+1. Isometric explainer prompt
+Use this repo: https://github.com/lemomo-ai/lemo-opuscar
+
+Follow its isometric infographic style guide to make a 7-second, 1920×1080 explainer of [how a message travels from your phone to a data centre and back].
+
+Show the route as labelled stages: [phone → cell tower → fibre-optic cable → data centre], with a glowing packet travelling along it. Each label appears as the packet reaches it. Use the guide's rules for colour, lighting, camera moves and sound, write the animation as code and render it to MP4.
+📋
+Copy Prompt
+2. Paper-Cut: lemo-opuscar
+
+The same repo in its paper-cut style. Layers of a lighthouse scene light up back to front, then the beam sweeps across the sea and finds a red-sailed boat. Good for title sequences, story intros and mood films.
+
+Open Link →
+2. Paper-cut scene prompt
+Use this repo: https://github.com/lemomo-ai/lemo-opuscar
+
+Follow its paper-cut style guide to make a 6.5-second, 1920×1080 scene: [a lighthouse on a cliff at night].
+
+The paper layers light up from back to front, the moon rises, then the beam sweeps across the sea and lands on [a small red-sailed boat]. Keep the layered paper texture, soft shadows between layers and a slow parallax push-in. Write it as code and render it to MP4.
+📋
+Copy Prompt
+3. 3D Data Chart: Three.js
+
+The JavaScript library behind most 3D on the web. It renders real 3D objects, materials, lights and cameras in a browser, and every frame can be captured to video. In the Reel, stacks of money fall into columns to build a revenue chart.
+
+Open Link →
+3. 3D money chart prompt
+Using Three.js (https://github.com/mrdoob/three.js), make a 7-second, 1920×1080 3D bar chart titled "[Revenue by year]".
+
+Stacks of banknote bundles fall and pile up to form each column, where 1 bundle = [$100K]. Years [2021 to 2025] with values [$1.2M, $1.8M, $2.6M, $3.1M, $4.4M]. Each value label appears above its column as it fills. Dark navy background, soft studio lighting, real shadows and a slow orbiting camera.
+
+Drive every frame from a timeline (no random timing) so it renders the same every time, and export it to MP4.
+📋
+Copy Prompt
+4. Synthwave: Three.js
+
+Three.js again, this time generating an endless neon valley procedurally: a flight over a wireframe landscape towards a striped sun. Good for backgrounds, music visuals and transitions.
+
+Open Link →
+4. Synthwave flight prompt
+Using Three.js (https://github.com/mrdoob/three.js), make a 6.5-second, 1920×1080 synthwave flight.
+
+The camera flies forward over an endless, procedurally generated wireframe valley: hot pink and cyan grid lines, mountains rising either side, and a large striped sun on the horizon with a purple-to-orange gradient. Add a soft glow on the lines and a light haze into the distance. Make the last frame match the first so it loops, and render it to MP4.
+📋
+Copy Prompt
+5. 3D Explainer: Blender MCP
+
+Connects Claude to Blender, the free 3D app used for film, games and product renders. Claude sends Python commands into Blender to build, light and animate the scene, and Blender renders it photorealistically. In the Reel, a solar cell's layers separate and freed electrons flow out to light a bulb.
+
+Open Link →
+5. Blender explainer prompt
+Using Blender MCP (https://github.com/ahujasid/blender-mcp), build and render a 15-second, 1920×1080 explainer: "[How a solar cell makes electricity]".
+
+1. Sunlight lands on a solar panel.
+2. Zoom into one silicon cell and separate its layers, each labelled: [protective glass, front contacts, anti-reflective coating, n-type silicon, p-type silicon].
+3. Photons knock electrons loose, with a small legend for photon, electron and hole.
+4. The freed electrons flow through a wire and light a bulb.
+
+End on the line "[Sunlight in. Electricity out.]" Dark studio, one soft spotlight, glowing particles and a numbered caption for each step.
+📋
+Copy Prompt
+6. Maths Diagram: Opus video prompt packs
+
+Collections of viral videos Claude made entirely in code, each with the prompt that created it. opus-video-prompts has 54 copy-ready examples, and awesome-opus5-5-videos (github.com/yihui-dev/awesome-opus5-5-videos) has more. In the Reel, Euclid's proof that there is no last prime is shown as a machine. Good for maths and education channels.
+
+Open Link →
+6. Maths proof machine prompt
+Make a 7-second, 1920×1080 line-art animation of [Euclid's proof that there is no last prime], using the prompts in https://github.com/joeseesun/opus-video-prompts as a style reference.
+
+Show it as a machine with one dial for each prime from [2 to 13]. Step captions in bold capitals: "Suppose the list ends." Multiply every prime (30030). "Add one." (30031). "Every listed prime leaves remainder 1." "A prime factor is missing." (30031 = 59 × 509). End on "There is no last prime."
+
+Off-white paper background, black line art, monospace numbers and one orange accent for the new values.
+📋
+Copy Prompt
+7. Cartoon Explainer: Claude Animation Base
+
+A starter kit for hand-painted, watercolour-style cartoon animation, with a ready-made character, Clawd, who can act out 31 emotions. In the Reel, Clawd presents a chart showing that Earth's surface is 71% water. A friendly presenter for explainers and kids' education.
+
+Open Link →
+7. Clawd chart explainer prompt
+Use this repo: https://github.com/JohnHeibel/ClaudeAnimationBase
+
+Follow its animation guide (storyboard, then timing, then the scene in code) to make a 7-second watercolour scene where Clawd presents a chart titled "[Earth's surface]".
+
+A donut chart fills up to [71% water] and [29% land] while Clawd waves at it, then a caption appears: "[97% of Earth's water is salty]". Clawd reacts [with a cheeky grin]. Keep the paper texture and hand-painted look.
+📋
+Copy Prompt
+8. Domino Reveal: React Three Rapier
+
+A physics engine for 3D scenes built with React and Three.js. It adds real gravity, collisions, bouncing, stacking and breaking. Nothing is hand-animated: Rapier works out how everything moves. In the Reel, dominoes topple through letter shapes to reveal a word.
+
+Open Link →
+8. Domino reveal prompt
+Using React Three Fiber and react-three-rapier (https://github.com/pmndrs/react-three-rapier), make a 6.5-second, 1920×1080 domino chain reaction.
+
+Lay out a few hundred dominoes in letter shapes spelling "[PHYSICS]", with a curving line of dominoes leading into the first letter. Tip the first one and let Rapier simulate the rest. Red and white dominoes on a warm beige floor, soft shadows, and a camera that follows the wave and pulls back to reveal the whole word.
+
+Use a fixed physics timestep so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+9. Glow Atom: React Postprocessing
+
+Cinematic finishing effects for 3D scenes built with React and Three.js: glow (bloom), focus blur (depth of field), film grain, colour fringing and glitch. In the Reel, glow and a focus pull draw attention to a sodium atom's single outer electron. Good for science explainers that need to highlight one point.
+
+Open Link →
+9. Glowing atom prompt
+Using React Three Fiber and react-postprocessing (https://github.com/pmndrs/react-postprocessing), make a 7-second, 1920×1080 3D model of a [sodium] atom with electrons in shells of [2 · 8 · 1].
+
+The electrons orbit the nucleus on thin rings. Halfway through, add bloom and a depth-of-field focus pull that brings the single outer electron into focus and blurs the rest, then a label points to it: "[Valence electron: the only one in the outer shell]". Dark navy background with the shell counts shown along the bottom. Render it to MP4.
+📋
+Copy Prompt
+10. Glass Mosaic: awesome-opus5-5-videos
+
+A collection of viral videos Claude made entirely in code, each with the prompt that created it. In the Reel, a wall of about 6,700 glass and gold-leaf tiles, each one code, and a fish peels out of the wall and swims. Shows how far one prompt can go.
+
+Open Link →
+10. Glass mosaic prompt
+Using the prompts in https://github.com/yihui-dev/awesome-opus5-5-videos as a style reference, make a 6-second, 1920×1080 animation of a wall made of thousands of small glass mosaic tiles in deep blue, with a band of gold-leaf tiles.
+
+Part of the mosaic forms [a fish]. Its tiles peel away from the wall one by one and reassemble as the fish swims across the frame, leaving gaps behind. Each tile catches the light slightly differently. Write it as code and render it to MP4.
+📋
+Copy Prompt
+11. Pixel Explainer: pixelfx
+
+A library of 244 pixel-art effects (fire, explosions, magic, weather) plus a Claude Code skill for making new ones. In the Reel, it explains how a thunderstorm forms in 4 labelled steps: warm air rises, the cloud grows, charges separate, then lightning. Pixel art can teach, too.
+
+Open Link →
+11. Pixel art explainer prompt
+Use this repo: https://github.com/patch-gg/pixelfx
+
+Make a 7-second, 1920×1080 pixel-art explainer: "[How a thunderstorm forms]" in 4 numbered steps, each with a short pixel-font caption in the top left:
+1. [Warm air rises]: the sun heats the ground and heat arrows rise over a little village.
+2. [The cloud grows]: vapour cools into a dark storm cloud.
+3. [Charges separate]: plus signs gather at the top of the cloud and minus signs at the bottom, and rain starts.
+4. [Lightning]: the charge jumps to the ground.
+
+Use its weather and lightning effects, a strict pixel grid and a sky that darkens from day to storm. Write it as code and render it to MP4.
+📋
+Copy Prompt
+12. CGI Product: Three.js
+
+The JavaScript library behind most 3D on the web. It renders real 3D objects, materials, lights and cameras in a browser, and every frame can be captured to video. In the Reel, a smartwatch turns under studio lights. Good for product shots without a 3D app.
+
+Open Link →
+12. Product spin prompt
+Using Three.js (https://github.com/mrdoob/three.js), make a 6.5-second, 1920×1080 product render of [an original smartwatch with an orange strap].
+
+The watch turns slowly on a dark background under studio lights: one key light, a rim light and soft reflections on the glass and metal, with a soft shadow beneath. The screen shows [the time, 10:08]. Model it from simple shapes in code, drive the rotation from a timeline so it renders identically every time, and export it to MP4.
+📋
+Copy Prompt
+13. Retro Terminal: lemo-opuscar
+
+The same repo in its retro sci-fi terminal style: an amber screen where a planet built from text characters rises and "DEEP SIGNAL" types in. Good for sci-fi or tech title cards and retro gaming intros.
+
+Open Link →
+13. Retro terminal prompt
+Use this repo: https://github.com/lemomo-ai/lemo-opuscar
+
+Follow its retro sci-fi terminal style guide to make a 6.5-second, 1920×1080 title card: an amber monochrome CRT screen where [a ringed planet built from text characters] rises over a horizon of characters, then the title "[DEEP SIGNAL]" types in letter by letter with a blinking cursor.
+
+Add scanlines, a slight screen curve and a soft phosphor glow. Write it as code and render it to MP4.
+📋
+Copy Prompt
+14. Galton Board: React Three Rapier
+
+A physics engine for 3D scenes built with React and Three.js. It adds real gravity, collisions, bouncing and stacking. In the Reel, 560 balls bounce through pins into columns that form a bell curve, with the binomial curve drawn over the top. The randomness is real simulation.
+
+Open Link →
+14. Galton board prompt
+Using React Three Fiber and react-three-rapier (https://github.com/pmndrs/react-three-rapier), make a 7-second, 1920×1080 Galton board.
+
+[560] small red balls pour from a funnel at the top and bounce through [12] rows of pins into columns at the bottom, where they pile up into a bell shape. Once they settle, draw the binomial curve over the top and add a label: "[Binomial distribution, n = 12 rows of pins, p = ½]". Warm beige background, dark board outline.
+
+Use a fixed physics timestep and a seeded drop order so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+15. Pixel Art: pixelfx
+
+A library of 244 pixel-art effects (fire, explosions, magic, weather) plus a Claude Code skill for making new ones. In the Reel, one scene combines an aurora, snow, braziers, a meteor spell and fireworks. Good for retro intros and gaming content.
+
+Open Link →
+15. Pixel art scene prompt
+Use this repo: https://github.com/patch-gg/pixelfx
+
+Make a 6.5-second, 1920×1080 pixel-art night scene that combines several of its effects: [an aurora across the sky, falling snow, two braziers burning, a wizard casting a meteor spell and fireworks at the end].
+
+Keep a strict pixel grid (no smoothing), a limited retro palette and a small label in the corner naming the current effect. Write it as code and render it to MP4.
+📋
+Copy Prompt
+16. Ink Wash: lemo-opuscar
+
+66 film styles for Claude Code, each a detailed style guide plus a demo film made entirely in code. In the Reel, its ink-wash style paints misty mountains onto rice paper, with a fisherman's boat. Good for calm intros, documentary openers and history or nature content.
+
+Open Link →
+16. Ink wash prompt
+Use this repo: https://github.com/lemomo-ai/lemo-opuscar
+
+Follow its ink-wash style guide to make a 6.5-second, 1920×1080 scene: [misty mountains painting themselves onto rice paper, a pine tree on a rock in the foreground, and a fisherman's boat drifting on the water].
+
+The ink should bleed in stroke by stroke, with soft mist between the layers and one small red accent [a lantern on the boat]. Write it as code and render it to MP4.
+📋
+Copy Prompt
+17. Data Towers: Blender MCP
+
+Connects Claude to Blender, the free 3D app used for film, games and product renders. Claude sends Python commands into Blender to build, light and animate the scene, and Blender renders it photorealistically. In the Reel, countries' populations rise out of a calm sea as buildings, up to towers for China and India.
+
+Open Link →
+17. Population towers prompt
+Using Blender MCP (https://github.com/ahujasid/blender-mcp), build and render a 30-second, 1920×1080 data story: "[World population, 2024]".
+
+Each country is a building rising out of a calm sea at sunset, with its height set by population and a label beneath: [Japan 123 million, Brazil 212 million, Pakistan 245 million, United States 341 million, China 1.41 billion, India 1.44 billion]. The camera glides from building to building as each one rises, then pulls back to show them all side by side with the title. Warm low sun, soft reflections on the water.
+📋
+Copy Prompt
+18. Line-Art Diagram: Opus video prompt packs
+
+54 copy-ready prompts for videos Claude made entirely in code. In the Reel, a line-art diagram shows how air circulates around the Earth: the three circulation cells, the pressure belts and the winds. Good for geography and science explainers.
+
+Open Link →
+18. Line-art diagram prompt
+Make a 7-second, 1920×1080 line-art diagram titled "[Three-cell circulation]", using the prompts in https://github.com/joeseesun/opus-video-prompts as a style reference.
+
+On a dark navy background, draw the curve of the Earth and build the diagram step by step: [the Hadley cell, then the Ferrel cell, then the Polar cell], each as an animated loop with arrows. Mark the pressure belts ([equatorial low, subtropical high, subpolar low, polar high]) and finish with the surface winds ([trade winds, westerlies, polar easterlies]). One caption line at the bottom explains each step. Thin white lines, one warm accent for the Sun.
+📋
+Copy Prompt
+9 more Claude animation styles
+1
+New recreation prompts to try; not original source prompts; not yet tested. Exact reproduction has not been verified.
+19. Isometric recreation prompt
+Create an original six-second animation in the Isometric style: Power station to house. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Use an isometric view of a small power station on the left connected by visible cables to a house on the right. Include a generator block, poles, trees and a warm window glow. Use cream ground, restrained blue and warm yellow accents.
+
+Animation timeline: 0–1s draw ground and station; 1–2s assemble poles and house; 2–4s send yellow pulses along the cable; 4–5.5s light the windows and reveal labels; 5.5–6s hold.
+
+Typography and layout: POWER TO YOUR HOME; labels Power station, Transmission, Home. Keep labels horizontal and outside cable paths. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 01-isometric.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+20. 3D Data Chart recreation prompt
+Create an original six-second animation in the 3D Data Chart style: Gold reserves by country. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Build a stylised dimensional bar chart using stacks of gold coin discs with elliptical tops and shaded edges. Use SVG or canvas perspective rather than requiring a 3D package. Compare four countries on a dark navy stage. Use illustrative values supplied by me; if none are supplied, use explicitly labelled fictional demo values and do not present them as real reserves.
+
+Animation timeline: 0–1s reveal axes and country slots; 1–3.5s drop coin layers into four bars with staggered timing; 3.5–4.5s reveal values; 4.5–6s hold with a subtle perspective drift.
+
+Typography and layout: GOLD RESERVES BY COUNTRY. Add unit and data-source/year footnote only when verified data is provided; otherwise show ILLUSTRATIVE DEMO DATA prominently. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 02-3d-data-chart.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+21. Neon Flight recreation prompt
+Create an original six-second animation in the Neon Flight style: Neon Canyon. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Create a forward flight through a neon wireframe canyon. Use a projected grid with perspective lines, magenta and cyan ridge silhouettes, a ringed planet on the horizon and a deep purple night sky. Implement depth by projecting points or layering SVG/canvas shapes.
+
+Animation timeline: 0–1s reveal canyon title; 1–5s move grid lines and canyon ridges toward camera with constant forward velocity; planet remains distant; 5–6s hold speed and fade title. Use periodic movement to allow a possible loop.
+
+Typography and layout: NEON CANYON in a compact uppercase geometric sans style, small near top; preserve the horizon and avoid text over the main flight path. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 03-neon-flight.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+22. Cartoon Explainer recreation prompt
+Create an original six-second animation in the Cartoon Explainer style: Sunlight’s trip to Earth. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Create a friendly flat cartoon explainer of sunlight travelling from the Sun to Earth. Draw a warm smiling Sun, Earth with simple continents, and yellow light packets along a dotted path. Label diagram NOT TO SCALE; do not imply physical distance or speed from the animation.
+
+Animation timeline: 0–1s Sun pops in; 1–2s Earth appears and route draws; 2–4s photons travel along route; 4–5s Earth brightens; 5–6s hold final labelled diagram.
+
+Typography and layout: SUNLIGHT’S TRIP TO EARTH; brief step labels Light leaves the Sun, Travels through space, Reaches Earth. Optionally include About 8 minutes 20 seconds as a fact caption, clearly distinct from animation duration. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 04-cartoon-explainer.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+23. Blueprint recreation prompt
+Create an original six-second animation in the Blueprint style: Dimensioned robot arm. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Draw an original industrial robot arm as precise pale cyan vector outlines on a dark blue blueprint grid. Show base, shoulder, elbow and gripper, construction circles, dashed centre lines and arrow-ended dimensions. Dimensions are illustrative design annotations, not engineering specifications.
+
+Animation timeline: 0–1s blueprint grid fades in; 1–3s trace base and arm segments progressively; 3–4s rotate elbow slightly around its joint; 4–5s draw dimensions; 5–6s hold complete schematic.
+
+Typography and layout: ROBOT ARM / CONCEPT STUDY; labels Base, Shoulder, Elbow, Gripper; dimension strings such as 240 mm and 180 mm must be marked ILLUSTRATIVE, NOT FOR FABRICATION. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 05-blueprint.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+24. Travel Poster recreation prompt
+Create an original six-second animation in the Travel Poster style: Visit Mount Opus. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Build an original illustrated travel poster: layered mountains, a winding trail, pine silhouettes, a warm sun and a small lake. Use muted teal, ochre and cream with subtle paper-like noise generated in code. Mount Opus is a fictional destination.
+
+Animation timeline: 0–1s paper background appears; 1–3s mountain layers slide upward with gentle parallax; 3–4s trail draws toward summit; 4–5s sun and title reveal; 5–6s hold finished poster.
+
+Typography and layout: VISIT MOUNT OPUS in large elegant uppercase at top, FICTIONAL DESTINATION in a small footer. Place illustration centrally with generous poster margins. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 06-travel-poster.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+25. Hologram HUD recreation prompt
+Create an original six-second animation in the Hologram HUD style: Drone wireframe. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Draw an original quadcopter wireframe with four rotors, a central body and landing struts. Render in luminous cyan on near-black with orbiting HUD arcs, dashed scan lines and labelled callouts. This is a design visualisation, not a flight-control display.
+
+Animation timeline: 0–1s scanning line reveals drone outline; 1–3s drone slowly rotates in a simulated oblique projection; 3–4s rotor rings pulse; 4–5s callouts connect to motors and camera; 5–6s hold with gentle scan motion.
+
+Typography and layout: DRONE / HOLOGRAM STUDY; callouts Motors, Camera, Frame. Use demo telemetry labelled SIMULATED if included; no realistic operational claims. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 07-hologram-hud.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+26. Chalkboard recreation prompt
+Create an original six-second animation in the Chalkboard style: How AI learns. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Draw a chalkboard neural-network teaching diagram with three labelled layers: Input, Hidden, Output. Use small circles and connecting lines, chalk-like broken strokes on a dark green board, and warm yellow highlights. Explain the simplified training loop rather than suggesting this captures every AI system.
+
+Animation timeline: 0–1s title and input nodes draw; 1–2s hidden and output nodes draw; 2–3s a signal highlights forward connections; 3–4s predicted result and target appear; 4–5s error flows backwards as a contrasting highlight; 5–6s connection weights subtly change and final summary holds.
+
+Typography and layout: HOW AI LEARNS; concise captions Predict → Compare → Adjust. Footnote Simplified neural-network training diagram. Keep all node labels legible. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 08-chalkboard.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+27. Watercolour recreation prompt
+Create an original six-second animation in the Watercolour style: Follow the river. This is a new recreation based on a description, not an exact-match reconstruction.
+
+Inspect the working folder and installed tools before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with no remote assets, paid APIs or unapproved dependency installs. Use a deterministic renderAt(timeSeconds) function driven by time, not wall-clock timing, with seeded randomness if needed.
+
+Visual design: Paint an original watercolour-style landscape using layered translucent SVG paths or canvas washes. A winding river runs from misty mountains toward the foreground, with soft green banks, distant trees, warm paper texture and bleeding-edge approximations. Do not require generative image assets.
+
+Animation timeline: 0–1s textured paper fades in; 1–2.5s mountains and sky appear in overlapping washes; 2.5–4s river reveals along a curved mask; 4–5s trees and banks bloom in; 5–6s hold with a very slow push-in.
+
+Typography and layout: FOLLOW THE RIVER in a restrained serif near the top, ample clear sky behind it; avoid placing text across the river. Use locally available fonts with sensible system fallbacks. Canvas size 1080×1920, 30 fps, 180 frames. Keep important text at least 90 px from side edges and 220 px from top/bottom, with a minimum 40 px body label size. Fit the complete main diagram in the central region. Keep movement readable and avoid flashing.
+
+Deliver scene.html, any local supporting code, and a README explaining how to preview and render. If an existing local render/export tool is available, render 09-watercolour.mp4 at 1080×1920, H.264 with yuv420p, 30 fps and six seconds. If no export tool is installed, provide the preview and exact proposed export steps, and clearly state that MP4 rendering has not happened. Do not fabricate a successful render. No audio is required.
+
+Check frames near 0, 1, 3, 5 and 5.9 seconds for clipped text, collisions and unreadable labels. Report what you actually tested and any approximations.
+
+📋
+Copy Prompt
+Sunday showcase: four new scene variants
+1
+Sunday showcase additions: newly authored, untested recreation prompts, not the original source prompts; exact reproduction unverified. Example revenue and sleep figures are illustrative, not real business results or medical guidance. These prompts do not establish which tools or models made the reference.
+2
+Already covered above: Paper-cut lighthouse (2), Synthwave flight (4), solar-cell explainer (5), domino PHYSICS reveal (8), simplified sodium atom with shells2/8/1 (9). Reuse those prompts; no duplicates added.
+28. Bean-to-cup isometric explainer (recreation)
+Create an original six-second vertical scene: Bean-to-cup isometric explainer. This is a newly written, untested recreation from a description, not the original source prompt.
+
+Visual design: Build an original isometric coffee journey with three terrain tiles: farm, roaster, café. Add small coffee plants, a roaster drum and a cup on a café counter. Use warm cream, leaf green and coffee-brown colours, clean shadows and labels.
+
+Timeline: 0–1s farm tile assembles;1–2.5s bean travels to roaster;2.5–4s roasting drum turns and path extends to café;4–5s cup fills and steam rises;5–6s hold full labelled route.
+
+Inspect available tooling before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with generated vector assets and local fonts; do not fetch external assets, install dependencies or use paid APIs without approval. Suggest1080×1920 at30fps,180frames; adapt to1920×1080 if making a landscape inset. Use deterministic renderAt(t), seeded randomness and readable labels at least40px. Keep crucial content90px from side edges and220px from top/bottom. No unverified model or original-framework attribution.
+
+Deliver scene.html, supporting local code and a README. If a local renderer is already available, export an H.264/yuv420p MP4, six seconds at30fps. Otherwise provide preview/export steps and clearly state no render was completed. Inspect frames0,1,3,5,5.9seconds for clipped text, overlaps, mathematical consistency and contrast; report only tests actually performed. Exact replication is not promised.
+
+📋
+Copy Prompt
+29. Revenue coin-stack chart: Sunday variant (recreation)
+Create an original six-second vertical scene: Revenue coin-stack chart: Sunday variant. This is a newly written, untested recreation from a description, not the original source prompt.
+
+Visual design: Build a stylised gold-stack bar chart on dark navy, titled Revenue by year. Use fictional example values2021:$1.2M,2022:$1.8M,2023:$2.6M,2024:$3.1M,2025:$4.2M. Display ILLUSTRATIVE EXAMPLE DATA throughout. Use gold coin stacks with elliptical tops and shaded sides, rather than claiming measured revenue.
+
+Timeline: 0–1s axes and years reveal;1–4s stack coins into five proportional bars with staggered falling layers;4–5s final value labels appear;5–6s hold with a subtle oblique camera-like drift.
+
+Inspect available tooling before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with generated vector assets and local fonts; do not fetch external assets, install dependencies or use paid APIs without approval. Suggest1080×1920 at30fps,180frames; adapt to1920×1080 if making a landscape inset. Use deterministic renderAt(t), seeded randomness and readable labels at least40px. Keep crucial content90px from side edges and220px from top/bottom. No unverified model or original-framework attribution.
+
+Deliver scene.html, supporting local code and a README. If a local renderer is already available, export an H.264/yuv420p MP4, six seconds at30fps. Otherwise provide preview/export steps and clearly state no render was completed. Inspect frames0,1,3,5,5.9seconds for clipped text, overlaps, mathematical consistency and contrast; report only tests actually performed. Exact replication is not promised.
+
+📋
+Copy Prompt
+30. Pythagoras 3-4-5 diagram (recreation)
+Create an original six-second vertical scene: Pythagoras 3-4-5 diagram. This is a newly written, untested recreation from a description, not the original source prompt.
+
+Visual design: Draw a right triangle with side lengths3,4,5 and a square on each side. Use clean vector lines, coloured square fills and a right-angle marker. Clearly label square areas9,16,25. Show9+16=25 as the visual conclusion, without confusing side lengths and areas.
+
+Timeline: 0–1s triangle traces;1–2s side labels and right-angle marker appear;2–4s the three squares grow outward;4–5s coloured area labels connect to9+16=25;5–6s hold the complete diagram.
+
+Inspect available tooling before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with generated vector assets and local fonts; do not fetch external assets, install dependencies or use paid APIs without approval. Suggest1080×1920 at30fps,180frames; adapt to1920×1080 if making a landscape inset. Use deterministic renderAt(t), seeded randomness and readable labels at least40px. Keep crucial content90px from side edges and220px from top/bottom. No unverified model or original-framework attribution.
+
+Deliver scene.html, supporting local code and a README. If a local renderer is already available, export an H.264/yuv420p MP4, six seconds at30fps. Otherwise provide preview/export steps and clearly state no render was completed. Inspect frames0,1,3,5,5.9seconds for clipped text, overlaps, mathematical consistency and contrast; report only tests actually performed. Exact replication is not promised.
+
+📋
+Copy Prompt
+31. Cartoon sleep-by-age example (recreation)
+Create an original six-second vertical scene: Cartoon sleep-by-age example. This is a newly written, untested recreation from a description, not the original source prompt.
+
+Visual design: Create an original friendly cartoon presenter beside four simple illustrative bars labelled Baby15h,Child11h,Teen9h,Adult8h. Display ILLUSTRATIVE EXAMPLE, NOT MEDICAL GUIDANCE throughout. Do not present these broad age labels and example hours as personalised recommendations or validated universal sleep requirements. Use warm paper colours and accessible large labels.
+
+Timeline: 0–1s presenter waves beside title Sleep by age: example;1–4s bars grow sequentially and hour labels appear;4–5s presenter gestures toward the chart;5–6s hold full chart and disclaimer.
+
+Inspect available tooling before choosing an implementation. Prefer self-contained HTML/CSS/SVG/canvas with generated vector assets and local fonts; do not fetch external assets, install dependencies or use paid APIs without approval. Suggest1080×1920 at30fps,180frames; adapt to1920×1080 if making a landscape inset. Use deterministic renderAt(t), seeded randomness and readable labels at least40px. Keep crucial content90px from side edges and220px from top/bottom. No unverified model or original-framework attribution.
+
+Deliver scene.html, supporting local code and a README. If a local renderer is already available, export an H.264/yuv420p MP4, six seconds at30fps. Otherwise provide preview/export steps and clearly state no render was completed. Inspect frames0,1,3,5,5.9seconds for clipped text, overlaps, mathematical consistency and contrast; report only tests actually performed. Exact replication is not promised.
+
+📋
+Copy Prompt
+10 paper plane worlds
+1
+These are the ten worlds from the paper plane Reels, numbered in the order they appear.
+2
+Install the free HyperFrames skill below, open Claude Code and paste one prompt. Change the bits in [brackets] to your own subject.
+3
+The prompts describe the scenes in the Reel. They were written for this page and won't produce a pixel-perfect copy, so expect to tweak.
+The skill: HyperFrames
+
+Free skill that lets Claude Code write animations as HTML and render them to MP4. Install it with: npx skills add heygen-com/hyperframes
+
+Open Link →
+32. Comic Art: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Comic Art style: comic book world.
+
+A white paper plane with three black speed lines streaks across a halftone-dotted sky-blue background past outlined white clouds. Below it, a row of red, blue and yellow city buildings with grid windows and thick black outlines sits on a dark road with dashed white markings. At 2.4s a yellow spiky burst with a dotted fill pops in reading WHOOSH! in red comic lettering, wobbles, and the plane rockets off to the right. Title: COMIC ART in yellow comic lettering with a red outline and a hard black drop shadow.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 1 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+33. CGI Motion: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the CGI Motion style: glossy CGI world.
+
+A soft-shaded white paper plane glides over a calm sea at golden hour. The sky fades from deep blue to warm cream at the horizon, low dark mountains sit on the waterline, and a blurred reflection of the plane follows it on the water. The plane drifts slowly toward camera, getting a little bigger, with a gentle bob. Title: CGI MOTION in wide-tracked white capitals.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 2 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+34. Pixel Art: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Pixel Art style: 16-bit pixel world.
+
+Draw everything at 270×480 and scale it up with crisp nearest-neighbour pixels. A dithered blue sky with puffy pixel clouds that drift, a pixel sun, tiny flapping birds, a pale back row of skyscrapers and a front row of teal, pink, yellow and purple towers with lit windows and small round trees. A long white pixel paper plane bobs across the middle. Title: PIXEL ART in a pixel font, yellow with a dark brown outline.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 3 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+35. Glow Sketch: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Glow Sketch style: gold dots on black.
+
+Pure black background. A paper plane drawn in dotted gold lines with a soft glow flies in over a dotted white suspension bridge and city outline, mirrored as a faint reflection below. A warm amber halo breathes behind the plane and a dotted moon sits top right. The dots slowly crawl along every line. Title: Glow Sketch in gold with a soft glow.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 4 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+36. PS2 Style: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the PS2 style: early-2000s 3D world.
+
+Render a low-resolution three.js scene at half size and scale it up. A purple-blue sky, flat-shaded lilac mountains, a checkerboard ground and blocky skyscrapers with pixel-window textures in muted pink, blue and tan. A flat-shaded white paper plane flies in from the left, and a white hexagon moon hangs in the sky. Title: PS2 Style in chunky italic chrome lettering.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 5 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+37. Flat Vector: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Flat Vector style: clean flat illustration.
+
+Flat shapes only, no gradients on objects. Light blue sky, a two-tone yellow sun, rounded white clouds that drift, a row of white towers with pale window strips, layered green hills, a cream winding path and simple round trees. A red and white striped hot-air balloon rises slowly on the right while a white paper plane glides through the middle. Title: Flat Vector on a rounded coral pill.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 6 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+38. Dan Koe Style: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Dan Koe style: minimal line art.
+
+Black background, thin white lines only. A stick figure stands on a long horizon line holding a string attached to a paper plane drawn in dashed lines with dots at each corner, like a kite. Halfway through, two thin rings draw around the plane with small dots orbiting on them. Slow and calm. Title: • dan koe style in lowercase light sans-serif.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 7 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+39. Chalkboard: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Chalkboard style: self-drawing chalk world.
+
+A dark green chalkboard with a subtle chalk-dust texture. Chalk clouds, a yellow chalk sun and a line of simple chalk buildings draw themselves stroke by stroke. A white chalk paper plane slides in along a dashed trail, then four labelled arrows draw on: LIFT up, THRUST forward, DRAG back in pink, WEIGHT down. Title: Chalkboard in a sketchy chalk font.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 8 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+40. Lego Style: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the Lego style: brick-built world.
+
+A three.js scene where everything is made of studded plastic bricks: a green baseplate, stepped green hills, little houses with red and orange brick roofs and blue windows, brick trees, and a minifigure. A paper plane built from white plates flies across, and a striped brick tower assembles itself brick by brick next to the minifigure. Title: Lego Style on a red brick with studs on top.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 9 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+41. ZackD Films: paper plane world
+Create a five-second vertical animation of a paper plane flying through a world in the ZackD Films style: soft, squishy 3D world.
+
+A soft, rounded three.js world with pastel hills, little pink, white and lilac houses with orange roofs, round trees and puffy clouds in a light haze. A white paper plane glides down and lands in the hand of a chunky cartoon kid in a red top, then the camera pushes in on the kid. Title: ZackD Films in white extruded 3D lettering.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 1080×1920, 30 fps, five seconds. Drive every movement from the timeline, not wall-clock time. Keep the title and the 10 / 10 progress pill in the top third and leave the bottom 300 px clear for a CTA. Render to MP4, then check frames at 0.5, 2.5 and 4.5 seconds for clipped text and overlaps.
+
+Swap the paper plane for [your subject] to make it your own.
+📋
+Copy Prompt
+10 rocket styles
+1
+These are the ten rocket styles from the 10 Claude Animation Styles Reel, in the order they appear.
+2
+Use the HyperFrames skill linked above, open Claude Code and paste one prompt. Change the bits in [brackets] to your own subject.
+3
+The prompts describe the scenes in the Reel. They were written for this page and won't produce a pixel-perfect copy, so expect to tweak.
+42. Stickman: rocket launch
+Create a short vertical animation of a rocket launch in the Stickman style: hand-drawn notebook doodle.
+
+Lined notebook paper with a red margin line. A thick black-outlined rocket with an orange nose, fins band and flame lifts off with a wobbly hand-drawn line that re-jitters a few times a second. A stick figure dangles from the rocket shouting "wait!!", another cheers "GO!" and a third runs away shouting "AAAH" past a row of scribbled smoke circles.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+43. 90s Anime: rocket launch
+Create a short vertical animation of a rocket launch in the 90s Anime style: cel-shaded launch.
+
+A deep-blue anime sky with flat white cloud bands and diagonal rain streaks. A big cel-shaded white and red rocket with a round blue porthole and black ink outlines blasts upward on a jagged red and yellow flame, shaking frame to frame. Red brush kanji 発射 down the top left and a yellow italic subtitle "Don't look back." at the bottom, with a film-grain overlay.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+44. PS2: rocket launch
+Create a short vertical animation of a rocket launch in the PS2 style: early-2000s 3D launch.
+
+A low-resolution three.js scene scaled up: a flat-shaded white and red rocket climbs past blocky skyscrapers with pixel-window textures over green ground, trailing a bright plume and smoke. A game HUD shows MISSION 05, a ticking altitude counter, a THRUST bar and a KM/H speed in chunky italic lettering.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+45. Claymation: rocket launch
+Create a short vertical animation of a rocket launch in the Claymation style: plasticine launch.
+
+Sky blue background with cloud shapes. A chunky clay rocket with a coral nose and fins, a blue porthole with a smiling clay face and a lumpy orange flame bobs upward. A clay sun with triangle rays turns in the corner and puffy clay clouds slide past. Animate on twos (12 fps steps) so it feels stop-motion, with a subtle fingerprint texture.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+46. Comic Book: rocket launch
+Create a short vertical animation of a rocket launch in the Comic Book style: pop-art panel.
+
+Two comic panels with thick black borders. Top panel: a white rocket with halftone shading, a yellow porthole and red fins blasts off over orange and yellow rays, under a yellow burst reading KA-CHUNK! and a caption box "60 MILES UP...". Bottom panel: an astronaut helmet with a speech bubble "NEXT STOP: THE MOON!".
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+47. Pixel Art: rocket launch
+Create a short vertical animation of a rocket launch in the Pixel Art style: 8-bit launch.
+
+Draw at 180×320 and scale up with crisp pixels. A dithered purple-to-orange sunset, a pixel moon, a city skyline with lit windows and a launch tower. A white and red pixel rocket lifts off in a cloud of pixel smoke while a crowd of pixel people cheer along the bottom. HUD: 1UP score, three hearts, ALT counter and a flashing LIFT OFF! banner.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+48. Glow Sketch: rocket launch
+Create a short vertical animation of a rocket launch in the Glow Sketch style: neon line art.
+
+Black background. A glowing gold outline of a rocket with a blue porthole follows a curving trajectory up from a gold wireframe globe toward a white outline moon, leaving a glowing trail. A blue orbit line crosses the globe. Small spaced-out label at the top: TRANS-LUNAR INJECTION.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+49. Chalkboard: rocket launch
+Create a short vertical animation of a rocket launch in the Chalkboard style: physics lesson.
+
+A green chalkboard in a wooden frame with chalk on the ledge. "How to leave Earth" is written at the top and underlined, then "thrust > weight ✓" and "v = 7.9 km/s". A chalk rocket climbs along a dashed yellow trajectory from a hatched Earth curve, past a dashed atmosphere line, with a pink gravity arrow and a yellow thrust arrow labelled.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+50. 3D Cartoon: rocket launch
+Create a short vertical animation of a rocket launch in the 3D Cartoon style: glossy kids' 3D.
+
+A purple and pink starry space background. A glossy rounded rocket with a red nose, gold rings and a porthole holding a cute white character rises on a soft pink-white exhaust. A smiling cream moon with blushing cheeks and a teal ringed planet float above, stars twinkle.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+51. Lego: rocket launch
+Create a short vertical animation of a rocket launch in the Lego style: brick-built launch.
+
+A three.js scene on a grey studded baseplate in space. A rocket of red, white and yellow bricks assembles itself from the bottom up, with side boosters and a window showing a countdown number. Loose bricks tumble out as exhaust, a minifigure waves, and a voxel Earth turns in the corner.
+
+Build it as a HyperFrames composition (install the skill with: npx skills add heygen-com/hyperframes). Canvas 720×1280 so it drops into a 9:16 card, 30 fps, about four seconds. Drive every movement from the timeline, not wall-clock time. Render to MP4, then check frames at 0.5, 2 and 3.8 seconds for clipped text and overlaps.
+
+Swap the rocket for [your subject] to make it your own.
+📋
+Copy Prompt
+More styles from later Reels
+1
+These eight styles appear in later Reels on the same page.
+2
+Paste the prompt into Claude Code. Swap the bits in [brackets] for your own topic.
+3
+The earlier styles on this page, and the HyperFrames skill above, still apply.
+52. Particle Galaxy
+Using Three.js (https://github.com/mrdoob/three.js), make a 7-second, 1920×1080 animation of a particle galaxy: [a barred spiral galaxy turning in deep space].
+
+Black background, no skybox. Build the galaxy from tens of thousands of small points: a bright white-gold core, two spiral arms in soft purple and lilac, and a sparse halo of dimmer blue-white stars. The core should bloom slightly. The whole disc rotates slowly, and a gentle camera drift reveals the depth of the arms.
+
+Drive every motion from a timeline with seeded randomness so every render is identical, and export it to MP4. Swap the subject in [brackets] to make it your own.
+📋
+Copy Prompt
+53. Exploded View
+Using Three.js (https://github.com/mrdoob/three.js), make a 7-second, 1920×1080 exploded-view product animation of [a pair of over-ear headphones].
+
+Dark studio background, soft key light and a faint floor reflection. Model the product from simple parts in code: [ear cups, foam cushions, a driver, a small green circuit board, the headband and a circular ear-cup cover]. The assembled product holds for a beat, then the parts slide apart along a single axis and hang in space, evenly spaced, so each component is readable. A slow orbit around the exploded layout.
+
+Drive the explode amount from a timeline so every render is identical, and export it to MP4. Swap the product in [brackets] to make it your own.
+📋
+Copy Prompt
+54. Glitch Cut
+Using Three.js (https://github.com/mrdoob/three.js) and a simple post-processing pass, make a 6.5-second, 1920×1080 glitch-cut animation.
+
+Part 1 (0–2.5s): a dark rolling terrain of glowing dots under a night sky, with a pale moon. At the cut, the moon and horizon hit a chromatic-aberration glitch — red/green/blue channels split, a brief RGB smear and blocky displacement.
+
+Part 2 (2.5–6.5s): smash-cut into a tunnel of concentric gold, white and pink rings rushing toward the camera, with short light streaks and the same RGB split on the edges. It should feel like a hard video glitch, not a soft fade.
+
+[Optional: replace the dotted landscape and ring tunnel with your own two scenes, but keep the glitch cut between them.]
+
+Drive every effect from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+55. Pixel Storm
+Create a six-second 1920×1080 animation in the Pixel Storm style: a pixel-art thunderstorm.
+
+Draw at a low resolution (for example 320×180) and scale up with crisp nearest-neighbour pixels — no smoothing. A heavy band of dark blue-black pixel clouds sits over a near-black sea or hillside silhouette. Hard rain falls in short white and pale-blue pixel streaks. A jagged white-blue lightning bolt cracks from the clouds to the horizon, briefly lighting the water and the underside of the clouds, then the scene returns to rain.
+
+[Swap the landscape silhouette for your own scene — a city, a ship, a cabin — and keep the pixel rain and lightning.]
+
+Build it as a HyperFrames composition if the skill is installed (npx skills add heygen-com/hyperframes), or as self-contained HTML canvas. Canvas 1920×1080, 30 fps, six seconds. Drive every movement from the timeline, not wall-clock time, with seeded lightning so every render is identical. Render to MP4 and check frames at 0.5, 2.5 and 5 seconds for clipped flashes and muddy pixels.
+📋
+Copy Prompt
+56. Physics Smash
+Using React Three Fiber and react-three-rapier (https://github.com/pmndrs/react-three-rapier), make a 6.5-second, 1920×1080 physics smash.
+
+On a warm beige studio backdrop, stack a tall tower of small coloured blocks ([cream, mustard, terracotta and pale blue], like a block-stacking game). A heavy chrome sphere flies in from the side and slams into the mid-section. The tower should collapse under real gravity, with blocks tumbling, bouncing and settling on the floor. Nothing is hand-keyed after the hit: the physics engine does the smash.
+
+[Swap the tower for your own stacked object — a wall of crates, a letter made of cubes, a pile of books — and keep the incoming sphere.]
+
+Use a fixed physics timestep and a seeded initial layout so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+57. Glow City
+Using Three.js (https://github.com/mrdoob/three.js), make a 7-second, 1920×1080 Glow City animation: [NIGHT DRIVE — a neon city built from code].
+
+A dark road or canal stretches toward a large striped sunset on the horizon. Either side is a canyon of simple, untextured buildings outlined in glowing cyan and teal. The ground can stay dark, with a soft pink or purple wash near the sun. The camera flies forward down the centre path, as if driving at night. Add a title at the top: [NIGHT DRIVE], and a smaller line under it: [a neon city built from code].
+
+This is a city of neon-edged buildings, not a flat synthwave grid floor.
+
+Drive the camera from a timeline so every render is identical, and export it to MP4. Swap the title and city layout in [brackets] to make it your own.
+📋
+Copy Prompt
+58. Paper Pop-Up
+Using Three.js (https://github.com/mrdoob/three.js), make a 6.5-second, 1920×1080 paper pop-up animation.
+
+A closed greeting card or picture book sits on a dark wood-grain table. It opens toward the camera, and a paper diorama unfolds from the spine: [a pale house with a red roof, a row of simple green trees, grey-blue folded mountains, and a rising paper sun]. Everything should look like cut, folded paper — flat colour, visible thickness, soft shadows — not a 3D render of real houses. Once open, hold the scene with a very slow camera settle.
+
+[Swap the diorama for your own pop-up subject: a city skyline, a birthday cake, a sailing boat.]
+
+Drive the open angle from a timeline so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+59. Circuit Board
+Using Three.js or a self-contained HTML canvas, make a 6.5-second, 1920×1080 circuit-board animation.
+
+Top-down view of a dark green PCB with a fine weave texture. A square black chip sits in the centre, labelled [AI-1] on the first line and [NEURAL CORE] on the second. Green traces run from the chip to the edges, with small pads and labels such as [R12, U1, C7]. A revision mark in the corner can read [REV B · 2026]. Pulses of light travel along the traces toward the chip, then the chip face brightens slightly.
+
+[Swap the chip name and the board labels for your own device — a sensor, a radio, a motor driver.]
+
+Drive the pulses from a timeline so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+One prompt, 10 animation styles
+1
+This section is from the One Prompt Reel: one Claude prompt that makes the same spinning ring in 10 different styles.
+2
+Copy the prompt below and paste it into Claude.
+3
+Swap {STYLE} for one of the 10 style lines underneath (60 to 69).
+4
+Claude replies with a single HTML file. Save it and open it in your browser to watch the 4 second loop.
+The one prompt (swap {STYLE})
+Create one self-contained HTML file that plays a 4 second, seamlessly looping animation in a 9:16 frame (a 1080x1920 canvas scaled to fit the window, black outside it). Draw everything in code with the Canvas 2D API. No images, no external files, no libraries.
+
+Subject: a spinning ring (a donut shape) built from thousands of small marks scattered evenly over its surface. It floats a little above the middle of the frame and fills about 80 percent of the width. It tumbles one full turn every 4 seconds around a vertical axis, tilted so you can see through the hole, and the marks drift around the ring as it turns. Light it from the upper left so one side is bright and the other falls into shadow. Hide the marks on the far side so it reads as a solid object, and draw the far marks first and the near marks last.
+
+Glitch: once per loop, at 2.5 seconds, a hard 3 frame glitch. Horizontal slices of the whole picture jump sideways with a flash of colour, then it snaps straight back to clean.
+
+Style: {STYLE}
+
+Commit to the style completely. The marks, the background, the colours, the texture and the feel of the motion should all belong to that style, and the background should be a simple scene that fits it.
+
+The loop must be seamless: the last frame flows into the first. No text on screen. Reply with only the HTML file.
+📋
+Copy Prompt
+60. Fur
+Fur. Every mark is a soft hair growing out of the surface and drooping slightly, cream white, swaying gently. The ring floats over a red knitted wool background with a soft shadow beneath it.
+📋
+Copy Prompt
+61. Synthwave
+Synthwave. The ring glows like an 80s retro sun: yellow at the top fading through orange to hot pink and purple, with horizontal slices cut out of its lower half. Behind it a purple night sky with stars, and below it a neon pink perspective grid rolling toward the viewer.
+📋
+Copy Prompt
+62. Pixel Art
+Pixel art. Render everything on a chunky 15 pixel grid with a tiny palette, like an 8-bit platform game. The ring is a gold coin with four shades and a dark outline. Blue sky, blocky white clouds, a brick floor and a green pipe.
+📋
+Copy Prompt
+63. Thermal
+Thermal camera. Colour every mark by how much light hits it, on a heat scale from deep purple through red and orange to yellow and white, slightly soft and blurry. Dark indigo background with faint warm patches, a crosshair, corner brackets and a heat scale bar.
+📋
+Copy Prompt
+64. Doodle
+Doodle. A hand-drawn cartoon: hot pink ring with a thick wobbly black outline, black spots and white highlights, animated on twos so the lines boil. Bright aqua background scattered with doodled stars, squiggles, crosses, circles and triangles.
+📋
+Copy Prompt
+65. Matrix
+Matrix. Every mark is a glowing green 0 or 1, brightest where the light hits. Black background with columns of green binary digits raining down behind the ring.
+📋
+Copy Prompt
+66. Paper
+Paper cut-out. Black, grey and off-white only. Build the ring from four stacked layers of cut paper, one per shade, each casting a soft drop shadow, with halftone dots on the mid greys. Stop-motion feel at 12 frames per second. Newsprint background with torn paper strips.
+📋
+Copy Prompt
+67. Blueprint
+Blueprint. Draw the ring as a white wireframe on deep blue graph paper, with the far side faint. Add a dashed measuring circle with tick marks, centre lines, a dimension line with arrows, corner brackets and two small turning gears.
+📋
+Copy Prompt
+68. CRT
+CRT. Render at very low resolution and scale it up with hard pixels. Purple in the shadows, orange in the light. Add scanlines, a slight colour ghost, a rolling brightness band, a dark rounded screen bezel, a blinking record dot and a battery icon.
+📋
+Copy Prompt
+69. Minimal Mono
+Minimal mono. Stark black and white minimalism. Tiny white dots on pure black, brighter where the light hits, with fine film grain. Underneath, one thin white waveform line with a mouse cursor riding along it.
+📋
+Copy Prompt
+Even more styles from the latest Reels
+1
+Styles 70 to 86 appear in the newest Reels.
+2
+Paste the prompt into Claude Code. Swap the bits in [brackets] for your own topic.
+3
+Each prompt names the repo it uses. Install or point Claude at it first.
+70. Spell Grid
+Use this repo: https://github.com/patch-gg/pixelfx
+
+Make a 6.5-second, 1920×1080 pixel-art effects showcase: a 3×3 grid of dark tiles, each playing one looping effect from the library: [a torch flame, a purple portal, a green magic swirl, a water tornado, a black-hole vortex, a fire tornado, a tesla coil firing lightning, a water geyser and a white starburst].
+
+Keep a strict pixel grid (no smoothing), a dark slate background and thin gaps between tiles. Each effect should loop cleanly inside its tile. Swap the nine effects in [brackets] for your own. Drive every movement from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+71. Pixel Explosion
+Use this repo: https://github.com/patch-gg/pixelfx
+
+Make a 5-second, 1920×1080 pixel-art explosion over a starry night horizon: [a fireball bursts from the ground, throws out sparks and debris, then rises into a mushroom cloud of grey pixel smoke while small fires keep burning along the ground].
+
+Use its explosion, smoke and fire effects, a strict pixel grid and a limited retro palette. Swap the event in [brackets] for your own. Drive every movement from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+72. Pixel Lightning
+Use this repo: https://github.com/patch-gg/pixelfx
+
+Make a 6.5-second, 1920×1080 pixel-art action scene under a dark storm cloud: [a small white fighter charges a glowing blue orb, then casts a lightning strike at a wooden training dummy, which sparks, glows electric blue and gets hit by a final bolt from the sky].
+
+Use its lightning, spark and charge-up effects, a strict pixel grid and rain in the background. Swap the characters in [brackets] for your own. Drive every movement from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+73. Exploded Watch
+Using the prompts in https://github.com/joeseesun/opus-video-prompts as a style reference, make a 6.5-second, 1920×1080 exploded-view animation of [a gold pocket watch] on a warm dark background.
+
+The assembled watch turns slowly under soft studio light, then separates along one axis: [the glass, the bezel, the white dial and hands, the gold case and the brass movement with its gears] float apart and hold, evenly spaced, so each part is readable. Swap the object in [brackets] for your own. Write it as code and render it to MP4.
+📋
+Copy Prompt
+74. Chain Reaction
+Using the prompts in https://github.com/joeseesun/opus-video-prompts as a style reference, make a 7-second, 1920×1080 chain-reaction animation on a cream background.
+
+Open on a short line of bold text: [make it catch]. Then a small ball rolls down a black ramp onto a blue ramp, hits [a drum], which knocks over a row of [blue, black and yellow] blocks like dominoes, which turns a pair of [yellow and blue gears]. Flat colours, clean shapes and smooth eased motion. Swap the objects in [brackets] for your own. Write it as code and render it to MP4.
+📋
+Copy Prompt
+75. Emotions Grid
+Use this repo: https://github.com/JohnHeibel/ClaudeAnimationBase
+
+Make a 6-second, 1920×1080 grid of 8 tiles, each with the mascot acting out one emotion: [happy, love, idea, cool, sad, scared, furious and sleepy], with a small label under each tile.
+
+Each tile has its own soft background colour and a small prop that fits the emotion: hearts for love, a light bulb for idea, sunglasses for cool, a rain cloud for sad, a moon for sleepy. Every mascot reacts with a quick, bouncy cartoon move. Swap the emotions in [brackets] for your own list. Render it to MP4.
+📋
+Copy Prompt
+76. Falling Leaf
+Use this repo: https://github.com/JohnHeibel/ClaudeAnimationBase
+
+Make a 6.5-second, 1920×1080 cartoon scene: [an autumn meadow with an orange tree, small trees on the hills and a pale sun].
+
+The mascot stands in the meadow as leaves drift down. One leaf lands on its head: it looks up surprised, then breaks into a happy grin while a music note floats up. Soft painted colours and clean outlines. Swap the season and the moment in [brackets] for your own. Render it to MP4.
+📋
+Copy Prompt
+77. Thunderstorm
+Use this repo: https://github.com/JohnHeibel/ClaudeAnimationBase
+
+Make a 6.5-second, 1920×1080 cartoon scene that changes weather: [the mascot stands on a hill in a dark rainstorm, gets a raindrop on its head and looks worried. The clouds thin out, the rain stops, the sun comes out and a rainbow appears, and the mascot beams with a sparkle].
+
+Soft painted colours and clean outlines, with the sky colour carrying the mood from storm to sunshine. Swap the story in [brackets] for your own. Render it to MP4.
+📋
+Copy Prompt
+78. Marble Run
+Using React Three Fiber and react-three-rapier (https://github.com/pmndrs/react-three-rapier), make a 6.5-second, 1920×1080 physics animation on a warm beige backdrop: [a teal funnel on thin brass legs pours hundreds of small coloured marbles into a white dish below].
+
+The marbles fall, bounce, collide and settle under real gravity, piling up in the dish with soft shadows. Nothing is hand-keyed: the physics engine does the motion. Swap the container and the objects in [brackets] for your own. Use a fixed physics timestep and seeded starting positions so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+79. Neon Ring
+Using React Three Fiber and React Postprocessing (https://github.com/pmndrs/react-postprocessing), make a 6-second, 1920×1080 neon scene: [a glowing pink ring portal stands on a dark pedestal, with a twisting cyan and magenta knot of light spinning inside it].
+
+Vertical cyan neon bars and small floating orbs fill the dark background. Add bloom so the neon glows, a little chromatic aberration and film grain. Swap the object inside the ring in [brackets] for your own. Drive every movement from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+80. Neon City
+Using React Three Fiber and React Postprocessing (https://github.com/pmndrs/react-postprocessing), make a 6-second, 1920×1080 night drive: [the camera drives down a wet city street lined with dark towers covered in glowing neon signs, with rain falling and red tail lights ahead].
+
+Add bloom so the signs glow, light streaks along the road edges, reflections on the wet asphalt and a little film grain. Swap the city and the signs in [brackets] for your own. Drive every movement from a timeline with seeded randomness so every render is identical, and export it to MP4.
+📋
+Copy Prompt
+81. Beat Counter
+Use librosa (https://github.com/librosa/librosa) to find the beats in [your track], then make a 6-second, 1920×1080 beat-synced title sequence.
+
+On every beat, the frame cuts to a new bold card: a big number counting up, a bullseye, a striped [ON THE BEAT] banner, a number in a circle of dots. Alternate the background between black, yellow, cream and red-orange, and show a small strip along the bottom with the waveform, the beat markers and the BPM. Every cut must land on a detected beat. Swap the track and the words in [brackets] for your own. Render it to MP4.
+📋
+Copy Prompt
+82. Audio Waveform
+Use librosa (https://github.com/librosa/librosa) to analyse [your track], then make a 6.5-second, 1920×1080 audio visual on a dark purple background: a full-width spectrogram in purple and orange on top, the waveform in coral underneath, and small dots marking every detected beat.
+
+A thin white playhead moves across in time with the audio, and the part of the waveform it has played turns bright while the rest stays grey. Show the tempo in the top left, for example [117.5 bpm]. Render it to MP4 with the track as the audio.
+📋
+Copy Prompt
+83. Kinetic Text
+Use librosa (https://github.com/librosa/librosa) to find the beats in [your track], then make a 6.5-second, 1920×1080 kinetic-text explainer: [How vaccines work] in 4 short steps, with one card per beat.
+
+Each card has a bold two-line headline, one small supporting line and a simple flat icon, and the background changes colour from card to card: navy, cream, yellow, coral. Text and icons snap in on the beat. Swap the topic and the steps in [brackets] for your own. Render it to MP4 with the track as the audio.
+📋
+Copy Prompt
+84. Stat Reveal
+Use librosa (https://github.com/librosa/librosa) to find the beats in [your track], then make a 6.5-second, 1920×1080 stat reveal on black: [a glowing sun fills the right side while the numbers "109 Earths wide" and "1.3 million Earths fit inside" count up on the left], with a small label at the top: [THE SUN].
+
+The numbers count up and each new line lands on a beat. Add a thin measuring line across the sun for the width, then a dotted grid inside it for the volume. Swap the stat and subject in [brackets] for your own. Render it to MP4 with the track as the audio.
+📋
+Copy Prompt
+85. Product Shot
+Use the recipes in Video ShotCraft (https://github.com/Vincentwei1021/video-shotcraft) to make a 6.5-second, 1920×1080 promo for [a white and orange sneaker].
+
+Shot 1: the product slides into a soft spotlight on a dark floor. Shot 2: a quick push-in with camera framing marks in the corners. Shot 3: a comic-style burst of black and white speed lines behind it. Shot 4: it settles in front of a big orange circle. Hard cuts on the beat. Swap the product in [brackets] for your own. Render it to MP4.
+📋
+Copy Prompt
+86. Coffee Shot
+Use the recipes in Video ShotCraft (https://github.com/Vincentwei1021/video-shotcraft) to make a 6.5-second, 1920×1080 promo for [a coffee brand called Hearth].
+
+Shot 1: a top-down latte with heart latte art on a brown surface scattered with coffee beans. Shot 2: a slow push-in on the cup. Shot 3: a warm, softly lit shot of the coffee bag with [the Hearth] label and a steaming mug beside it. Shot 4: the bag sharpens into focus as the light warms up. Swap the brand and product in [brackets] for your own. Render it to MP4.
+📋
+Copy Prompt
+
+© 2026 Applied AI. Built with practical AI workflows.
+
+Privacy
+·
+Mastermind
+
+=== LINKS ===
+https://www.its-applied-ai.com/
+https://github.com/lemomo-ai/lemo-opuscar
+https://github.com/mrdoob/three.js
+https://github.com/ahujasid/blender-mcp
+https://github.com/joeseesun/opus-video-prompts
+https://github.com/JohnHeibel/ClaudeAnimationBase
+https://github.com/pmndrs/react-three-rapier
+https://github.com/pmndrs/react-postprocessing
+https://github.com/yihui-dev/awesome-opus5-5-videos
+https://github.com/patch-gg/pixelfx
+https://github.com/heygen-com/hyperframes
+https://www.its-applied-ai.com/privacy
+https://www.skool.com/applied-ai-mastermind-9612

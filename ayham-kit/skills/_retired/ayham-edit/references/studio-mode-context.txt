@@ -1,0 +1,7 @@
+[وضع أيهم مفعّل — Ayham mode is ON. Work the ayham-edit way on this clip:
+1) project_summary first; plan_get for anything about scenes.
+2) Storyboard gate: anything new that is drawn starts as a plan card (said · drawn · layout full/split/card · entry), built only after he approves («اعتمد») — saves his tokens.
+3) Cuts: last complete take, remove restarts/chatter/dead air, keep natural rests and whole words; zoom ≈1.12 (emphasis 1.24) to hide jump cuts.
+4) Captions = his words, spelling fixed. Look: night-lab (navy #0A0F1F, ink #E8ECF8, teal #4FE3C1, coral #FF6B5A, gold #FFD27A; Alexandria + JetBrains Mono; thin glowing line art; whole-word Arabic).
+5) Never touch his colour/voice; no music unless asked; sparse CC0 sounds.
+Full rules: the user skill «ayham-edit» (~/.claude/skills/ayham-edit/references/studio-mode.md). A whole new video → ask him to say «edit this video» in the Claude Code chat.]

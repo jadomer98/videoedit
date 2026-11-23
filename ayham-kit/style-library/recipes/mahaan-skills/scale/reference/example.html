@@ -1,0 +1,614 @@
+<!-- Example for the scale skill: our own clip, built for a local frame-by-frame renderer (three.js and fonts load from local paths; use the CDN and system fonts instead). -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>scale</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#030409}
+  canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script src="../node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="../node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="../node_modules/topojson-client/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<script type="module">
+// /scale: "How big is the Sun, really?"
+// Shot A (0 → 1.2 s): Earth + Moon, big and readable; the camera pulls back and Jupiter slides in, dwarfing them.
+// Hard cut at 1.2 s. Shot B (1.2 → 6 s): the Sun fills the frame, tiny Earth (true scale) in front of it, boiling surface.
+// Everything is drawn as sphere impostors under an orthographic camera, so on-screen sizes are exactly true to scale:
+// world unit = 1 Earth radius. Moon 0.273, Jupiter 11.21, Sun 109.2.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const W = 1080, H = 1920;
+window.DURATION = 6.0;
+const CUT = 1.2;
+const R_MOON = 0.2727, R_JUP = 11.21, R_SUN = 109.2;
+
+// ---------- helpers ----------
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const easeInOutSine = (x) => -(Math.cos(Math.PI * clamp(x)) - 1) / 2;
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeOutBack = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const D2R = Math.PI / 180;
+
+// ---------- GLSL ----------
+const NOISE = /* glsl */`
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+float fbm(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<5;i++){ s+=a*snoise(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=0.5; } return s; }
+float fbm3(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<3;i++){ s+=a*snoise(p); p=p*2.07+vec3(4.1,1.3,7.7); a*=0.5; } return s; }
+vec3 hash33(vec3 p3){ p3=fract(p3*vec3(.1031,.1030,.0973)); p3+=dot(p3,p3.yxz+33.33); return fract((p3.xxy+p3.yxx)*p3.zyx); }
+// animated cellular noise: x = F1, y = F2, z = random id of the nearest cell
+vec3 worleyId(vec3 p, float t){
+  vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0, id=0.0;
+  for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){
+    vec3 g=vec3(float(x),float(y),float(z)); vec3 h=hash33(i+g+71.0);
+    vec3 o=0.5+0.38*sin(t*(0.55+0.9*h)+6.2831853*h.zxy);
+    vec3 r=g+o-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; d1=d; id=h.x; } else if(d<d2){ d2=d; }
+  }
+  return vec3(sqrt(d1), sqrt(d2), id);
+}
+vec2 worley(vec3 p, float t){ return worleyId(p, t).xy; }
+vec3 lin(vec3 c){ return pow(max(c, vec3(0.0)), vec3(2.2)); }
+`;
+const IMPOSTOR_VS = /* glsl */`uniform float uExt; varying vec2 vP;
+  void main(){ vP = position.xy * uExt; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+// shared front of every sphere fragment shader: r, aa, cover, n (view space), z
+const SPHERE_HEAD = /* glsl */`
+  float r = length(vP);
+  float aa = max(fwidth(r), 1e-5);
+  float cover = 1.0 - smoothstep(1.0 - aa, 1.0 + aa * 0.35, r);
+  float z = sqrt(max(0.0, 1.0 - min(r*r, 1.0)));
+  vec3 n = normalize(vec3(vP / max(r, 1.0), z + 1e-4));
+`;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0x020308, 1);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();          // bloomed: background, stars, Sun, corona
+const front = new THREE.Scene();          // drawn after bloom: planets (crisp, never washed out by the Sun's glow)
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -1000, 1000);
+cam.position.set(0, 0, 100);
+const CAM = { cx: 0, cy: 0, s: 1 };
+function setCam(cx, cy, s) {
+  CAM.cx = cx; CAM.cy = cy; CAM.s = s;
+  cam.left = cx - W / 2 / s; cam.right = cx + W / 2 / s; cam.top = cy + H / 2 / s; cam.bottom = cy - H / 2 / s;
+  cam.updateProjectionMatrix();
+}
+const toScr = (x, y) => [W / 2 + (x - CAM.cx) * CAM.s, H / 2 - (y - CAM.cy) * CAM.s];
+
+const quad = new THREE.PlaneGeometry(2, 2);
+function impostor(fs, uniforms, ext, blending = 'premul') {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uExt: { value: ext }, ...uniforms }, vertexShader: IMPOSTOR_VS, fragmentShader: fs,
+    transparent: true, depthTest: false, depthWrite: false,
+  });
+  if (blending === 'add') m.blending = THREE.AdditiveBlending;
+  else { m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor;
+    m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor; m.premultipliedAlpha = true; }
+  const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false;
+  mesh.userData.ext = ext;
+  return mesh;
+}
+function place(mesh, x, y, R) { mesh.position.set(x, y, 0); mesh.scale.setScalar(R * mesh.userData.ext); }
+
+// orientation: view-space normal → body space. Faces (lat, lon) to the camera, axis tilted on screen by `tilt`.
+const _m4 = new THREE.Matrix4(), _a = new THREE.Matrix4(), _b = new THREE.Matrix4();
+function bodyRot(target, lat, lon, tilt) {
+  _m4.makeRotationY(lon * D2R); _a.makeRotationX(-lat * D2R); _b.makeRotationZ(tilt * D2R);
+  _m4.multiply(_a).multiply(_b); target.setFromMatrix4(_m4);
+}
+
+// ---------- background (screen space) ----------
+const bg = new THREE.Mesh(quad, new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false, uniforms: { uShot: { value: 0 }, uT: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `${NOISE} varying vec2 vUv; uniform float uShot; uniform float uT;
+    void main(){ vec2 p = (vUv - 0.5) * vec2(1.0, 1.7778);
+      float neb = fbm3(vec3(p*1.6 + vec2(3.0, 1.0), 0.0)) * 0.5 + 0.5;
+      vec3 c = vec3(0.0012, 0.0016, 0.0042) + vec3(0.0035, 0.0045, 0.012) * neb * (1.0 - uShot*0.6);
+      c *= 1.0 - 0.35*length(p);
+      gl_FragColor = vec4(c, 1.0); }`,
+}));
+bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
+
+const stars = (() => {
+  const r = mulberry32(31), n = 520, pos = new Float32Array(n * 3), a = new Float32Array(n);
+  for (let i = 0; i < n; i++) { pos.set([r() * W, r() * H, r()], i * 3); a[i] = 0.12 + 0.75 * Math.pow(r(), 4); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('a', new THREE.BufferAttribute(a, 1));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uZoom: { value: 1 }, uOff: { value: new THREE.Vector2() }, uGain: { value: 1 } },
+    vertexShader: `attribute float a; varying float va; uniform float uT; uniform float uZoom; uniform vec2 uOff; uniform float uGain;
+      void main(){ vec2 s = (position.xy - vec2(${W / 2}.0, ${H / 2}.0)) * uZoom + vec2(${W / 2}.0, ${H / 2}.0) + uOff;
+        s = mod(s + 40.0, vec2(${W + 80}.0, ${H + 80}.0)) - 40.0;
+        va = a * uGain * (0.8 + 0.2*sin(uT*3.0 + position.z*40.0));
+        gl_Position = vec4(s.x / ${W / 2}.0 - 1.0, 1.0 - s.y / ${H / 2}.0, 0.0, 1.0); gl_PointSize = 2.0 + a*3.0; }`,
+    fragmentShader: `varying float va; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
+      float k = 1.0 - d*2.0; gl_FragColor = vec4(vec3(0.75,0.8,1.0) * va * k*k, 1.0); }` });
+  const p = new THREE.Points(g, m); p.frustumCulled = false; p.renderOrder = -9; scene.add(p); return p;
+})();
+
+// ---------- Earth ----------
+const earthMapTex = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat);
+const EARTH_FS = /* glsl */`${NOISE}
+uniform sampler2D uMap; uniform mat3 uRot; uniform vec3 uL; uniform float uT; uniform float uGlowW; uniform float uGlowK;
+uniform float uRing; uniform float uDetail; uniform float uBoost;
+varying vec2 vP;
+void main(){
+  ${SPHERE_HEAD}
+  vec3 col = vec3(0.0);
+  if (r < 1.0 + aa) {
+    vec3 q = uRot * n;
+    float lat = asin(clamp(q.y, -1.0, 1.0)); float lon = atan(q.x, q.z);
+    vec2 uv = vec2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.1415927);
+    vec4 m = texture2D(uMap, uv);
+    float latd = abs(lat) * 57.2958;
+    float land = smoothstep(0.42, 0.58, m.r);
+    // ocean: deep navy, lighter teal on the shelves
+    float n1 = snoise(q * 9.0);
+    vec3 ocean = mix(vec3(0.035, 0.09, 0.22), vec3(0.05, 0.16, 0.30), smoothstep(-0.6, 0.8, n1) * 0.5);
+    ocean = mix(ocean, vec3(0.07, 0.30, 0.40), smoothstep(0.05, 0.7, m.g) * 0.55);
+    // land: greens, browns and deserts
+    float ln = fbm3(q * 7.0) ;
+    vec3 green = mix(vec3(0.10, 0.18, 0.07), vec3(0.24, 0.30, 0.14), smoothstep(-0.4, 0.5, ln));
+    vec3 dry = mix(vec3(0.42, 0.37, 0.24), vec3(0.56, 0.46, 0.30), smoothstep(-0.3, 0.6, snoise(q*14.0)));
+    float dn = fbm3(q * 16.0 + 9.0);
+    vec3 desert = mix(vec3(0.74, 0.58, 0.38), vec3(0.86, 0.73, 0.53), smoothstep(-0.45, 0.45, dn));
+    desert = mix(desert, vec3(0.52, 0.36, 0.24), smoothstep(0.35, 0.7, snoise(q * 6.0 + 2.0)) * 0.5);
+    float aridity = clamp(m.b * 1.15 + 0.32 * fbm3(q * 9.0) , 0.0, 1.0);
+    vec3 ground = mix(green, dry, smoothstep(0.12, 0.5, aridity));
+    ground = mix(ground, desert, smoothstep(0.45, 0.9, aridity));
+    ground = mix(ground, vec3(0.42, 0.40, 0.33), smoothstep(52.0, 64.0, latd) * 0.6);   // tundra
+    float ice = smoothstep(64.0, 70.0, latd + 6.0 * snoise(q * 6.0));
+    if (lat < 0.0) ice = max(ice, smoothstep(-58.0, -64.0, lat * 57.2958));
+    ground = mix(ground, vec3(0.93, 0.95, 0.97), ice);
+    vec3 surf = mix(ocean, ground, land);
+    surf = mix(surf, vec3(0.85, 0.9, 0.95), smoothstep(74.0, 80.0, latd + 4.0 * n1) * (1.0 - land) * 0.85);   // sea ice
+    // clouds
+    vec3 cq = vec3(q.x, q.y * 1.7, q.z) * 2.5;
+    vec3 cw = vec3(fbm3(cq * 0.9 + 3.0), fbm3(cq * 0.9 + 7.0), fbm3(cq * 0.9 + 11.0));
+    float c = fbm(cq + cw * 1.1 + vec3(uT * 0.012, 0.0, uT * 0.006));
+    float cb = -0.02 - 0.14 * exp(-pow((latd - 3.0) / 8.0, 2.0)) + 0.16 * exp(-pow((latd - 23.0) / 9.0, 2.0)) - 0.06 * smoothstep(35.0, 55.0, latd);
+    cb += 0.10 * land * smoothstep(0.4, 0.8, aridity) + 0.07 * land;
+    float cloud = smoothstep(0.03 + cb, 0.50 + cb, c);
+    cloud *= 1.0 - 0.55 * uDetail;   // tiny Earth: let the blue win
+    // lighting
+    vec3 L = normalize(uL);
+    float ndl = dot(n, L);
+    float day = smoothstep(-0.10, 0.42, ndl);
+    vec3 base = lin(mix(surf, vec3(0.96, 0.97, 0.98), cloud * 0.92));
+    vec3 shadowed = base * (0.04 + 1.15 * day);
+    // warm band at the terminator
+    shadowed += lin(vec3(0.9, 0.45, 0.22)) * exp(-pow((ndl - 0.02) / 0.06, 2.0)) * 0.05 * cloud;
+    // ocean glint
+    vec3 h = normalize(L + vec3(0.0, 0.0, 1.0));
+    float spec = pow(max(dot(n, h), 0.0), 140.0) * (1.0 - land) * (1.0 - cloud) * day;
+    shadowed += vec3(1.0, 0.9, 0.75) * spec * 0.35;
+    // city lights on the night side
+    float city = land * (1.0 - ice) * smoothstep(0.35, 0.85, snoise(q * 38.0) * 0.6 + snoise(q * 90.0) * 0.4 + 0.25) * (1.0 - cloud);
+    shadowed += vec3(1.0, 0.62, 0.25) * city * 0.16 * (1.0 - smoothstep(-0.2, -0.02, ndl));
+    // atmosphere: blue haze towards the limb, on the lit side
+    float fres = pow(1.0 - z, 2.4);
+    vec3 atm = lin(vec3(0.38, 0.62, 1.0));
+    shadowed = mix(shadowed, atm * (0.1 + 0.9 * day), clamp(fres * 0.75 * smoothstep(-0.1, 0.35, ndl), 0.0, 1.0));
+    col = shadowed * uBoost;
+  }
+  // outer glow (+ optional dark separation ring for the tiny Earth over the Sun)
+  vec2 dir = vP / max(r, 1e-4);
+  float d = max(r - 1.0, 0.0);
+  float side = smoothstep(-0.45, 0.7, dot(dir, normalize(uL.xy + 1e-4)));
+  vec3 glow = lin(vec3(0.35, 0.6, 1.0)) * exp(-d / uGlowW) * side * uGlowK * smoothstep(1.0 - aa * 2.0, 1.0, r);
+  float ringA = uRing * (1.0 - smoothstep(0.15, 0.6, d)) * (1.0 - cover);
+  vec3 outside = glow * (1.0 - ringA);
+  float alpha = cover + ringA * 0.92 * (1.0 - cover);
+  gl_FragColor = vec4(col * cover + outside * (1.0 - cover), alpha);
+}`;
+const earth = impostor(EARTH_FS, { uMap: { value: earthMapTex }, uRot: { value: new THREE.Matrix3() }, uL: { value: new THREE.Vector3(-0.65, 0.3, 0.7) },
+  uT: { value: 0 }, uGlowW: { value: 0.035 }, uGlowK: { value: 0.9 }, uRing: { value: 0 }, uDetail: { value: 0 }, uBoost: { value: 1 } }, 1.6);
+earth.renderOrder = 3; front.add(earth);
+
+// ---------- Moon ----------
+const MOON_FS = /* glsl */`${NOISE}
+uniform mat3 uRot; uniform vec3 uL; varying vec2 vP;
+void main(){
+  ${SPHERE_HEAD}
+  vec3 col = vec3(0.0);
+  if (r < 1.0 + aa) {
+    vec3 q = uRot * n;
+    float maria = smoothstep(0.0, 0.3, fbm3(q * 1.8 + 5.0));
+    float alb = mix(0.62, 0.36, maria) + 0.05 * snoise(q * 14.0);
+    vec2 w = worley(q * 6.0, 0.0);
+    float rim = smoothstep(0.22, 0.30, w.x) * (1.0 - smoothstep(0.30, 0.40, w.x));
+    float flo = 1.0 - smoothstep(0.0, 0.26, w.x);
+    alb += rim * 0.10 - flo * 0.05;
+    float ndl = dot(n, normalize(uL));
+    float day = smoothstep(-0.05, 0.35, ndl);
+    col = lin(vec3(alb) * vec3(1.0, 0.98, 0.95)) * (0.015 + 1.2 * day);
+  }
+  gl_FragColor = vec4(col * cover, cover);
+}`;
+const moon = impostor(MOON_FS, { uRot: { value: new THREE.Matrix3() }, uL: { value: new THREE.Vector3(-0.65, 0.3, 0.7) } }, 1.05);
+moon.renderOrder = 3; front.add(moon);
+
+// ---------- Jupiter ----------
+const JUP_FS = /* glsl */`${NOISE}
+uniform mat3 uRot; uniform vec3 uL; uniform float uT; varying vec2 vP;
+float band(float L, float a, float b, float s){ return smoothstep(a - s, a + s, L) * (1.0 - smoothstep(b - s, b + s, L)); }
+void main(){
+  ${SPHERE_HEAD}
+  vec3 col = vec3(0.0);
+  if (r < 1.0 + aa) {
+    vec3 q = uRot * n;
+    float lat0 = asin(clamp(q.y, -1.0, 1.0)) * 57.2958;
+    float lon = atan(q.x, q.z);
+    // differential flow: jets push alternate bands opposite ways
+    float jet = sin(lat0 * 0.33) * 0.08 * uT;
+    vec3 qq = vec3(sin(lon + jet) * cos(lat0 / 57.2958), q.y, cos(lon + jet) * cos(lat0 / 57.2958));
+    vec3 wp = vec3(qq.x * 2.0, qq.y * 6.5, qq.z * 2.0);
+    vec2 jw = vec2(fbm3(wp + vec3(0.0, 0.0, uT * 0.03)), fbm3(wp + 7.3));
+    float L = lat0 + jw.x * 3.4 + fbm3(vec3(qq.x * 4.5, qq.y * 20.0, qq.z * 4.5) + vec3(jw * 1.6, 0.0)) * 1.5;
+    vec3 zone = vec3(0.93, 0.88, 0.78), belt = vec3(0.62, 0.42, 0.29), rust = vec3(0.74, 0.50, 0.34), tan = vec3(0.80, 0.68, 0.53);
+    vec3 c = zone;
+    c = mix(c, rust, band(L, 7.0, 17.5, 1.6));          // north equatorial belt
+    c = mix(c, belt, band(L, -20.0, -8.0, 1.6));        // south equatorial belt
+    c = mix(c, tan, band(L, 23.0, 30.0, 1.8) * 0.85);
+    c = mix(c, tan, band(L, -33.0, -27.0, 1.8) * 0.8);
+    c = mix(c, belt * 1.05, band(L, 36.0, 40.0, 1.5) * 0.6);
+    c = mix(c, belt * 1.05, band(L, -44.0, -40.0, 1.5) * 0.55);
+    c = mix(c, vec3(0.58, 0.55, 0.52), smoothstep(46.0, 66.0, abs(L)));   // grey-blue poles
+    c *= 0.95 + 0.07 * snoise(vec3(qq.x * 3.0, qq.y * 26.0, qq.z * 3.0) + vec3(jw, 0.0));   // soft streaks
+    // Great Red Spot, lat -22
+    float gl = (lat0 + 22.5) / 5.6;
+    float gx = atan(sin(lon - 0.55), cos(lon - 0.55)) * 57.2958 / 11.0;
+    float gd = length(vec2(gx, gl));
+    float sw = snoise(vec3(gx * 2.0 + cos(gd * 4.0 - uT * 0.6), gl * 2.0 + sin(gd * 4.0 - uT * 0.6), 2.0));
+    float spot = 1.0 - smoothstep(0.75, 1.05, gd + 0.08 * sw);
+    c = mix(c, mix(vec3(0.78, 0.40, 0.26), vec3(0.88, 0.58, 0.42), smoothstep(0.0, 0.8, gd)), spot);
+    c = mix(c, vec3(0.95, 0.90, 0.82), (smoothstep(0.95, 1.12, gd) - smoothstep(1.12, 1.4, gd)) * 0.5);
+    float ndl = dot(n, normalize(uL));
+    float day = smoothstep(-0.08, 0.5, ndl);
+    float limb = 0.72 + 0.28 * pow(z, 0.5);
+    col = lin(c) * (0.012 + 1.15 * day) * limb;
+    col += lin(vec3(0.8, 0.75, 0.7)) * pow(1.0 - z, 4.0) * 0.12 * day;
+  }
+  vec2 dir = vP / max(r, 1e-4); float d = max(r - 1.0, 0.0);
+  float side = smoothstep(-0.3, 0.8, dot(dir, normalize(uL.xy + 1e-4)));
+  vec3 glow = lin(vec3(0.9, 0.8, 0.65)) * exp(-d / 0.008) * 0.18 * side * smoothstep(1.0 - aa * 2.0, 1.0, r);
+  gl_FragColor = vec4(col * cover + glow * (1.0 - cover), cover);
+}`;
+const jupiter = impostor(JUP_FS, { uRot: { value: new THREE.Matrix3() }, uL: { value: new THREE.Vector3(-0.65, 0.3, 0.7) }, uT: { value: 0 } }, 1.08);
+jupiter.renderOrder = 2; front.add(jupiter);
+
+// ---------- Sun ----------
+const SUN_FS = /* glsl */`${NOISE}
+uniform mat3 uRot; uniform float uT; uniform float uFreq; uniform float uGain; varying vec2 vP;
+void main(){
+  ${SPHERE_HEAD}
+  if (cover <= 0.0) discard;
+  vec3 q = uRot * n;
+  float mu = z;
+  vec3 p = q * uFreq;
+  vec3 wq = q * uFreq * 0.24;
+  vec3 warp = vec3(snoise(wq + vec3(0.0, 0.0, uT * 0.22)), snoise(wq + vec3(13.1, 0.0, -uT * 0.2)), snoise(wq + vec3(27.0, uT * 0.18, 0.0))) * 0.62;
+  vec3 w = worleyId(p + warp, uT * 1.7);
+  // granules: bright, slightly domed cells with narrow darker lanes; every cell its own brightness (some boil up, some sink)
+  float lane = smoothstep(0.01, 0.22, w.y - w.x);
+  float cell = 0.80 + 0.20 * exp(-w.x * w.x * 2.2);
+  float own = 0.84 + 0.22 * sin(6.2831853 * w.z + uT * (1.2 + 1.6 * w.z));
+  vec2 w2 = worley(p * 0.31 + 5.3 + warp * 0.5, uT * 0.7);
+  float meso = 0.88 + 0.12 * smoothstep(0.0, 0.45, w2.y - w2.x);
+  float sup = fbm3(q * 9.0 + vec3(uT * 0.04));
+  float I = mix(0.42, 1.0, lane) * cell * own * meso * (0.90 + 0.16 * sup);
+  float om = 1.0 - mu;
+  float ld = clamp(1.0 - 0.62 * om - 0.30 * om * om, 0.0, 1.0);
+  float fac = smoothstep(0.15, 0.55, fbm3(q * 22.0 + 3.0)) * pow(om, 2.0) * 0.18;
+  I = I + fac;
+  // colour ramp (linear): deep red-orange lanes → orange → hot yellow-white cell tops
+  vec3 cLane = vec3(0.50, 0.085, 0.006), cMid = vec3(1.0, 0.36, 0.035), cHot = vec3(1.0, 0.70, 0.26) * 1.3;
+  float J = I * mix(0.80, 1.18, smoothstep(0.35, 0.98, mu));          // hotter towards the disc centre
+  vec3 col = J < 0.72 ? mix(cLane, cMid, smoothstep(0.40, 0.72, J)) : mix(cMid, cHot, smoothstep(0.72, 1.12, J));
+  col *= ld * uGain * mix(1.0, 1.25, smoothstep(0.6, 1.0, mu));
+  col *= mix(vec3(1.0, 0.55, 0.30), vec3(1.0), pow(mu, 0.35));   // limb: redder
+  gl_FragColor = vec4(col * cover, cover);
+}`;
+const sun = impostor(SUN_FS, { uRot: { value: new THREE.Matrix3() }, uT: { value: 0 }, uFreq: { value: 85 }, uGain: { value: 1 } }, 1.01);
+sun.renderOrder = 1; scene.add(sun);
+
+// corona + chromosphere fringe + prominences (additive, behind the disc)
+const NPROM = 3;
+const CORONA_FS = /* glsl */`${NOISE}
+uniform float uT; uniform vec4 uProm[${NPROM}]; uniform vec4 uProm2[${NPROM}]; varying vec2 vP;
+void main(){
+  float r = length(vP);
+  if (r < 0.985) discard;
+  float a = atan(vP.y, vP.x);
+  vec2 cs = vec2(cos(a), sin(a));
+  float d = max(r - 1.0, 0.0);
+  float streak = 0.55 + 0.6 * fbm3(vec3(cs * 3.2, d * 1.6 - uT * 0.05));
+  float fine = 0.85 + 0.2 * snoise(vec3(cs * 22.0, d * 4.0 - uT * 0.12));
+  vec3 col = vec3(1.0, 0.36, 0.07) * exp(-d * 22.0) * 1.0;
+  col += vec3(1.0, 0.45, 0.14) * exp(-d * 7.5) * 0.17 * streak * fine;
+  col += vec3(1.0, 0.55, 0.25) * exp(-d * 2.2) * 0.02 * streak;
+  // chromosphere: thin spiky red fringe right at the limb
+  float sp = snoise(vec3(cs * 260.0, uT * 0.9)) * 0.5 + 0.5;
+  float sp2 = snoise(vec3(cs * 90.0, uT * 0.5 + 5.0)) * 0.5 + 0.5;
+  float fh = 0.004 + 0.009 * sp * sp2;
+  col += vec3(1.0, 0.22, 0.06) * (1.0 - smoothstep(fh * 0.4, fh, d)) * 1.3 * step(1.0, r + 0.002);
+  // prominences: arches of plasma rooted on the limb. uProm = (centre angle, half width, height, intensity),
+  // uProm2 = (thickness, flow phase, twist, seed)
+  for (int k = 0; k < ${NPROM}; k++) {
+    vec4 P = uProm[k]; vec4 Q = uProm2[k];
+    if (P.w <= 0.0) continue;
+    float best = 1e9, bu = 0.0;
+    for (int i = 0; i <= 40; i++) {
+      float u = float(i) / 40.0;
+      float ang = P.x + P.y * (2.0 * u - 1.0);
+      float rad = 1.0 + P.z * pow(sin(3.1415927 * u), 0.85) * (1.0 + 0.12 * sin(u * 9.0 + Q.w));
+      vec2 pt = rad * vec2(cos(ang), sin(ang));
+      float dd = length(vP - pt);
+      if (dd < best) { best = dd; bu = u; }
+    }
+    float th = Q.x * (0.7 + 0.6 * snoise(vec3(bu * 6.0, Q.w, uT * 0.6)));
+    float core = exp(-pow(best / th, 2.0));
+    float halo = exp(-best / (th * 3.0)) * 0.35;
+    float flow = 0.55 + 0.45 * sin(bu * 34.0 - uT * 5.0 + Q.w) * (0.6 + 0.4 * snoise(vec3(bu * 12.0 - uT * 1.3, Q.w, 0.0)));
+    float strands = 0.6 + 0.4 * sin(best / th * Q.z + bu * 20.0);
+    col += vec3(1.0, 0.30, 0.08) * (core * flow * strands * 1.8 + halo) * P.w;
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`;
+const corona = impostor(CORONA_FS, { uT: { value: 0 },
+  uProm: { value: Array.from({ length: NPROM }, () => new THREE.Vector4()) },
+  uProm2: { value: Array.from({ length: NPROM }, () => new THREE.Vector4()) } }, 2.4, 'add');
+corona.renderOrder = 0; scene.add(corona);
+
+// ---------- Earth texture from world-atlas ----------
+async function buildEarthMap() {
+  const topo = await (await fetch('../node_modules/world-atlas/land-50m.json')).json();
+  const land = topojson.feature(topo, topo.objects.land);
+  const MW = 4096, MH = 2048;
+  const mk = () => { const c = document.createElement('canvas'); c.width = MW; c.height = MH; return c; };
+  const proj = d3.geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MW / 2, MH / 2]).precision(0.1);
+  const cL = mk(), gL = cL.getContext('2d', { willReadFrequently: true });
+  gL.fillStyle = '#000'; gL.fillRect(0, 0, MW, MH);
+  gL.fillStyle = '#fff'; gL.beginPath(); d3.geoPath(proj, gL)(land); gL.fill();
+  const cB = mk(), gB = cB.getContext('2d', { willReadFrequently: true });
+  gB.fillStyle = '#000'; gB.fillRect(0, 0, MW, MH); gB.filter = 'blur(14px)'; gB.drawImage(cL, 0, 0); gB.filter = 'none';
+  const cD = mk(), gD = cD.getContext('2d', { willReadFrequently: true });
+  gD.fillStyle = '#000'; gD.fillRect(0, 0, MW, MH);
+  gD.filter = 'blur(22px)';
+  const px = (lon, lat) => [(lon + 180) / 360 * MW, (90 - lat) / 180 * MH];
+  // arid regions: [lonMin, latMin, lonMax, latMax, strength]
+  const DESERTS = [[-16, 15, 33, 31, 1], [-12, 17, 15, 26, 1], [33, 13, 57, 31, 1], [50, 24, 70, 36, 0.8], [53, 37, 70, 46, 0.65],
+    [75, 36, 112, 46, 0.8], [12, -28, 26, -18, 0.85], [118, -31, 142, -19, 0.95], [114, -30, 124, -22, 0.7], [-118, 26, -103, 37, 0.75],
+    [-72, -26, -67, -17, 0.8], [-71, -48, -65, -38, 0.6], [38, 3, 50, 12, 0.6], [-5, 28, 10, 34, 0.5], [68, 24, 76, 30, 0.6]];
+  for (const [a, b, c, d, s] of DESERTS) {
+    const [x0, y0] = px(a, d), [x1, y1] = px(c, b);
+    gD.fillStyle = `rgba(255,255,255,${s})`;
+    gD.beginPath(); gD.ellipse((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0, 0, Math.PI * 2); gD.fill();
+  }
+  gD.filter = 'none';
+  const dl = gL.getImageData(0, 0, MW, MH).data, db = gB.getImageData(0, 0, MW, MH).data, dd = gD.getImageData(0, 0, MW, MH).data;
+  const out = new Uint8Array(MW * MH * 4);
+  for (let i = 0; i < MW * MH; i++) { out[i * 4] = dl[i * 4]; out[i * 4 + 1] = db[i * 4]; out[i * 4 + 2] = dd[i * 4]; out[i * 4 + 3] = 255; }
+  const tex = new THREE.DataTexture(out, MW, MH, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
+  tex.anisotropy = 4; tex.needsUpdate = true;
+  earth.material.uniforms.uMap.value = tex;
+}
+
+// ---------- HUD ----------
+const hud = document.createElement('canvas'); hud.width = W; hud.height = H;
+const hx = hud.getContext('2d', { willReadFrequently: true });
+const hudTex = new THREE.DataTexture(new Uint8Array(W * H * 4), W, H, THREE.RGBAFormat);
+hudTex.minFilter = hudTex.magFilter = THREE.NearestFilter; hudTex.generateMipmaps = false;
+
+// ---------- post ----------
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.setPixelRatio(1); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.6, 0.9);
+composer.addPass(bloom);
+const frontPass = new RenderPass(front, cam); frontPass.clear = false;
+composer.addPass(frontPass);
+composer.addPass(new OutputPass());
+const hudPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, tHud: { value: hudTex } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform sampler2D tHud; varying vec2 vUv;
+    void main(){ vec4 b = texture2D(tDiffuse, vUv); vec4 h = texture2D(tHud, vec2(vUv.x, 1.0 - vUv.y));
+      gl_FragColor = vec4(clamp(b.rgb, 0.0, 1.0) * (1.0 - h.a) + h.rgb, 1.0); }`,
+});
+hudPass.uniforms.tHud.value = hudTex;    // ShaderPass clones uniforms; point it back at the live texture
+composer.addPass(hudPass);
+
+// ---------- HUD drawing ----------
+// label: a leader line from anchor (ax, ay) along (dx, dy), text at its end (kept inside the frame).
+function label(ax, ay, dx, dy, len, text, sub, a, size = 42) {
+  if (a <= 0.003) return;
+  const l = Math.hypot(dx, dy); dx /= l; dy /= l;
+  const x1 = ax + dx * len, y1 = ay + dy * len;
+  hx.save(); hx.globalAlpha = a;
+  hx.shadowColor = 'rgba(0,0,0,0.85)'; hx.shadowBlur = 10;
+  hx.strokeStyle = 'rgba(255,255,255,0.92)'; hx.lineWidth = 2.5; hx.lineCap = 'round';
+  hx.beginPath(); hx.moveTo(ax, ay); hx.lineTo(x1, y1); hx.stroke();
+  hx.fillStyle = '#fff'; hx.beginPath(); hx.arc(ax, ay, 3.5, 0, Math.PI * 2); hx.fill();
+  hx.font = `700 ${size}px Inter`;
+  const tw = Math.max(hx.measureText(text).width, sub ? (hx.font = `500 ${Math.round(size * 0.62)}px Inter`, hx.measureText(sub).width) : 0);
+  const centre = Math.abs(dx) <= 0.25, right = !centre && dx < 0;
+  let tx = centre ? x1 - tw / 2 : right ? x1 - 12 - tw : x1 + 12;
+  tx = clamp(tx, 44, W - 44 - tw);
+  const ty = centre ? (dy < 0 ? y1 - 14 - (sub ? size * 0.85 : 0) : y1 + size * 0.95) : y1 + size * 0.34;
+  hx.textAlign = 'left';
+  hx.font = `700 ${size}px Inter`; hx.fillStyle = '#ffffff'; hx.fillText(text, tx, ty);
+  if (sub) { hx.font = `500 ${Math.round(size * 0.62)}px Inter`; hx.fillStyle = 'rgba(225,228,235,0.88)'; hx.fillText(sub, tx, ty + size * 0.92); }
+  hx.restore();
+}
+function tag(t) {
+  const X0 = 74, Y0 = 170;
+  hx.save(); hx.shadowColor = 'rgba(0,0,0,0.9)'; hx.shadowBlur = 12;
+  hx.fillStyle = '#ff7a2e'; hx.globalAlpha = 0.6 + 0.4 * Math.abs(Math.sin(t * 3.2));
+  hx.beginPath(); hx.arc(X0 + 7, Y0 - 12, 7.5, 0, Math.PI * 2); hx.fill(); hx.globalAlpha = 1;
+  hx.font = "700 32px 'JetBrains Mono'"; hx.fillStyle = '#ece8e2'; hx.letterSpacing = '3px'; hx.textAlign = 'left';
+  hx.fillText('TRUE SCALE', X0 + 30, Y0);
+  hx.font = "500 25px 'JetBrains Mono'"; hx.letterSpacing = '2px'; hx.fillStyle = '#8f97a8';
+  hx.fillText('DIAMETERS TO SCALE', X0 + 30, Y0 + 44);
+  hx.restore(); hx.letterSpacing = '0px';
+}
+
+// ---------- shot A: Earth + Moon → Jupiter ----------
+const MOON_POS = [1.9, 1.6];
+const JUP_POS = [9.25, -16.0];
+const A0 = { x: 470, y: 800, s: 255 }, A1 = { x: 250, y: 600, s: 40 };
+function shotA(t) {
+  const k = easeInOutSine((t - 0.1) / 1.1);
+  const s = Math.exp(lerp(Math.log(A0.s), Math.log(A1.s), k));
+  const ex = lerp(A0.x, A1.x, k), ey = lerp(A0.y, A1.y, k);
+  setCam((W / 2 - ex) / s, (ey - H / 2) / s, s);
+  const L = new THREE.Vector3(-0.62, 0.34, 0.71).normalize();
+  place(earth, 0, 0, 1); place(moon, MOON_POS[0], MOON_POS[1], R_MOON); place(jupiter, JUP_POS[0], JUP_POS[1], R_JUP);
+  earth.visible = moon.visible = jupiter.visible = true; sun.visible = corona.visible = false;
+  const eu = earth.material.uniforms;
+  bodyRot(eu.uRot.value, 18, 14 - 5 * t, -16); eu.uL.value.copy(L); eu.uT.value = t;
+  eu.uGlowW.value = 0.035; eu.uGlowK.value = 0.9; eu.uRing.value = 0; eu.uDetail.value = 0; eu.uBoost.value = 1;
+  bodyRot(moon.material.uniforms.uRot.value, 4, 10 - 2 * t, -6); moon.material.uniforms.uL.value.copy(L);
+  const ju = jupiter.material.uniforms; bodyRot(ju.uRot.value, 2, 28 - 9 * t, -3); ju.uL.value.copy(L); ju.uT.value = t;
+  bg.material.uniforms.uShot.value = 0;
+  const su = stars.material.uniforms; su.uZoom.value = lerp(1.0, 0.82, k); su.uOff.value.set(-30 * k, 18 * k); su.uGain.value = 1;
+  bloom.strength = 0.25; bloom.threshold = 1.05; bloom.radius = 0.4;
+
+  // HUD
+  const [exs, eys] = toScr(0, 0), [mxs, mys] = toScr(...MOON_POS), [jxs, jys] = toScr(...JUP_POS);
+  const re = s, rm = R_MOON * s, rj = R_JUP * s;
+  const la = sstep(0.12, 0.3, t);
+  const ed = [-0.72, -0.69];
+  label(exs + ed[0] * (re + 8), eys + ed[1] * (re + 8), -1, -0.95, lerp(70, 44, k), 'Earth', null, la, lerp(50, 46, k));
+  label(mxs, mys - rm - 8, 0, -1, lerp(46, 30, k), 'Moon', null, la, lerp(40, 38, k));
+  // Jupiter: anchor on its upper-left limb (the part that comes into frame first), label up and to the right
+  const jd = [-0.42, -0.91];
+  const jax = jxs + jd[0] * (rj + 8), jay = jys + jd[1] * (rj + 8);
+  const ja = sstep(0.66, 0.82, t) * sstep(1000, 880, jax) * sstep(1700, 1500, jay);   // only once its anchor is well inside the frame
+  label(jax, jay, 0.75, -1, 56, 'Jupiter', '11× wider than Earth', ja, 48);
+  tag(t);
+}
+
+// ---------- shot B: the Sun, tiny Earth ----------
+const B_EARTH = [5.5, 95.5], B_JUP = [-31.0, 131.0];
+function shotB(t) {
+  const u = t - CUT;
+  const s = 10.2 / (1 + 0.07 * u);
+  const sx = 560 - 6 * u, sy = 800 + R_SUN * s;          // Sun centre on screen: keeps its top limb near y = 800
+  setCam((W / 2 - sx) / s, (sy - H / 2) / s, s);
+  place(sun, 0, 0, R_SUN); place(corona, 0, 0, R_SUN);
+  place(earth, B_EARTH[0], B_EARTH[1], 1); place(jupiter, B_JUP[0], B_JUP[1], R_JUP);
+  earth.visible = jupiter.visible = sun.visible = corona.visible = true; moon.visible = false;
+  const L = new THREE.Vector3(0.1, -0.30, 0.95).normalize();
+  const eu = earth.material.uniforms;
+  bodyRot(eu.uRot.value, 20, 10 - 6 * t, -16); eu.uL.value.copy(L); eu.uT.value = t;
+  eu.uGlowW.value = 0.25; eu.uGlowK.value = 0.0; eu.uRing.value = 1; eu.uDetail.value = 1; eu.uBoost.value = 1.9;
+  const ju = jupiter.material.uniforms; bodyRot(ju.uRot.value, 2, 28 - 9 * t, -3); ju.uL.value.copy(L); ju.uT.value = t;
+  const sn = sun.material.uniforms; bodyRot(sn.uRot.value, 5, 20 + 0.6 * t, -7); sn.uT.value = t;
+  sn.uFreq.value = 85; sn.uGain.value = 1;
+  corona.material.uniforms.uT.value = t;
+  // prominences (angles in radians from +x, CCW): a quiet hedgerow arch on the left, a flare loop that rises on the right
+  const P = corona.material.uniforms.uProm.value, Q = corona.material.uniforms.uProm2.value;
+  P[0].set(106 * D2R, 2.8 * D2R, 0.04 + 0.003 * Math.sin(t * 1.3), 1.0); Q[0].set(0.0035, 0, 9, 1.7);
+  const fk = easeOutCubic((t - 1.6) / 2.2);
+  P[1].set(70 * D2R, lerp(1.2, 2.6, fk) * D2R, lerp(0.006, 0.10, fk), 1.2 * sstep(1.45, 1.75, t) * (1 - 0.35 * sstep(4.5, 6, t)));
+  Q[1].set(0.0075, 0, 7, 4.1);
+  P[2].set(84 * D2R, 0.9 * D2R, 0.016 + 0.003 * Math.sin(t * 2.1 + 1), 0.7); Q[2].set(0.0025, 0, 11, 8.3);
+  bg.material.uniforms.uShot.value = 1;
+  const su = stars.material.uniforms; su.uZoom.value = 1 - 0.02 * u; su.uOff.value.set(-8 * u, 4 * u); su.uGain.value = 0.55;
+  bloom.strength = 0.5; bloom.threshold = 0.85; bloom.radius = 0.4;
+
+  // HUD
+  const [exs, eys] = toScr(...B_EARTH), [jxs, jys] = toScr(...B_JUP);
+  const rj = R_JUP * s;
+  // marker ring on Earth: snaps in from wide, then breathes
+  const ringR = lerp(120, 30, easeOutCubic(u / 0.28)) + 2.5 * Math.sin(t * 5);
+  hx.save();
+  hx.shadowColor = 'rgba(0,0,0,0.8)'; hx.shadowBlur = 10;
+  hx.strokeStyle = 'rgba(255,255,255,0.95)'; hx.lineWidth = 3.5;
+  hx.beginPath(); hx.arc(exs, eys, ringR, 0, Math.PI * 2); hx.stroke();
+  hx.restore();
+  label(exs + 0.39 * ringR, eys - 0.92 * ringR, 0.42, -1, 118, 'Earth', 'to scale', 1, 52);
+  label(jxs + 0.94 * (rj + 8), jys - 0.33 * (rj + 8), 1, -0.35, 40, 'Jupiter', null, 1, 42);
+  // big caption
+  const pop = easeOutBack(u / 0.22);
+  hx.save();
+  hx.translate(540, 352); hx.scale(lerp(0.9, 1, pop), lerp(0.9, 1, pop)); hx.globalAlpha = clamp(u / 0.06);
+  hx.textAlign = 'center'; hx.shadowColor = 'rgba(0,0,0,0.75)'; hx.shadowBlur = 18;
+  hx.font = "800 132px Poppins"; hx.fillStyle = '#ffffff';
+  hx.fillText('109 Earths', 0, 0);
+  hx.font = "600 50px Inter"; hx.fillStyle = 'rgba(240,236,230,0.92)';
+  hx.fillText('fit across the Sun', 0, 78);
+  hx.restore();
+  tag(t);
+}
+
+window.seek = (t) => {
+  hx.clearRect(0, 0, W, H);
+  // soft top + bottom vignette for text legibility
+  { const g = hx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(2,3,8,0.55)'); g.addColorStop(1, 'rgba(2,3,8,0)'); hx.fillStyle = g; hx.fillRect(0, 0, W, 420); }
+  stars.material.uniforms.uT.value = t;
+  if (t < CUT) shotA(t); else shotB(t);
+  const img = hx.getImageData(0, 0, W, H).data, dst = hudTex.image.data;
+  for (let i = 0; i < img.length; i += 4) {          // premultiply
+    const a = img[i + 3];
+    if (a === 0) { dst[i] = dst[i + 1] = dst[i + 2] = dst[i + 3] = 0; continue; }
+    const k = a / 255; dst[i] = img[i] * k; dst[i + 1] = img[i + 1] * k; dst[i + 2] = img[i + 2] * k; dst[i + 3] = a;
+  }
+  hudTex.needsUpdate = true;
+  composer.render();
+};
+
+(async () => {
+  await document.fonts.ready;
+  await Promise.all(["700 32px 'JetBrains Mono'", "500 25px 'JetBrains Mono'", '700 48px Inter', '500 30px Inter', '600 50px Inter', '800 132px Poppins']
+    .map((f) => document.fonts.load(f)));
+  try { await buildEarthMap(); window.seek(0); }
+  catch (e) { console.log('INIT ERROR', e.message, e.stack); }
+  window.__ready = true;
+})();
+</script>
+</body></html>
