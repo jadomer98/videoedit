@@ -16,9 +16,9 @@ This folder holds everything except raw footage and renders:
    - copies the kit to ~/Desktop/Ayham Video Kit;
    - restores the cat project code;
    - restores Editnow Pro from the bundle;
-   - places CLAUDE.md.
-3. Copy `style-library/repos/lemo-opuscar` to `~/lemo-opuscar` (the render engine).
-4. Open Claude Code in `~/Desktop/mattpaige68` and start a new chat.
+   - places CLAUDE.md;
+   - installs the render engine (~/lemo-opuscar, which turns the animation code into video).
+3. Open Claude Code in `~/Desktop/mattpaige68` and start a new chat.
 
 Not included, so copy them yourself (external drive): raw videos and renders (Documents/video-edit/projects/*/raw, out/), API keys (~/.config/broll-keys/pixabay.txt) and browser logins.
 

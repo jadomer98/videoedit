@@ -30,7 +30,9 @@ echo "= memory folder: $MEM"
 # cat B-roll project code
 LF="$HOME/Documents/video-edit/projects/cat/lemo-full"
 if [ ! -d "$LF" ]; then mkdir -p "$(dirname "$LF")"; cp -r "$HERE/projects/cat-lemo-full" "$LF"; echo "✓ lemo-full project restored to $LF (renders are rebuilt with tools/render_part.sh)"; fi
-[ -d "$HOME/lemo-opuscar" ] || echo "! the Lemo render engine is not at ~/lemo-opuscar: copy $HERE/style-library/repos/lemo-opuscar there (render_part.sh and still.mjs use it)."
+# the Lemo render engine (turns the animation code into video frames with a hidden Chrome)
+if [ ! -d "$HOME/lemo-opuscar" ]; then cp -r "$HERE/style-library/repos/lemo-opuscar" "$HOME/lemo-opuscar"; echo "✓ render engine copied to ~/lemo-opuscar"; fi
+if [ ! -d "$HOME/lemo-opuscar/node_modules" ]; then (cd "$HOME/lemo-opuscar" && npm install --silent >/dev/null 2>&1 && echo "✓ render engine packages installed") || echo "! run 'npm install' in ~/lemo-opuscar (needs Node.js)"; fi
 # Editnow Pro (git repo, branch editnow-1.0.31; backup bundle in editnow/)
 APP="${STUDIO_DATA:-$HOME/Documents/video-edit/studio}/app"
 if [ -d "$APP/.git" ]; then echo "= Editnow Pro: $(git -C "$APP" rev-parse --abbrev-ref HEAD) @ $(git -C "$APP" log -1 --format=%h)"

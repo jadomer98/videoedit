@@ -24,7 +24,7 @@ metadata:
   - Plus one style burst per part, and names/years beside him on face windows ([[feedback-names-years]]).
   - Pick styles per scene from `style-library/CHOOSE-PER-SCENE.md`.
   - The old single-style picks below are now just the part's lead style:
-- p4 Pinto 549.16–848.04: **DONE + PLACED 2026-11-23. He called it «really great», so it is THE QUALITY BAR.** Styles used: visual-investigation, blueprint, thermal-camera, engraving, and a tudor 7-renderer style burst on one Pinto shape.
+- p4 Pinto 549.16–848.04: **DONE + PLACED 2026-11-23. He called it «really great»: it is the MINIMUM, not a template (see [[feedback-surprise-me]]).** Styles used: visual-investigation, blueprint, thermal-camera, engraving, and a tudor 7-renderer style burst on one Pinto shape.
   - Placed: blocks p4_b0..b7, live files live_D1..D10, draws D1–D10, the cards فورد / جنون البنتو / 1978, and 41 zoom keys.
   - Plan: `lemo-full/p4/PLAN-p4.md`; stills: `stills/p4_sheet1..6.jpg`.
   - Mix: 63 % B-roll; inside it 51 % live, 47 % animated.

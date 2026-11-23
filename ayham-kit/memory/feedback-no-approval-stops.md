@@ -14,7 +14,7 @@ On 2026-11-23 he said he wants each part done fully, end to end, put on the time
 
 **How to apply:**
 - Plan the part, pick the styles, check the stills yourself, render and place everything, then give a short report. Stop only for a real blocker.
-- Quality must stay at the p4 level: 3–4 styles new to the video per part, each built properly from its recipe, with bespoke drawings. Never reuse the generic `st_gen.js` templates.
+- Quality must be at least the p4 level (aim higher, see [[feedback-surprise-me]]): 3–4 styles new to the video per part, each built properly from its recipe, with bespoke drawings. Never reuse the generic `st_gen.js` templates.
 - He did NOT ask to save tokens at the cost of quality. The old "token budget" note was a misunderstanding and has been deleted.
 
 Related: [[lemo-full-cat]], [[feedback-style-variety]].

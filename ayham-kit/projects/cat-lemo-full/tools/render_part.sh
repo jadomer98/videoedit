@@ -1,7 +1,7 @@
 #!/bin/sh
 # usage: sh tools/render_part.sh <part>   -> out/<part>/<part>_b<i>.mp4 (B-roll only, 1920x1080, 25 fps, silent) + out/<part>/blocks.json
 set -e
-LIB=/c/Users/Ayham/lemo-opuscar
+LIB="${LEMO_LIB:-$HOME/lemo-opuscar}"   # the Lemo render engine (installed by ayham-kit/install.sh)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 PART=$1; OUT="$HERE/out/$PART"; mkdir -p "$OUT"
 cd "$LIB"
