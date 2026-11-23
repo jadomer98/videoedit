@@ -5,7 +5,7 @@ feedback-gavana-favourites, live-broll-method, feedback-names-years, feedback-br
 Desktop/Ayham Video Kit/style-library/CHOOSE-PER-SCENE.md and open only the style recipes you pick.
 
 How p5 should be built:
-- Part 4 is the minimum, not the template. Surprise me: better ideas, bolder visuals, something new.
+- You have creative freedom: make your own choices and surprise me. Part 4 is just one example I liked, not a template to copy.
 - About 50% doc-kit made LIVE in Editnow (real stock clips + callouts drawn with draw, no pre-render; use /headline
   and /paper-desk here), about 40% serious animated styles for what a camera can't show: 3–4 different ones,
   picked from ALL the libraries in CHOOSE-PER-SCENE.md, none used in an earlier part. Plus one style burst.

@@ -14,7 +14,7 @@
 - [Style variety](feedback-style-variety.md) — APPROVED: 50% live doc-kit + 3–4 rotating serious styles per part + style burst; pick from style-library/CHOOSE-PER-SCENE.md
 - [Live B-roll method](live-broll-method.md) — tested route A: stock clip + doc-kit callouts drawn LIVE in Editnow, no pre-render; snippets + gotchas
 - [Names & years beside him](feedback-names-years.md) — name card next to his head, big year behind him, camera stays on him
-- [No approval stops](feedback-no-approval-stops.md) — cat parts: plan, build, place on the timeline without waiting for him; p4 is the minimum, aim higher (see feedback-surprise-me)
+- [No approval stops](feedback-no-approval-stops.md) — cat parts: plan, build, place on the timeline without waiting for him; creative freedom (see feedback-surprise-me)
 - [Gavana favourites](feedback-gavana-favourites.md) — use /headline + /paper-desk often inside the doc-kit share; backdrop-word behind him; gavana pack = row GV
 - [GitHub kit](reference-github-kit.md) — private repo jadomer98/videoedit (development) /ayham-kit = everything for a new PC; sync-from-pc.sh + push after sessions
-- [Surprise me](feedback-surprise-me.md) — p4 = minimum, never the template; creative freedom, aim higher, surprise him; hard rules still fixed
+- [Creative freedom](feedback-surprise-me.md) — p4 is one example, not a bar or template; Claude has creative freedom to surprise him; hard rules still fixed
