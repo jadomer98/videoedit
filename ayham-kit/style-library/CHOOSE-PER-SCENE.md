@@ -1,5 +1,13 @@
 # Choose per scene: the one menu for every B-roll moment
 
+> **Fastest way to choose (saves tokens):** run `python -I -X utf8 find-style.py "<what the scene needs>" --video <video name>`.
+> It searches ALL 1,148 designs from every source (Lemo, Notion, 3D Animator, Animation Studio, paper-collage, 86-styles, gavana, mahaan, tudor, skaleout, 703 community prompts, 54 cases).
+> It returns the best matches first, one line per look (duplicates collapsed to their best source), with the file to open.
+> - **Ranking:** S (built and approved in his videos, or his favourite) > A (full recipe + working engine) > B (complete curated build) > C (prompt-only or needs a rebuild) > D (community, uneven). Documentary fit counts too.
+> - **Pick the highest-ranked design that fits the scene.** Open only that file.
+> - Browse everything: `STYLE-RANKED.md` (238 looks, best source first). Data: `style-catalog.json`. Rebuild after adding a source: `python -I -X utf8 build-catalog.py`.
+> - **No-repeat is PER VIDEO:** `used-styles.json` lists the looks used in each video. `--video cat` skips them and all their copies; a new video can use every design. Add each part's styles to `used-styles.json` when the part is done.
+
 Updated 2026-11-22. Read this file instead of the big libraries. Then open **only** the one recipe you picked; that saves tokens.
 
 ## His rules for picking a style

@@ -2,7 +2,7 @@ Continue the cat video B-roll redo with p5 sugar (851.04–1098.52 s). It is mar
 
 Read these memory notes first: lemo-full-cat, feedback-surprise-me, feedback-no-approval-stops, feedback-style-variety,
 feedback-gavana-favourites, live-broll-method, feedback-names-years, feedback-broll-rules. Then read
-Desktop/Ayham Video Kit/style-library/CHOOSE-PER-SCENE.md and open only the style recipes you pick.
+Desktop/Ayham Video Kit/style-library/CHOOSE-PER-SCENE.md, use find-style.py there (--video cat) to pick designs from ALL sources, and open only the recipes you pick.
 
 How p5 should be built:
 - You have creative freedom: make your own choices and surprise me. Part 4 is just one example I liked, not a template to copy.
@@ -14,6 +14,6 @@ How p5 should be built:
   (name card beside my head, big year behind me) using the live snippets.
 
 Do everything yourself and put it all on the timeline. Don't wait for my approval.
-When it's done, mark the part DONE in lemo-full-cat with the styles you used, sync the kit to GitHub, and give me a short report.
+When it's done, mark the part DONE in lemo-full-cat and add its styles to style-library/used-styles.json ("cat"), sync the kit to GitHub, and give me a short report.
 
 (Later parts: change the part name and times. p6 Popeye 1101.52–1364.76 is also REDO; for p7, p8 and p9 delete the REDO/remove line.)

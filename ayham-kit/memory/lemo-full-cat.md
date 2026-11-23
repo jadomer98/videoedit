@@ -92,7 +92,7 @@ metadata:
 - Placing p3 went fine as 3 small applies (remove + 8 adds / 8 adds / 21 zoom keys), none timed out. Still times file: strip `
 ` (python output on Windows) before passing to still.mjs.
 
-**Styles already used, never reuse:** security-xray (p2), dark-keynote (p3), radar, double-exposure teasers and spy-titles (hook/cards), visual-investigation, blueprint, thermal-camera, engraving (p4). p8's lead, double-exposure, was approved in the plan, so it may come back there.
+**Styles already used IN THE CAT VIDEO (other videos may use them; the list also lives in style-library/used-styles.json, update it per part):** security-xray (p2), dark-keynote (p3), radar, double-exposure teasers and spy-titles (hook/cards), visual-investigation, blueprint, thermal-camera, engraving (p4). p8's lead, double-exposure, was approved in the plan, so it may come back there.
 
 **Tools built 2026-11-23** (mechanics only; use them):
 - `tools/tx.py a b`: transcript lines.

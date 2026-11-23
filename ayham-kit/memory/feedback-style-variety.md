@@ -30,3 +30,8 @@ All of it uses the doc-kit thread (dark grade, red plus amber, Plex Sans Arabic,
 
 **How to apply:** for any B-roll plan, never give a whole part one style. Allowed serious cartoon looks: dark claymation, B/W rubber hose, paper cutout, ink wash, engraving, manga, silent film, dark risograph, stained glass. Style sources: [[style-library]] (Lemo, Notion viashaan cards, Animation Studio). Plan: [[lemo-full-cat]].
 - **2026-11-23:** p4 drew only on Lemo (plus the tudor burst). From p5 on, pick from ALL the libraries in CHOOSE-PER-SCENE (Notion cards, Animation Studio, mahaan, tudor, 86-styles, not only Lemo). "Lemo engine" means the render project, not the style source.
+
+**Ranked catalog (2026-11-23):**
+- **He asked:** use ALL sources, highest quality first when it fits, duplicates resolved to the best source, and cheap to look up.
+- **Tool:** `style-library/find-style.py "<scene words>" --video <name>`. It searches all 1,148 designs ranked S > A > B > C > D plus documentary fit. STYLE-RANKED.md is the browse list.
+- **No-repeat is PER VIDEO only** (`style-library/used-styles.json`). A new video may use any design again.
