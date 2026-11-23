@@ -16,3 +16,4 @@
 - [Names & years beside him](feedback-names-years.md) — name card next to his head, big year behind him, camera stays on him
 - [No approval stops](feedback-no-approval-stops.md) — cat parts: plan, build, place on the timeline without waiting for him; keep p4 quality + unique styles
 - [Gavana favourites](feedback-gavana-favourites.md) — use /headline + /paper-desk often inside the doc-kit share; backdrop-word behind him; gavana pack = row GV
+- [GitHub kit](reference-github-kit.md) — private repo jadomer98/videoedit (development) /ayham-kit = everything for a new PC; sync-from-pc.sh + push after sessions

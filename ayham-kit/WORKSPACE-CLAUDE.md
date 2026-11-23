@@ -7,3 +7,4 @@
   - memory → `memory/`;
   - `~/.claude/skills/<name>` → `skills/`;
   - `Documents/video-edit/projects/cat/lemo-full` (code only, no out/ stills/ prev/ cand/) → `projects/cat-lemo-full/`.
+- **GitHub copy (private):** `ai-video-studio-0.1.0-beta.13/ayham-kit/` in repo jadomer98/videoedit, branch `development`. After changing memory, skills, the style library or the cat code, run `bash ai-video-studio-0.1.0-beta.13/ayham-kit/sync-from-pc.sh`, then commit and `git push origin development` (Ayham asked for this). Never commit API keys, browser profiles or raw videos.
