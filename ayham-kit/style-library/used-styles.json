@@ -1,4 +1,27 @@
 {
  "_note": "Looks already used, PER VIDEO. A look is skipped only inside the same video; a new video may use every design. Add each part's styles here when it is done.",
- "cat": ["security-xray", "dark-keynote", "visual-investigation", "blueprint", "thermal-camera", "engraving", "double-exposure", "spy-titles", "radar"]
+ "cat": [
+  "security-xray",
+  "dark-keynote",
+  "visual-investigation",
+  "blueprint",
+  "thermal-camera",
+  "engraving",
+  "double-exposure",
+  "spy-titles",
+  "radar",
+  "newsreel",
+  "shadow-puppet",
+  "archive-lighttable",
+  "data-physical",
+  "paper-desk",
+  "headline-highlight",
+  "woodcut",
+  "comicart",
+  "roman-mosaic",
+  "chalkboard",
+  "paper-cut",
+  "ascii-terminal",
+  "firefly-pointillism"
+ ]
 }

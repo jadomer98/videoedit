@@ -34,14 +34,13 @@ metadata:
   - The engine now has `LV()` live shots: they split blocks, render_part skips them, and events.json gives type 'live'. Contact sheets preview them via `p4/live_prev.js` + `p4/kit_shim.js` (the studio's own makeKit).
   - Stock frames are in `assets/p4/`; the picked clips are in `p4/picked.json`. Add their ids to used_broll.json when placing.
   - The 1971 Pinto CC0 photo is NOT usable: people and posters in the background. Use pinto02 (Ford Pinto 02, CC0).
-- p5 sugar 851.04–1098.52: lead = Archive Light Table. **REDO, he rejected it 2026-11-23** (it repeated generic `st_gen.js` templates: a paper memo board ×7, an engraving plate, a cube burst).
-  - **First remove the old p5 items:**
-    - p5_b0..b8 (assets a_p5_b*);
-    - live_p5_L1, L2 (asset replaced by L2b), L3, L5;
-    - the draws «L1 جامعة مشهورة», «L2 أمراض القلب», «L3 تهديد للمبيعات», «L5 مجلة طبية»;
-    - the face cards x_dwdfyn (كريستين كيرنز) and x_xamuhz (1965). These are fine and can be kept.
-  - Zoom keys exist on p5 face clips; reuse them or clear them with removeMoveKey.
-  - Reusable: the stock picks in `p5/picked.json`, all checked for women: 90907 university, 1210 ECG, 275052 sugar, 198751 dollars, 140807 library man, 192281 scientists. **192281 needs crop [0.22, 0.11, 0.78, 0.78]: a woman is at the left edge.** Not usable: 90933 campus (tiny people).
+- p5 sugar 851.04–1098.52: **DONE + PLACED 2026-11-23 (redo; the first version with st_gen boards was rejected and removed).** Waiting for his review.
+  - Styles (all new to the film): newsreel (`st_newsreel.js`, real PD archive in a 1.37 gate), shadow-puppet (`st_puppet.js`, front/back "ورا الكواليس"), archive-lighttable (`st_lighttable.js`, loupe on typed-line letters), data-physical (`st_dataphys.js`, $6,500 = 13 bundles vs ≈ $48,900 = 98), + a sugar-cube style burst (woodcut, comic halftone, mosaic, chalkboard, paper cut, ASCII, firefly pointillism).
+  - Live: K1–K5 stock windows, P1/P2 /paper-desk and H1/H2 /headline drawn full-frame in the studio (no stock under them); face cards: «أثبتت» behind him (backdrop-word), مؤسسة أبحاث السكر + جامعة هارفارد name cards (X 1830, they clear his cap), 1967 + 2016 behind him; kept 1965 + كريستين كيرنز.
+  - Mix 63 % B-roll (50 % live / 50 % animated). 8 blocks p5_b0..b7 (assets a_p5_b*_2), live assets a_live_p5_k1..k5, 14 draws, 38 zoom keys (old p5 keys cleared on 27 clips).
+  - Plan + facts: `lemo-full/p5/PLAN-p5.md`; stills `stills/p5/`; archive list `p5/commons_used.json`.
+  - **Open fact issue:** he says «$6,500 بيعادل 10 آلاف دولار»; the source (Kearns 2016) says ≈ $48,900 in 2016 dollars and the shot shows 48,900. Told him in the report.
+  - Gotchas found: `SP` is taken by st_spy.js (puppet uses `PUP`); Commons originals give HTTP 429, fetch 1920/1280 thumbs via `p5/cfetch.py`; stock 31960 has women in the shop (dropped); 165976 cheese counter needs crop [0.04, 0.36, 0.6, 0.6].
 - p6 Popeye 1101.52–1364.76: lead = Satellite Briefing. **REDO (same problem as p5).**
   - On the timeline now: p6_b0..b4 (generic boards, an engraving court and a cloud burst), live_p6_M1..M8, and the draws M1–M4 (M5 may have landed half-way).
   - Remove them all and rebuild.
@@ -92,7 +91,7 @@ metadata:
 - Placing p3 went fine as 3 small applies (remove + 8 adds / 8 adds / 21 zoom keys), none timed out. Still times file: strip `
 ` (python output on Windows) before passing to still.mjs.
 
-**Styles already used IN THE CAT VIDEO (other videos may use them; the list also lives in style-library/used-styles.json, update it per part):** security-xray (p2), dark-keynote (p3), radar, double-exposure teasers and spy-titles (hook/cards), visual-investigation, blueprint, thermal-camera, engraving (p4). p8's lead, double-exposure, was approved in the plan, so it may come back there.
+**Styles already used IN THE CAT VIDEO (other videos may use them; the list also lives in style-library/used-styles.json, update it per part):** security-xray (p2), dark-keynote (p3), radar, double-exposure teasers and spy-titles (hook/cards), visual-investigation, blueprint, thermal-camera, engraving (p4), newsreel, shadow-puppet, archive-lighttable, data-physical, paper-desk, headline-highlight + burst renderers woodcut/comic/mosaic/chalkboard/paper-cut/ascii/pointillism (p5). p8's lead, double-exposure, was approved in the plan, so it may come back there.
 
 **Tools built 2026-11-23** (mechanics only; use them):
 - `tools/tx.py a b`: transcript lines.
@@ -108,7 +107,7 @@ metadata:
 - ≤ 25 move keys per apply.
 - Engine: `LV(t, {name})` = a live window (it splits blocks, render skips it).
 
-**Next:** redo p5, then p6, then p7 → p9. One part per new chat, using his saved prompt `lemo-full/NEXT-PART-PROMPT.md`. P2/P3 stay as they are unless he asks; he may want 1–2 extra styles mixed in later.
+**Next:** redo p6, then p7 → p9. One part per new chat, using his saved prompt `lemo-full/NEXT-PART-PROMPT.md`. P2/P3 stay as they are unless he asks; he may want 1–2 extra styles mixed in later.
 
 Related: [[style-library]], [[editnow-pro]], [[feedback-aburub-style]], [[feedback-broll-rules]], [[feedback-light-render]].
 
