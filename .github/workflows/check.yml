@@ -1,7 +1,7 @@
 name: Checks
 on:
   push:
-    branches: [main]
+    branches: [main, development]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -30,7 +30,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: python3 scripts/check_release.py --git-ref HEAD
+      - name: Check committed application source
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            python3 scripts/check_release.py --git-ref HEAD
+          else
+            python3 scripts/check_release.py --git-ref HEAD --allow-companion-kit
+          fi
       - run: python3 -m unittest discover -s style-library -p 'test_*.py' -q
       - run: for file in style-library/dist/*.js; do node --check "$file"; done
       - run: node --test style-library/test_*.js

@@ -1,5 +1,7 @@
 # AI Video Editing Studio
 
+This fork installs from the **[development branch](https://github.com/jadomer98/videoedit/tree/development)**. Use the prompt below for this repository; it follows the current branch rather than the upstream project's releases.
+
 **Your own AI video editing studio. Free. Open source. Powered by Claude Code or Codex.**
 
 Give it your raw footage (bad takes and all), and work with AI to create polished videos.
@@ -37,13 +39,13 @@ Getting your own studio set up is pretty simple.
 Copy this exact prompt:
 
 ```text
-Set up AI Video Studio from https://github.com/mattp68/ai-video-studio
-using the newest published release, including beta releases,
-in a new local folder.
-Check the GitHub Releases page to identify the correct version
-rather than using an older hardcoded tag or unreleased changes
-from the main branch.
-Read SETUP.md and AGENTS.md from that release first.
+Set up AI Video Studio from https://github.com/jadomer98/videoedit
+using the development branch in a new local folder.
+Clone with git clone --branch development --single-branch
+https://github.com/jadomer98/videoedit.git ai-video-studio
+using an unused destination folder.
+Confirm the checked-out branch is development and record the commit SHA.
+Read SETUP.md and AGENTS.md from that checkout first.
 Check prerequisites and guide me through any missing system tools
 with my authorization.
 Install project-local dependencies and configure local transcription
@@ -56,7 +58,7 @@ or system-wide changes.
 Do not publish my work.
 ```
 
-Your assistant will guide you through any required installations and checks. Some dependencies may require your approval.
+Your assistant will install this repository's development branch and guide you through the required checks. This branch changes over time; the recorded commit identifies the exact installed build. Some dependencies may require your approval.
 
 That's it. Your own AI video editing studio.
 
@@ -100,7 +102,7 @@ For deeper technical details:
 - [Updates and upgrades](docs/UPDATING.md)
 - [Security and privacy](SECURITY.md)
 
-Your studio runs locally on your computer. Your personal projects and references are not included in the public repository.
+Your studio runs locally on your computer. New installations create their own project and reference registries. This fork also includes the maintainer's companion `ayham-kit/`; use your own footage, accounts and preferences for your studio.
 
 ## Support the project ⭐
 

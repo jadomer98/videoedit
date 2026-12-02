@@ -23,7 +23,7 @@ def verify(files):
         raise ValueError('Installed interface version disagrees with package.json.')
     if 'Local preview' in html:
         raise ValueError('Published interface still says Local preview.')
-    # Installation docs are version-free: the starter prompt installs the newest published release (betas included).
+    # Installation docs are version-free: this fork installs its development branch.
     for name in ['README.md', 'INSTALL_PROMPT.md', 'docs/PILOT.md', 'SETUP.md']:
         if re.search(r'\bv\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?', files[name].decode()):
             raise ValueError('Hardcoded installation tag in ' + name + '; keep the starter prompt version-free')
@@ -32,8 +32,10 @@ def verify(files):
                for name in ['README.md', 'INSTALL_PROMPT.md']]
     if any(len(found) != 1 for found in prompts) or prompts[0] != prompts[1]:
         raise ValueError('README.md and INSTALL_PROMPT.md need one identical starter prompt')
-    if 'newest published release, including beta releases' not in ' '.join(prompts[0][0].split()):
-        raise ValueError('The starter prompt must install the newest published release, including betas')
+    prompt = ' '.join(prompts[0][0].split())
+    if ('Set up AI Video Studio from https://github.com/jadomer98/videoedit using the development branch' not in prompt or
+            'git clone --branch development --single-branch https://github.com/jadomer98/videoedit.git' not in prompt):
+        raise ValueError('The starter prompt must install jadomer98/videoedit from the development branch')
     # Plain current-version labels that new users and assistants read first.
     number = r'(\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)'
     for name, label in [('STATUS.md', r'^# AI Video Studio — '), ('BRIEF.md', r'Current release:\s*'), ('PROJECT_CONTEXT.md', r'version \*\*')]:
@@ -48,10 +50,25 @@ def verify(files):
     return version
 
 
+def verify_git_tree(files, commit, allow_companion_kit=False):
+    names = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', commit], cwd=ROOT, text=True).splitlines()
+    compared = {name for name in names if not (allow_companion_kit and name.startswith('ayham-kit/'))}
+    if compared != set(files):
+        raise ValueError('Git tree differs from source allowlist: ' + repr(sorted(compared ^ set(files))))
+    for name, expected in files.items():
+        actual = subprocess.check_output(['git', 'show', commit + ':' + name], cwd=ROOT)
+        if actual != expected:
+            raise ValueError('Committed content differs: ' + name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--git-ref', help='Also require this committed tree to equal the reviewed source.')
+    parser.add_argument('--allow-companion-kit', action='store_true',
+                        help='For branch/PR checks, allow ayham-kit/ outside the application export. Omit for release tags.')
     args = parser.parse_args()
+    if args.allow_companion_kit and not args.git_ref:
+        parser.error('--allow-companion-kit requires --git-ref')
     spec = importlib.util.spec_from_file_location('release_export', ROOT / 'scripts/export_release.py')
     export = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(export)
@@ -59,13 +76,7 @@ def main():
     version = verify(files)
     if args.git_ref:
         commit = subprocess.check_output(['git', 'rev-parse', '--verify', args.git_ref + '^{commit}'], cwd=ROOT, text=True).strip()
-        names = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', commit], cwd=ROOT, text=True).splitlines()
-        if set(names) != set(files):
-            raise ValueError('Git tree differs from source allowlist: ' + repr(sorted(set(names) ^ set(files))))
-        for name, expected in files.items():
-            actual = subprocess.check_output(['git', 'show', commit + ':' + name], cwd=ROOT)
-            if actual != expected:
-                raise ValueError('Committed content differs: ' + name)
+        verify_git_tree(files, commit, args.allow_companion_kit)
     print(json.dumps({'version': version, 'source_files': len(files), 'empty_seeds': True,
                       'git_ref_checked': args.git_ref, 'read_only': True}))
 
