@@ -3,13 +3,13 @@
 Open Codex or Claude Code on your computer and paste:
 
 ```text
-Set up AI Video Studio from https://github.com/mattp68/ai-video-studio
-using the newest published release, including beta releases,
-in a new local folder.
-Check the GitHub Releases page to identify the correct version
-rather than using an older hardcoded tag or unreleased changes
-from the main branch.
-Read SETUP.md and AGENTS.md from that release first.
+Set up AI Video Studio from https://github.com/jadomer98/videoedit
+using the development branch in a new local folder.
+Clone with git clone --branch development --single-branch
+https://github.com/jadomer98/videoedit.git ai-video-studio
+using an unused destination folder.
+Confirm the checked-out branch is development and record the commit SHA.
+Read SETUP.md and AGENTS.md from that checkout first.
 Check prerequisites and guide me through any missing system tools
 with my authorization.
 Install project-local dependencies and configure local transcription
@@ -22,6 +22,6 @@ or system-wide changes.
 Do not publish my work.
 ```
 
-This prompt always installs the newest published release (betas included), so it never needs editing when a new version ships. The assistant should get the files, read the included guide and run the checks. You may need to authorize prerequisite installation or sign in to a reference website in its connected browser. A missing optional feature should produce an explanation and an alternative, not invented analysis.
+This prompt installs the current `development` branch of `jadomer98/videoedit`. Record the commit SHA because the branch can change without a new numbered release. The assistant should get that branch, read the included guide and run the checks. You may need to authorize prerequisite installation or sign in to a reference website in its connected browser. A missing optional feature should produce an explanation and an alternative, not invented analysis.
 
-Already have the files? Open the extracted/cloned folder and ask the assistant to read SETUP.md and AGENTS.md and complete setup. Keep future chats in that folder so saved decisions remain available. See [the pilot checks](docs/PILOT.md).
+Already have the files? For a new installation, verify they came from this repository's `development` branch, then open the folder and ask the assistant to read SETUP.md and AGENTS.md and complete setup. Keep future chats in that folder so saved decisions remain available. For an existing studio, preserve its files and follow [the update guide](docs/UPDATING.md). See [the pilot checks](docs/PILOT.md).

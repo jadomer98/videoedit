@@ -26,6 +26,11 @@ class ReleaseConsistencyTests(unittest.TestCase):
         for old,new in [(b'Do not publish my work.',b'Do not publish anything.'),(b'Preserve existing files.',b'Keep existing files.')]:
             files=self.files.copy();files['INSTALL_PROMPT.md']=files['INSTALL_PROMPT.md'].replace(old,new)
             with self.subTest(change=new),self.assertRaisesRegex(ValueError,'identical starter prompt'):release_check.verify(files)
+    def test_installs_cannot_silently_switch_repository_or_branch(self):
+        for old,new in [(b'jadomer98/videoedit',b'mattp68/ai-video-studio'),(b'branch development',b'branch main')]:
+            files=self.files.copy()
+            for name in ['README.md','INSTALL_PROMPT.md']:files[name]=files[name].replace(old,new)
+            with self.subTest(change=new),self.assertRaisesRegex(ValueError,'development branch'):release_check.verify(files)
     def test_old_interface_cannot_ship(self):
         for name in ['style-library/dist/index.html','STATUS.md','BRIEF.md','PROJECT_CONTEXT.md']:
             files=self.files.copy();version=json.loads(files['package.json'])['version']
@@ -39,6 +44,27 @@ class ReleaseConsistencyTests(unittest.TestCase):
         for name,key in [('catalog','entries'),('catalog','techniques'),('projects','projects')]:
             files=self.files.copy();path='style-library/'+name+'.example.json';value=json.loads(files[path]);value[key]=[{'id':'private-owner-fixture'}];files[path]=json.dumps(value).encode()
             with self.subTest(key=key),self.assertRaisesRegex(ValueError,'owner data'):release_check.verify(files)
+
+class CommittedSourceTests(unittest.TestCase):
+    def test_companion_kit_is_allowed_only_when_explicitly_requested(self):
+        files={'README.md':b'Application source'}
+        tree='README.md\nayham-kit/memory/example.md\n'
+        with patch.object(release_check.subprocess,'check_output',return_value=tree):
+            with self.assertRaisesRegex(ValueError,'source allowlist'):
+                release_check.verify_git_tree(files,'test-commit')
+        with patch.object(release_check.subprocess,'check_output',side_effect=[tree,files['README.md']]):
+            release_check.verify_git_tree(files,'test-commit',allow_companion_kit=True)
+    def test_branch_checks_still_reject_other_unlisted_files(self):
+        for extra in ['.env','projects/private/notes.md','ayham-kit-other/notes.md']:
+            tree='README.md\nayham-kit/example.md\n'+extra+'\n'
+            with self.subTest(extra=extra),patch.object(release_check.subprocess,'check_output',return_value=tree):
+                with self.assertRaisesRegex(ValueError,'source allowlist'):
+                    release_check.verify_git_tree({'README.md':b'Application source'},'test-commit',allow_companion_kit=True)
+    def test_companion_mode_still_verifies_committed_application_contents(self):
+        with patch.object(release_check.subprocess,'check_output',side_effect=['README.md\nayham-kit/example.md\n',b'Old source']):
+            with self.assertRaisesRegex(ValueError,'Committed content differs'):
+                release_check.verify_git_tree({'README.md':b'New source'},'test-commit',allow_companion_kit=True)
+
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):

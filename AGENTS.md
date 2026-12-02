@@ -4,6 +4,8 @@ User instructions and the current brief take priority. This is a local, chat-dri
 
 ## Start and resume
 
+For a new installation of this fork, use `https://github.com/jadomer98/videoedit`, branch `development`, as specified in INSTALL_PROMPT.md and SETUP.md. Confirm the branch and record the commit SHA before setup. This fork's installation source takes precedence over upstream release-installation instructions. Keep existing installations and their owner data intact when updating.
+
 Read PROJECT_CONTEXT.md, README.md, docs/WORKFLOW.md and docs/DESIGN-SYSTEM.md. For existing work, read projects/<slug>/STATUS.md, approval-state.json when present, brief.md, current storyboard/design and latest review notes. Read SETUP.md for installation and docs/TOOLING.md before media commands. Never rely on a previous chat, open browser, old port or filename as approval evidence.
 
 For software changes or publication, read docs/RELEASE.md; for an installed studio upgrade, read docs/UPDATING.md. Work on a branch, review a pull request, pass the checks, then merge and publish a numbered release when authorized. A source merge and a published release are separate steps. New installations start empty; updates preserve existing owner data. These procedures belong in shared Markdown instructions, never in .env or a private chat alone.

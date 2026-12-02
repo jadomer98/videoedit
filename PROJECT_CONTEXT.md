@@ -2,6 +2,8 @@
 
 This is the reusable AI Video Studio starter, version **0.1.0-beta.13**. Each installation starts with empty personal project/reference registries. Users bring their own footage, references, preferences and accounts. Existing installations keep their collections when upgrading.
 
+This fork's default installation source is `jadomer98/videoedit`, branch `development`. Follow INSTALL_PROMPT.md and SETUP.md and record the commit SHA alongside the numbered studio version. The companion `ayham-kit/` is separate from the new user's studio records.
+
 ## Start a new chat
 
 Read AGENTS.md, README.md, docs/WORKFLOW.md and docs/DESIGN-SYSTEM.md. For creative work read the requested project's STATUS.md, approval-state.json, brief, current storyboard/design and latest review notes. Use SETUP.md for first installation and docs/HANDOFF.md to continue an existing project. CLAUDE.md points to the same shared instructions.

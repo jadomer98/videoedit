@@ -2,6 +2,10 @@
 
 This file is the shared release procedure for new Codex and Claude Code chats. AGENTS.md, CLAUDE.md and PROJECT_CONTEXT.md point here. Workflow knowledge belongs in these versioned Markdown files; .env is for private configuration/secrets and is never published.
 
+## Installation source for this fork
+
+New installations use `jadomer98/videoedit`, branch `development`, as specified in README, INSTALL_PROMPT and SETUP. Record the installed commit SHA. This is a branch installation channel; the numbered release procedure below applies when publishing a separate release. A new numbered release is not required for an installation-documentation change.
+
 ## Two separate responsibilities
 
 - **Maintainer publication:** reusable application code, docs, templates and empty examples from the clean public starter. A private production studio is never the release source. Port reusable fixes explicitly; do not copy personal projects, catalogs, techniques, media, notes or runtime evidence.
@@ -14,17 +18,17 @@ This file is the shared release procedure for new Codex and Claude Code chats. A
 3. Run the checks below. GitHub's required checks must pass for the exact PR head before merging. Protect main against unreviewed direct pushes, force pushes and deletion. A solo maintainer need not require an unavailable second human reviewer.
 4. Merge the reviewed PR after publication authorization. Do not fold unrelated dependency proposals into a feature release. A renderer upgrade requires separate setup/render verification.
 5. Publish a new numbered tag and GitHub Release at the tested merged commit, with a reviewed source ZIP, checksum manifest, changes, upgrade instructions and known limits. Never overwrite a previous release/tag. A merge alone does not publish a release.
-6. Verify the public tag/tree/assets and anonymous installation after publication. Confirm the new tag is the newest published release by published_at and numeric version, which is what the version-free starter prompt requests; do not infer this from raw API list position. Retain the previous release and local checkpoint for rollback.
+6. Verify the public tag/tree/assets and anonymous installation after publication. Confirm the new tag is the newest published release by published_at and numeric version; do not infer this from raw API list position. The fork's default starter prompt continues to use development unless the installation channel is deliberately changed. Retain the previous release and local checkpoint for rollback.
 
 Publication, repository settings changes and messages to others need appropriate user authorization. Authorization to release application code does not authorize publication of creative media or sending team messages.
 
 ## Required checks before each release
 
-CI runs once per pull-request update, plus pushes to main and numbered v* tags. Manual dispatch is available for verification. Superseded runs of the same PR are canceled; event/ref-specific concurrency keeps release tags and main independent. The required release-gate still fails unless every matrix job and audit passes. Check the exact current PR head before merging; an intentionally superseded run is not evidence for its replacement.
+CI runs once per pull-request update, plus pushes to main, development and numbered v* tags. Manual dispatch is available for verification. Superseded runs of the same PR are canceled; event/ref-specific concurrency keeps branches and release tags independent. The required release-gate still fails unless every matrix job and audit passes. Check the exact current PR head before merging; an intentionally superseded run is not evidence for its replacement. Branch/PR checks explicitly permit the tracked companion `ayham-kit/` outside the application source allowlist while verifying every committed application file. Release-tag checks still require an exact clean source tree; companion files are excluded from release archives.
 
 The standard-library/UI matrix uses Linux and macOS Intel on Python 3.11/3.13. macos-15-intel avoids the Apple Silicon hosted pool's observed runner-acquisition failures; it does not prove Apple Silicon media compatibility. Complete the separate Apple Silicon setup/render pilot locally and retain its actual evidence. Revisit the runner pin before its documented retirement or if hosted availability changes. Do not turn a canceled/incomplete job into a successful gate or weaken audits to merge an update.
 
-- **Version:** package.json is the canonical release version. Match package-lock.json, the interface studio-version meta tag and release notes. README, INSTALL_PROMPT, SETUP and PILOT stay version-free: the starter prompt installs the newest published release (betas included), and README and INSTALL_PROMPT must carry the identical prompt. Never hardcode a tag there. Remove local-preview wording from a published build. Run `python3 scripts/check_release.py`.
+- **Version:** package.json is the canonical release version. Match package-lock.json, the interface studio-version meta tag and release notes. README, INSTALL_PROMPT, SETUP and PILOT stay version-free: this fork's starter prompt installs `jadomer98/videoedit` from `development`, and README and INSTALL_PROMPT must carry the identical prompt. Never hardcode a tag there. Remove local-preview wording from a published build. Run `python3 scripts/check_release.py`.
 - **Source/privacy:** review every path in release-files.txt and the actual Git tree, including new files. Exporter scanning is an additional guard, not a substitute for review. Owner projects, catalogs, removed-reference metadata, reference notes, previews, accounts, environments, logs and journals must be absent. Third-party font/dependency notices stay included.
 - **Tests:** run Python unit tests, all Node UI tests, JS syntax and registry validators. Tests that write or approve use temporary fixtures. Run supported Python/OS checks in CI; do not mistake them for full media-platform support.
 - **Dependencies/security:** audit the pinned npm, core Python and optional speech locks. Review local HTTP/path boundaries, outbound cover retrieval and editor launch if changed. Keep production tools pinned unless an explicit change is tested. Report actual findings and limitations.

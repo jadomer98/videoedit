@@ -4,7 +4,18 @@ Start in this repository’s root. Read AGENTS.md. Use the included working code
 
 ## 1. Get your copy and check the machine
 
-Install the newest published release, including betas, from the [Releases page](https://github.com/mattp68/ai-video-studio/releases), where the newest appears first. GitHub’s “latest release” shortcut skips betas, so check the list itself. Clone and check out that release’s tag, or download its source ZIP and extract it into a new folder. Do not install unreleased changes from the main branch. Note the tag you installed; it identifies your build in reports and updates. Open that folder in Codex or Claude Code. Use your own assistant account. Git is needed for cloning; a ZIP works without it.
+For this fork, install the current **development** branch of [jadomer98/videoedit](https://github.com/jadomer98/videoedit/tree/development). Use a new, unused folder:
+
+```sh
+git clone --branch development --single-branch https://github.com/jadomer98/videoedit.git ai-video-studio
+cd ai-video-studio
+git branch --show-current
+git rev-parse HEAD
+```
+
+Confirm the branch is `development` and record the commit SHA in the setup report. Without Git, download the [development ZIP](https://github.com/jadomer98/videoedit/archive/refs/heads/development.zip), extract it into a new folder and record its source branch and download date. Open that folder in Codex or Claude Code and read this guide and AGENTS.md from the downloaded copy. Use your own assistant account. The development branch changes over time and may contain changes beyond the numbered version in package.json.
+
+The companion `ayham-kit/` contains the maintainer's material. The studio creates fresh personal registries; use the new user's own footage, accounts and preferences. Installing the studio does not require copying the maintainer's memory or global assistant settings.
 
 The home base needs Python 3.11+. Full media work also needs Node 22.12.0 or newer, npm, FFmpeg and FFprobe. Python 3.13 and a supported Node LTS release are sensible starting choices for the pilot. Run `python3 scripts/setup.py --check`; a nonzero exit means required media dependencies are not ready yet, and the report explains what is missing.
 
