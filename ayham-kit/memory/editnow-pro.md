@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ffcbcfc4-7c75-4e57-b978-7030df4e42a9
-  modified: 2026-12-05T17:00:00.000Z
+  modified: 2026-12-05T19:30:00.000Z
 ---
 
 Built on 2026-11-13 with the original author's written permission to rename, own and change it (see [[c0402-edit-pipeline]]):
@@ -97,3 +97,14 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **Files:** pitched sound is rendered per clip range, not the whole recording (that took ~4 min per try on the 72-min cat).
 - **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
 - **Pitfall:** `node start.mjs --stop --port X` stops HIS running studio (8795), whatever the port. To stop a test copy, kill its PID. If his app was stopped, restart it hidden with Start-Process node start.mjs.
+
+**Improved voice «الصوت المحسّن» (2026-12-05, commit a3f84ea, his request):**
+- **His flow:** he improves his voice on an outside voice website, which adds an ad at the start and the end.
+  - Export menu → «تصدير صوتي بأعلى جودة…»: the voice exactly as the timeline plays it (speed, pitch, fades), using the studio's own `mixToWav`. 48 kHz 24-bit mono, WAV or FLAC, into `out/`. Takes ~6 s for 32 min.
+  - Export menu → «الصوت المحسّن: حطّه وزبّطه…»: he picks the website's file. It is synced (~14 s), the ads are cut, and it lands on its own sound row from 0:00 (`at:0`) as ONE undo step.
+  - The same window has a compare switch, original / improved / both (= ui.hidden video+voice vs sounds, the track speakers), and «اعتمد المحسّن» (mute all clips) / «اعتمد الأصلي» (remove the row).
+- **Code:** `server/editnow-voice.mjs` (sync: 10 ms loudness match in 9 places, then refined on the 8 kHz wave; Theil–Sen line for drift → atempo) and `ui/editnow/voice-better.js`.
+- **Pitfall:** every attached item needs a numeric `anchor` (and the schema wants a parent), even with `at`. Without it, PUT /api/project returns 422 and the save indicator shows «ما انحفظ».
+- **If he changes the cut after syncing,** the improved row no longer fits: export and improve again.
+- **Each improved import adds ~2 × 280 MB** to media (sfx wav + pcm).
+- **Test method:** a hard-linked copy of the project (`cp -al media`) in the scratchpad, `node server.mjs --root <dir> --port 8799`, and headless Chrome over CDP (DOM.setFileInputFiles for the picker). Kill the test server by PID.
