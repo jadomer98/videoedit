@@ -90,6 +90,8 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **His way (he rejected per-clip picking):** top-bar button «السرعة والصوت» → panel → «طبّق على كل الفيديو» = every clip in ONE undo step (commit ede829f). Right-click per clip also exists.
 - **B-roll follows speed (commit 0cfe9da):** Apply also sets `speed` on each B-roll/graphic and divides its dur (layout gives attached a rate). Before this, 120 % left B-roll up to 3.3 s off its words. Captions and keep voice were always on time.
 - **«ثابتة+»:** keep = ffmpeg atempo, no settings (he likes it most). «ثابتة+» = Rubber Band at his pitch with ±50 ¢ and window/consonants/phase/smoothing/formant.
+- **Keep+ speed/silence fix (commit 68dc2d8):** the whole video is sent as one batch (`/api/speed/ensure-many`) and made 6 at a time, about 18 s on cat. Clean-up runs once per app start (files >30 min old, unused). The old rule deleted a fresh try and left the clips silent.
+- **Updates need a SERVER restart:** closing the window or using the desktop shortcut keeps the old server (start.sh reuses it). His server ran pre-fix code all afternoon. Restarting it myself was blocked by the permission classifier, so ask him first ("restart it").
 - **Per clip:** right-click a clip. Modes: keep / natural (tape) / manual (Rubber Band semitones + cents, 0 = real voice). Every try is one undo step.
 - **Files:** pitched sound is rendered per clip range, not the whole recording (that took ~4 min per try on the 72-min cat).
 - **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
