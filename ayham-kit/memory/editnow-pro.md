@@ -98,13 +98,25 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
 - **Pitfall:** `node start.mjs --stop --port X` stops HIS running studio (8795), whatever the port. To stop a test copy, kill its PID. If his app was stopped, restart it hidden with Start-Process node start.mjs.
 
-**Improved voice «الصوت المحسّن» (2026-12-05, commit a3f84ea, his request):**
-- **His flow:** he improves his voice on an outside voice website, which adds an ad at the start and the end.
-  - Export menu → «تصدير صوتي بأعلى جودة…»: the voice exactly as the timeline plays it (speed, pitch, fades), using the studio's own `mixToWav`. 48 kHz 24-bit mono, WAV or FLAC, into `out/`. Takes ~6 s for 32 min.
-  - Export menu → «الصوت المحسّن: حطّه وزبّطه…»: he picks the website's file. It is synced (~14 s), the ads are cut, and it lands on its own sound row from 0:00 (`at:0`) as ONE undo step.
-  - The same window has a compare switch, original / improved / both (= ui.hidden video+voice vs sounds, the track speakers), and «اعتمد المحسّن» (mute all clips) / «اعتمد الأصلي» (remove the row).
-- **Code:** `server/editnow-voice.mjs` (sync: 10 ms loudness match in 9 places, then refined on the 8 kHz wave; Theil–Sen line for drift → atempo) and `ui/editnow/voice-better.js`.
-- **Pitfall:** every attached item needs a numeric `anchor` (and the schema wants a parent), even with `at`. Without it, PUT /api/project returns 422 and the save indicator shows «ما انحفظ».
-- **If he changes the cut after syncing,** the improved row no longer fits: export and improve again.
-- **Each improved import adds ~2 × 280 MB** to media (sfx wav + pcm).
-- **Test method:** a hard-linked copy of the project (`cp -al media`) in the scratchpad, `node server.mjs --root <dir> --port 8799`, and headless Chrome over CDP (DOM.setFileInputFiles for the picker). Kill the test server by PID.
+**Improved voice «الصوت المحسّن» (2026-12-05; v1 a3f84ea, v2 ba36a4f, his request):**
+- **His rules (v2):**
+  - The sync must be exact and always automatic. He felt v1 was off, and it was.
+  - He compares MANY versions (Improved 1, 2, 3…, from different websites), each under his voice, listens to one at a time and keeps the best.
+- **Flow:**
+  - Export menu → «تصدير صوتي بأعلى جودة…»: the voice as the timeline plays it, from `mixToWav`, 48 kHz 24-bit, WAV or FLAC, into `out/`.
+  - Export menu → «الصوت المحسّن: حطّه وزبّطه…»: add one or many files. Each is synced in turn and becomes a row «محسّن N» from 0:00 (`at:0`).
+  - Each row has «اسمع» (solo: mutes the other versions in the project + ui.hidden video/voice for the original; all listening in one window = one coalesced undo step), «اعتمد» (keep: removes the others; an improved one mutes all clips' voice) and ✕.
+- **Why v1 was off:** a website REBUILDS the voice (AI), so wave correlation is noisy (0.13–0.45) and its 9-place fit invented a drift (atempo). Result: 5 ms early at the start, 12 ms early at the end.
+  - **Truth on cat** (his website, `~/Downloads/cat-voice.mp3`): start ad 7.4517 s, NO drift.
+- **v2 sync** (`server/editnow-voice-sync.mjs`, a worker thread so the editor does not freeze):
+  - Rough: 10 ms loudness curves.
+  - Exact: positive log-energy rises in 40 bands (FFT 512 at 16 kHz, 1 ms hop), 48 places of 8 s, Theil–Sen + weighted least squares.
+  - Rebuild: windowed-sinc resample on the line.
+  - Self-check at 24 other places.
+  - **Result:** median 0.00 ms, all within 1.6 ms. ~27 s per file.
+- **How to check sync independently:** the same 40-band onset match every 30 s over the whole video. Wave correlation is useless for AI-rebuilt voices.
+- **Pitfall:** every attached item needs a numeric `anchor` (and a parent), even with `at`. Otherwise PUT /api/project returns 422 and the editor shows «ما انحفظ».
+- **If he changes the cut after syncing,** the versions no longer fit: export and improve again.
+- **Each version adds ~560 MB** to media.
+- **His v1 try is still in cat** as "Improved voice" (5–12 ms off). He should ✕ it and re-add the mp3.
+- **Test method:** a hard-linked copy (`cp -al media`; the hook needs a literal path for project.json) in the scratchpad, `node server.mjs --root <dir> --port 8799`, and headless Chrome over CDP (DOM.setFileInputFiles takes several files). Kill the test server by PID.
