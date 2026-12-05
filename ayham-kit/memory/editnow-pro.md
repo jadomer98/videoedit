@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ffcbcfc4-7c75-4e57-b978-7030df4e42a9
-  modified: 2026-11-21T18:41:40.709Z
+  modified: 2026-12-05T13:30:00.000Z
 ---
 
 Built on 2026-11-13 with the original author's written permission to rename, own and change it (see [[c0402-edit-pipeline]]):
@@ -73,3 +73,15 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **Quality:** PSNR 49.7 dB against the camera file. 100 Mbit/s for 4K25, so ~27 GB for 36 min.
 - **Pitfall:** any clip `view` (window keys or zoom keys) blocks smart render. from-work left an invisible zoom ramp (1→1.05 keyed at t 12064) on every clip; it was cleared on cat.
 - **Memory:** a renderer above ~6 GB crashes his 16 GB PC (page reload every 60 frames at 4K).
+
+**Quick preview export «معاينة سريعة» (2026-12-05, commit a58e20b, his request):**
+- **Why:** the app's Quick Draft only works on a Mac (its server check is hard-coded to darwin), and a full cat export is ~3 h because B-roll slices draw in the browser.
+- **What:** Export button → menu: highest quality (the app's dialog) or quick preview.
+  - Choices: 360p / 480p; the whole video, the marked part, or from–to times.
+  - Progress shows in the window; it keeps running when closed; Play and Show in folder at the end.
+- **How it works:** `server/editnow-quick.mjs` builds it with ffmpeg only, from the proxies. It includes the cuts, zooms, B-roll, packed-alpha graphics (fit none = centred + tf), the voice and unmuted sounds.
+  - Not drawn: captions, background, face windows, grades; «behind» graphics sit on top.
+  - The UI is `ui/editnow/quick-export.js`; it sends the live project.
+- **Speed (cat, 35:40):** 360p ≈ 2.5 min and 45 MB; 480p ≈ 1.9 MB/min.
+- **Studio API per project:** prefix `/x/<folder>` (e.g. cancel an export: POST `/x/cat/api/export/<job>/cancel`); `/api/work` shows what is running.
+- **UI test without Playwright:** headless Chrome over CDP with a Node script (scratchpad ui_test.mjs pattern).
