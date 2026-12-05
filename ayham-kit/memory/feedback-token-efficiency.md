@@ -19,11 +19,11 @@ On 2026-11-23 he stopped the cat p5 fix chat: «you are taking forever and you s
 
 **How to apply (every part, every video):**
 1. **Research first.** Write `<part>/FACTS.md` before designing. Use APIs that don't block bots: NCBI E-utilities for PubMed/PMC, USDA FDC with DEMO_KEY, Wikimedia thumbs. Don't spawn fetch agents for PMC/PubMed pages.
-2. **Check before rendering.** Run `tools/cuelint.py`, use the studio's word-frame rounding, and do one stills pass. Render once, place once. See [[feedback-timing-real-docs]].
+2. **Check before rendering.** Run `tools/cuelint.py`, use the studio's word-frame rounding, and do one stills pass. Render once, place once. See [[cat-broll-rules]].
 3. **Never print big files into the chat.** Scripts write files and print one line. To try first: send studio draws from a file (`edit_graphic`/`redraw`) instead of pasting code. Otherwise paste the `live_min` version once, without printing it first.
 4. **Small check images.** One sheet of about 8 frames at 320–480 px per check, and only of what changed.
 5. **Batch tool calls.** Run independent `add_media`/draws in one message, chain shell steps, and write big patches with the Write tool (no fragile heredocs with mixed quotes).
 6. **Read only what's needed.** The parts of a style recipe that matter, filtered summaries (python on the saved `project_summary` file), and narrow time ranges in `overview`.
 7. **Keep chats short.** One part per chat. Once a part is placed, fixes go in a NEW chat with a short handoff, not in the long one.
 
-Related: [[lemo-full-cat]], [[feedback-timing-real-docs]], [[feedback-light-render]].
+Related: [[lemo-full-cat]], [[cat-broll-rules]], [[feedback-light-render]].

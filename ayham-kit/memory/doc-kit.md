@@ -21,6 +21,6 @@ On 2026-11-22 he said his current cartoon look (see [[money-docs-cartoon]]) is *
 
 **Next minutes:** reuse the kit and write only a new `shots.tsx`, not new code. Waiting for his verdict on the look.
 
-**Superseded 2026-11-22:** build this look LIVE in Editnow instead (stock clip on the timeline + `draw` callouts), with no pre-render. See [[live-broll-method]]. Use this Remotion kit only for shots the live route can't do.
+**Superseded 2026-11-22:** build this look LIVE in Editnow instead (stock clip on the timeline + `draw` callouts), with no pre-render. See [[cat-broll-rules]]. Use this Remotion kit only for shots the live route can't do.
 
-Related: [[style-library]], [[feedback-broll-rules]].
+Related: [[style-library]], [[cat-broll-rules]].

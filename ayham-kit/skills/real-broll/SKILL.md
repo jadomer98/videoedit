@@ -50,8 +50,8 @@ Tools in that folder (copy the folder per minute, e.g. `stock30`):
    `node C:\Users\Ayham\Documents\video-edit\projects\cat\moneydocs\move_down.mjs "^stockNN_"` → all clips on the bottom layer.
 8. Look at 2–3 frames in the studio, then tell him short and simple: minute, number of shots, B-roll %, what plays on which words, limits.
 
-Related memory: `feedback-broll-rules.md`, `feedback-aburub-style.md` (pace reference: Omar Abu Rub ~52 % B-roll, hook ~62 %).
+Related memory: `cat-broll-rules.md` (all B-roll rules, merged), `feedback-aburub-style.md` (pace reference: Omar Abu Rub ~52 % B-roll, hook ~62 %).
 
 ## Always (Ayham, 2026-11-23)
 - **Timing = CapCut words, for everything:** every clip cut, photo, label, keyword word (word by word), card and mark starts exactly on a CapCut word start. Never shift by a constant; check placed items with `get`.
-- **Real content only:** any paper, headline, label, number or chart shows real information from a real source (verbatim, with a source line). Never use placeholder lines or invented data. See memory `feedback-timing-real-docs`.
+- **Real content only:** any paper, headline, label, number or chart shows real information from a real source (verbatim, with a source line). Never use placeholder lines or invented data. See memory `cat-broll-rules`.

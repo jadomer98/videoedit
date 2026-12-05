@@ -18,6 +18,8 @@
   @font-face { font-family: 'LeagueGothic'; src: url('fonts/LeagueGothic.ttf'); font-weight: 400; font-display: block; }
   @font-face { font-family: 'Alexandria'; src: url('fonts/Alexandria-Bold.ttf'); font-weight: 100 900; font-display: block; }
   @font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'Cairo'; src: url('fonts/Cairo.ttf'); font-weight: 200 1000; font-display: block; }
+  @font-face { font-family: 'ArefRuqaa'; src: url('fonts/ArefRuqaa-Bold.ttf'); font-weight: 700; font-display: block; }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
   canvas { position: absolute; left: 0; top: 0; }
 </style>
@@ -45,6 +47,18 @@
 <script src="p4/kit_shim.js"></script>
 <script src="p4/live_prev.js"></script>
 <script src="p5/live_prev_p5.js"></script>
+<script src="data/indochina.js"></script>
+<script src="st_satbrief.js"></script>
+<script src="st_microscope.js"></script>
+<script src="st_inkwash.js"></script>
+<script src="st_telestrator.js"></script>
+<script src="p6/live_prev_p6.js"></script>
+<script src="st_kino.js"></script>
+<script src="st_dither.js"></script>
+<script src="st_oneline.js"></script>
+<script src="st_silent.js"></script>
+<script src="p7/live_prev_p7.js"></script>
+<script src="st_yazan.js"></script>
 <script src="parts/hook.js"></script>
 <script src="parts/cards.js"></script>
 <script src="parts/p2.js"></script>
@@ -52,9 +66,12 @@
 <script src="parts/p4.js"></script>
 <script src="parts/p5.js"></script>
 <script src="parts/p6.js"></script>
+<script src="parts/p7_a.js"></script>
+<script src="parts/p7.js"></script>
+<script src="parts/p8y.js"></script>
 <script>
 boot(['200 40px PlexAr', '300 40px PlexAr', '400 40px PlexAr', '600 40px PlexAr', '700 40px PlexAr',
-      '300 20px PlexMono', '400 20px PlexMono', '600 20px PlexMono', '400 40px Amiri', '700 40px Amiri', '400 40px Inter', '600 40px Inter', '500 40px ReemKufi', '700 40px ReemKufi', '400 40px LeagueGothic', '700 40px Alexandria'])
+      '300 20px PlexMono', '400 20px PlexMono', '600 20px PlexMono', '400 40px Amiri', '700 40px Amiri', '400 40px Inter', '600 40px Inter', '500 40px ReemKufi', '700 40px ReemKufi', '400 40px LeagueGothic', '700 40px Alexandria', '900 40px Cairo', '700 40px Cairo', '700 40px ArefRuqaa'])
   .catch(e => { console.error(e); throw e; });
 </script>
 </body>

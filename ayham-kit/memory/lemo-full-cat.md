@@ -12,19 +12,19 @@ metadata:
 - **Look:** different style per part, no ✦ styles, no captions/music/SFX.
 - **Ratio:** about 60 % B-roll, 40 % his face; the hook 60–65 % B-roll.
 - **Zooms:** varied face zooms via studio move keys.
-- **Workflow (2026-11-23):** each part done end to end and placed on the timeline without waiting for his approval; report at the end. See [[feedback-no-approval-stops]].
+- **Workflow (2026-11-23):** each part done end to end and placed on the timeline without waiting for his approval; report at the end. See [[cat-broll-rules]].
 
 **Approved plan (parts = existing ranges, split at the 7 black 3 s card slots c_4qadxx etc.):**
 - hook 0–54.04: radar frame + teasers (x-ray, keynote, double exposure). **DONE 2026-11-22.**
 - **cards:** 7 file cards on the black slots (54.04, 319.76, 546.16, 848.04, 1098.52, 1364.76, 1710.48), Spy Titles in a dark version. **DONE 2026-11-22.** `st_spy.js` + `parts/cards.js` (parts card1..card7); titles from the old cartoon cards.
-- p2 cat 57.04–319.76: Security X-ray. **DONE 2026-11-22:** 30 shots in 18 blocks (61 % B-roll), 66 stock clips (stk01–stk05_04) removed, 8 face zooms. Props in `st_xray2.js` (man, bench, van, taxi, embassy, folder, money, mouse, wool, dragonfly real/robot, waves). All English stamp badges were removed after his note (see [[feedback-no-stamps]]): blocks 2, 3, 5, 7, 11, 12 and 16 re-rendered as `p2_b<i>v3.mp4` and swapped in with replaceAsset.
+- p2 cat 57.04–319.76: Security X-ray. **DONE 2026-11-22:** 30 shots in 18 blocks (61 % B-roll), 66 stock clips (stk01–stk05_04) removed, 8 face zooms. Props in `st_xray2.js` (man, bench, van, taxi, embassy, folder, money, mouse, wool, dragonfly real/robot, waves). All English stamp badges were removed after his note (see [[cat-broll-rules]]): blocks 2, 3, 5, 7, 11, 12 and 16 re-rendered as `p2_b<i>v3.mp4` and swapped in with replaceAsset.
 - p3 iPhone 322.76–546.16: Dark Keynote. **DONE 2026-11-22 (waiting for his review):** 34 shots in 16 blocks (63 % B-roll), 19 stock clips (stk05_05–stk06_12) removed, 6 face zooms (push 332.64, 472.48; punch at بطيء 379.84, ابل 428.08, اعتراف 517.28, حق 543.56). Shots in `parts/p3.js`; studio items p3_b0..b15 (assets a_p3_b*). New shared helpers in `st_keynote.js` (KN.phone 2017-style, battery, status, icons, spinner, ring, txt, avatar) and a `slide` transition in engine.js. Studio asked «Log?» for a_p3_b14 (it is a render, not Log; only he answers it).
-- **PLAN CHANGED 2026-11-22 for p4–p9** (his words: one style per part is "very boring"). See [[feedback-style-variety]].
-  - Each part gets about 50 % doc-kit, built LIVE in Editnow (real stock + callouts, [[live-broll-method]]), and 3–4 rotating serious animated styles (Lemo engine) for what a camera can't show.
-  - Plus one style burst per part, and names/years beside him on face windows ([[feedback-names-years]]).
+- **PLAN CHANGED 2026-11-22 for p4–p9** (his words: one style per part is "very boring"). See [[cat-broll-rules]].
+  - Each part gets about 50 % doc-kit, built LIVE in Editnow (real stock + callouts, [[cat-broll-rules]]), and 3–4 rotating serious animated styles (Lemo engine) for what a camera can't show.
+  - Plus one style burst per part, and names/years beside him on face windows ([[cat-broll-rules]]).
   - Pick styles per scene from `style-library/CHOOSE-PER-SCENE.md`.
   - The old single-style picks below are now just the part's lead style:
-- p4 Pinto 549.16–848.04: **DONE + PLACED 2026-11-23. He called it «really great». It is one example, not a bar or template: later parts have creative freedom (see [[feedback-surprise-me]]).** Styles used: visual-investigation, blueprint, thermal-camera, engraving, and a tudor 7-renderer style burst on one Pinto shape.
+- p4 Pinto 549.16–848.04: **DONE + PLACED 2026-11-23. He called it «really great». It is one example, not a bar or template: later parts have creative freedom (see [[cat-broll-rules]]).** Styles used: visual-investigation, blueprint, thermal-camera, engraving, and a tudor 7-renderer style burst on one Pinto shape.
   - Placed: blocks p4_b0..b7, live files live_D1..D10, draws D1–D10, the cards فورد / جنون البنتو / 1978, and 41 zoom keys.
   - Plan: `lemo-full/p4/PLAN-p4.md`; stills: `stills/p4_sheet1..6.jpg`.
   - Mix: 63 % B-roll; inside it 51 % live, 47 % animated.
@@ -41,18 +41,14 @@ metadata:
   - Plan + facts: `lemo-full/p5/PLAN-p5.md`; stills `stills/p5/`; archive list `p5/commons_used.json`.
   - **Fixed 2026-11-23 after his note** (timing "not perfect", papers showed "------"):
     - every start now sits on a CapCut word: `tools/cuelint.py p5` is clean, Arabic keywords appear word by word (sayW/headW), and 5 face draws were 1 frame late (moved back);
-    - all papers show REAL sourced content: Hickson–Hegsted letters 1965–66 (verbatim), NEJM 1967 citation, Kearns 2016 abstract, Yudkin/Iowa/Hegsted studies, USDA yogurt values, the 1964 SRF memo, real names on the puppets. See `p5/FACTS.md` and [[feedback-timing-real-docs]].
+    - all papers show REAL sourced content: Hickson–Hegsted letters 1965–66 (verbatim), NEJM 1967 citation, Kearns 2016 abstract, Yudkin/Iowa/Hegsted studies, USDA yogurt values, the 1964 SRF memo, real names on the puppets. See `p5/FACTS.md` and [[cat-broll-rules]].
   - **Finished 2026-11-23:** the last 6 draws (P1 x_z5sx3m, P2 x_hmejaj, H1 x_j6tipz, H2 x_1xa92b now 5.24 s, K4 x_zvzqhg, K5 x_p5wsaz) were redrawn with the codes from p5/live_min (draw with id + full code, bindWords [] because the times are hard-coded). All of p5 now shows the fixed timing and real documents. Kit synced.
   - **Open fact issue:** he says «$6,500 بيعادل 10 آلاف دولار»; the source (Kearns 2016) says ≈ $48,900 in 2016 dollars and the shot shows 48,900. Told him in the report.
   - Gotchas found: `SP` is taken by st_spy.js (puppet uses `PUP`); Commons originals give HTTP 429, fetch 1920/1280 thumbs via `p5/cfetch.py`; stock 31960 has women in the shop (dropped); 165976 cheese counter needs crop [0.04, 0.36, 0.6, 0.6].
-- p6 Popeye 1101.52–1364.76: lead = Satellite Briefing. **REDO (same problem as p5).**
-  - On the timeline now: p6_b0..b4 (generic boards, an engraving court and a cloud burst), live_p6_M1..M8, and the draws M1–M4 (M5 may have landed half-way).
-  - Remove them all and rebuild.
-  - The stock in `p6/picked.json` is checked and OK to reuse.
-  - Still to place: name فينسنت شيفر at 1165.12 and 1977 behind him at 1321.2.
+- p6 Popeye 1101.52–1364.76: **DONE + PLACED 2026-11-23 (rebuild by helper agent, PLAN-p6-p9.md).** 60 % B-roll. Styles satellite-briefing, microscope, ink-wash, telestrator + burst (stained-glass, ukiyoe, low-poly, origami, pixel-art, silkscreen, crystal-glass). Blocks x_iqs3i3 x_a8pcu3 x_hek5kc x_xirjds x_isa44b x_gorogn x_w8zoed; live x_48ghov x_xo4fz4 x_4uqpir x_ey0z9x x_xlfbbs x_tg08bh x_alkegr x_rhm0fe; face items فيتنام/شيفر/سرّية/counter/1971/1977. Docs with real scans are rendered as BLOCKS (studio draw can't show images). Pixabay 'capitol' clips are the Texas capitol. Open: ink-wash slightly blobby; «يخبس/يخبز» verb left off screen. Status block in the plan.
 - p7 Snow White 1367.76–1710.48: lead = Constructivist Montage (kino-montage).
-- p8 Bohemian Grove 1713.48–~2035: lead = Double Exposure.
-- p9 ending (~33:55–35:40): each file returns in its own style.
+- p8 Bohemian Grove 1713.48–1802.2: still old stock28 items (stock28_11–20 at 1715.8–1740 + card7_b0 1710.48) / unbuilt in Lemo; the plan's lead was Double Exposure.
+- **p8 tail + p9 (1802.2 → 2140.48 end) REPLACED by p8y = Yazan Motion Graphic, DONE + PLACED 2026-12-05** (his ask: "edit from minute 30 to the end this way", skill in `Downloads/yazan-motion-graphic`). Rebuilt in the Lemo engine (no AE): `st_yazan.js` (YZ helpers, TRANS ytear/ypush/yslide, STYLES.yazan), `parts/p8y.js` (16 scenes Y1–Y17), assets `assets/y/` (prep `y/prep.py`, Pixabay `y/getpx.py`), fonts Cairo + Aref Ruqaa in `fonts/`. Blocks p8y_b0..b15: x_a65byw x_ky5d76 x_6vb9v5 x_3bpmcz x_osgcd6 x_jh5qir x_zkscb8 x_3ay88d x_ea3hok x_y9xhtj x_97voov x_ony8xz x_83thcg x_s4jjqr x_ud7u6u x_fippcw. Live: 1989 x_ldf0oi, وايس x_hl2i7f, إحراق الهموم x_fzlzgq, دومهوف x_0uf9va, شو بنعرف x_ll730p, labels x_bllhve (all moved −1 frame). 99 push/punch zoom keys. Mix ≈ 56 % (p8 range) / 53 % (p9 range). Facts + CapCut fixes: `p8y/FACTS.md`. 1800–1802.2 left on his face.
 
 **Removals:** he approved removing the old real-stock clips **part by part**, only when that part's Lemo is ready.
 - p2/p3 range: stk01–stk06.
@@ -113,8 +109,8 @@ metadata:
 - ≤ 25 move keys per apply.
 - Engine: `LV(t, {name})` = a live window (it splits blocks, render skips it).
 
-**Next:** redo p6, then p7 → p9. One part per new chat, using his saved prompt `lemo-full/NEXT-PART-PROMPT.md`. P2/P3 stay as they are unless he asks; he may want 1–2 extra styles mixed in later.
+**Next (new plan, 2026-11-23):** NEXT-CHAT-PLAN steps 1–4 DONE 2026-11-23: rules merged into [[cat-broll-rules]]; `find-style.py --sections`; p6–p9 researched (`p6..p9/FACTS.md`, hearing PDFs in `p6/cand/docs`) and planned in ONE file `lemo-full/PLAN-p6-p9.md` (cues resolved by `tools/planres.py`; styles p6 satellite-briefing/microscope/ink-wash/telestrator, p7 kino-montage/one-bit-dither/one-line/silent-film, p8 vintage-collage/tilt-shift/impasto/swiss-motion, p9 callbacks; MIX CUTS lines per part). Step 5 = one helper agent per part, in order p6→p9; check each part's status line below/in the plan before rebuilding. CapCut misheard «حرب لبنان» = فيتنام (audio-checked).
 
-Related: [[style-library]], [[editnow-pro]], [[feedback-aburub-style]], [[feedback-broll-rules]], [[feedback-light-render]].
+Related: [[style-library]], [[editnow-pro]], [[feedback-aburub-style]], [[cat-broll-rules]], [[feedback-light-render]].
 
 **Portable kit (2026-11-23):** `Desktop/Ayham Video Kit` is the master copy for other PCs and accounts: memory/, skills/, style-library/, projects/cat-lemo-full/, editnow bundle, install.sh. Sync changes back into it at the end of a session. See `Desktop/mattpaige68/CLAUDE.md`.

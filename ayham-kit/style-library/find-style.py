@@ -4,9 +4,30 @@
 #   --fit high     only designs that suit serious documentary B-roll (default: high + mid)
 #   --all-tiers    include tier D community prompts (otherwise only when nothing better matches)
 # Prints: rank · score · tier · fit · id · family · path to open (open ONLY the one you pick).
+# --sections STYLE [KEYS]   print only the parts of a Lemo STYLE.md needed to BUILD it (2026-11-23).
+#   STYLE = folder name (archive-lighttable), lemo:<id>, or a path to a STYLE.md.
+#   Default = Essence, Materials & rendering, Colour, Motion, Camera, Native moves, Pitfalls
+#   (drops Type/subtitles: no captions · Sound: no SFX/music · Engine: own canvas engine · Variation).
+#   KEYS = comma list of section numbers or words to keep instead, e.g. "1,5,9" or "motion,camera".
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
+if '--sections' in args:
+    i = args.index('--sections'); rest = args[i + 1:]
+    if not rest: sys.exit('usage: find-style.py --sections STYLE [KEYS]')
+    st = rest[0].split(':', 1)[1] if rest[0].startswith('lemo:') else rest[0]
+    path = st if st.lower().endswith('.md') else os.path.join(HERE, 'repos', 'lemo-opuscar', 'styles', st, 'STYLE.md')
+    if not os.path.exists(path): sys.exit(f'no STYLE.md at {path}')
+    keys = [k.strip().lower() for k in rest[1].split(',')] if len(rest) > 1 else None
+    SKIP = re.compile(r'\b(type|subtitle|sound|engine|variation)', re.I)
+    parts = re.split(r'(?m)^(?=## )', open(path, encoding='utf-8').read())
+    out = [parts[0].splitlines()[0]] if parts and parts[0].startswith('# ') else []
+    for sec in parts:
+        if not sec.startswith('## '): continue
+        h = sec.splitlines()[0][3:].strip(); num = re.match(r'(\d+)', h); num = num.group(1) if num else ''
+        keep = any(k == num or (not k.isdigit() and k in h.lower()) for k in keys) if keys else not SKIP.search(h)
+        if keep: out.append(sec.rstrip())
+    print('\n\n'.join(out)); sys.exit()
 def opt(k, d=None):
     if k in args: i = args.index(k); v = args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith('--') else True; del args[i:i + (2 if v is not True else 1)]; return v
     return d
