@@ -87,7 +87,8 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **UI test without Playwright:** headless Chrome over CDP with a Node script (scratchpad ui_test.mjs pattern).
 
 **Speed + voice pitch «السرعة وطبقة الصوت…» (2026-12-05, commit df09893, his request from a Premiere tutorial):**
-- **Where:** right-click a clip. Modes: keep / natural (tape) / manual (Rubber Band semitones + cents, 0 = real voice). Every try is one undo step.
+- **His way (he rejected per-clip picking):** top-bar button «السرعة والصوت» → panel → «طبّق على كل الفيديو» = every clip in ONE undo step (commit ede829f). Right-click per clip also exists.
+- **Per clip:** right-click a clip. Modes: keep / natural (tape) / manual (Rubber Band semitones + cents, 0 = real voice). Every try is one undo step.
 - **Files:** pitched sound is rendered per clip range, not the whole recording (that took ~4 min per try on the 72-min cat).
 - **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
 - **Pitfall:** `node start.mjs --stop --port X` stops HIS running studio (8795), whatever the port. To stop a test copy, kill its PID. If his app was stopped, restart it hidden with Start-Process node start.mjs.
