@@ -1,7 +1,7 @@
 - [B-roll rules (ALL, merged)](cat-broll-rules.md) — every B-roll rule in one note: CapCut word timing + corrected text, real docs, no women/repeats/stamps/captions/SFX, fresh treatments, style variety + gavana, names/years beside him, live method, freedom, no approval stops
 - [Token efficiency](feedback-token-efficiency.md) — same quality, fewer tokens: research first, lint before render, no big files in chat, small check images, batch calls, short chats
 - [C0402 edit pipeline](c0402-edit-pipeline.md) — editnow skill (replaced ayham-edit), Editnow Pro bridge, kit location
-- [Editnow Pro](editnow-pro.md) — his own app from B Studio; live branch editnow-1.0.31 (Bassam 1.0.31 merged 2026-11-21), how to merge his minified updates; quick preview, speed+pitch, improved-voice export/sync
+- [Editnow Pro](editnow-pro.md) — his own app from B Studio; live branch editnow-1.0.31 (Bassam 1.0.31 merged 2026-11-21), how to merge his minified updates; quick preview, speed+pitch, voice tracks «الصوت الأصلي» ＋ improved (auto-sync), export skips hidden/muted
 - [No sound effects](feedback-no-sfx.md) — no SFX unless he asks for specific ones
 - [User: Ayham](user-ayham.md) — Syrian-Arabic YouTuber, Windows, free tools only
 - [Light render rules](feedback-light-render.md) — always: stills first, layers, one encode, one heavy job, 720p previews; never cost quality

@@ -98,14 +98,23 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
 - **Pitfall:** `node start.mjs --stop --port X` stops HIS running studio (8795), whatever the port. To stop a test copy, kill its PID. If his app was stopped, restart it hidden with Start-Process node start.mjs.
 
-**Improved voice «الصوت المحسّن» (2026-12-05; v1 a3f84ea, v2 ba36a4f, his request):**
+**Improved voice «الصوت المحسّن» (2026-12-05; v1 a3f84ea, v2 ba36a4f, v3 c594902, his request):**
 - **His rules (v2):**
   - The sync must be exact and always automatic. He felt v1 was off, and it was.
   - He compares MANY versions (Improved 1, 2, 3…, from different websites), each under his voice, listens to one at a time and keeps the best.
-- **Flow:**
-  - Export menu → «تصدير صوتي بأعلى جودة…»: the voice as the timeline plays it, from `mixToWav`, 48 kHz 24-bit, WAV or FLAC, into `out/`.
-  - Export menu → «الصوت المحسّن: حطّه وزبّطه…»: add one or many files. Each is synced in turn and becomes a row «محسّن N» from 0:00 (`at:0`).
-  - Each row has «اسمع» (solo: mutes the other versions in the project + ui.hidden video/voice for the original; all listening in one window = one coalesced undo step), «اعتمد» (keep: removes the others; an improved one mutes all clips' voice) and ✕.
+- **v3 (current; he disliked the dialog, so it lives in the timeline):** `public/js/ui/editnow/voice-tracks.js`.
+  - The voice row in the video band is renamed «الصوت الأصلي» / "Voice original". Beside it: 🔈 (mutes ONLY his voice = `audio.mute` on all spine clips; the picture stays) and ＋ (pick one or many files).
+  - Each file is synced (worker below) and becomes a sound item «محسّن N» from 0:00 (`at:0`). The newest one plays, and the original and the other tracks are muted.
+  - Each track row (drawn into the sounds band header) has 🔈 mute, 📁 replace file (re-synced, same item) and 🗑. If nothing is audible after 🗑, the original unmutes.
+  - Rows: the sounds band draws lane 0 at the BOTTOM, so `relane` gives «محسّن 1» the highest lane (right under the original).
+  - Pitfall: the app's CSS hides sibling `btn-icon`s next to one with `aria-pressed`, so use a `data-off` attribute instead.
+  - Export menu → «تصدير صوتي بأعلى جودة…» (`voice-better.js` `openVoiceExport`): the voice as the timeline plays it, from `mixToWav`, 48 kHz 24-bit WAV/FLAC, into `out/`. The sync render unmutes the spine in a copy.
+- **Export = only what he decided on (his rule, 2026-12-05):** `server/editnow-export-view.mjs` `exportView(p, hidden)` filters the export's COPY of the project.
+  - Hidden bands are left out (captions, images, character, effects, sounds). A hidden voice band is muted. The video eye mutes his voice, but the picture is still exported.
+  - Muted items are already skipped by the mixers.
+  - Quick export: `editnow-quick.mjs` + `quick-export.js` send `hidden`.
+  - Full export: the minified `server/export.mjs` and `export/page.js` are hooked by `scripts/editnow-export-view-patch.py`. **Re-run it after every upstream merge**, then rehash.
+  - Verified: B-roll gone with images hidden; all muted gives silence (-91 dB); the dialog POST carries `"hidden":{"images":true}`.
 - **Why v1 was off:** a website REBUILDS the voice (AI), so wave correlation is noisy (0.13–0.45) and its 9-place fit invented a drift (atempo). Result: 5 ms early at the start, 12 ms early at the end.
   - **Truth on cat** (his website, `~/Downloads/cat-voice.mp3`): start ad 7.4517 s, NO drift.
 - **v2 sync** (`server/editnow-voice-sync.mjs`, a worker thread so the editor does not freeze):
@@ -118,5 +127,5 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **Pitfall:** every attached item needs a numeric `anchor` (and a parent), even with `at`. Otherwise PUT /api/project returns 422 and the editor shows «ما انحفظ».
 - **If he changes the cut after syncing,** the versions no longer fit: export and improve again.
 - **Each version adds ~560 MB** to media.
-- **His v1 try is still in cat** as "Improved voice" (5–12 ms off). He should ✕ it and re-add the mp3.
-- **Test method:** a hard-linked copy (`cp -al media`; the hook needs a literal path for project.json) in the scratchpad, `node server.mjs --root <dir> --port 8799`, and headless Chrome over CDP (DOM.setFileInputFiles takes several files). Kill the test server by PID.
+- **His v1 try is still in cat** as "Improved voice" (5–12 ms off). He should 🗑 it and re-add the mp3 with ＋.
+- **Test method:** a hard-linked copy (`cp -al media`; the guard hook blocks copying project.json with cp/Copy-Item even in the scratchpad: reset test state via UI actions) in the scratchpad, `node server.mjs --root <dir> --port 8799`, and headless Chrome over CDP (`Page.setInterceptFileChooserDialog` + `DOM.setFileInputFiles` on the chooser's backendNodeId; clicks need `Runtime.evaluate` with `userGesture:true`). Kill the test server by PID.
