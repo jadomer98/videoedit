@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ffcbcfc4-7c75-4e57-b978-7030df4e42a9
-  modified: 2026-12-05T13:30:00.000Z
+  modified: 2026-12-05T17:00:00.000Z
 ---
 
 Built on 2026-11-13 with the original author's written permission to rename, own and change it (see [[c0402-edit-pipeline]]):
@@ -85,3 +85,9 @@ Built on 2026-11-13 with the original author's written permission to rename, own
 - **Speed (cat, 35:40):** 360p ≈ 2.5 min and 45 MB; 480p ≈ 1.9 MB/min.
 - **Studio API per project:** prefix `/x/<folder>` (e.g. cancel an export: POST `/x/cat/api/export/<job>/cancel`); `/api/work` shows what is running.
 - **UI test without Playwright:** headless Chrome over CDP with a Node script (scratchpad ui_test.mjs pattern).
+
+**Speed + voice pitch «السرعة وطبقة الصوت…» (2026-12-05, commit df09893, his request from a Premiere tutorial):**
+- **Where:** right-click a clip. Modes: keep / natural (tape) / manual (Rubber Band semitones + cents, 0 = real voice). Every try is one undo step.
+- **Files:** pitched sound is rendered per clip range, not the whole recording (that took ~4 min per try on the 72-min cat).
+- **After any upstream merge:** re-run `scripts/editnow-pitch-patch.py`, then rehash.
+- **Pitfall:** `node start.mjs --stop --port X` stops HIS running studio (8795), whatever the port. To stop a test copy, kill its PID. If his app was stopped, restart it hidden with Start-Process node start.mjs.
